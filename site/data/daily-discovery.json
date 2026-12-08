@@ -25,7 +25,8 @@
               "eventAt": "2026-12-03T11:33:09Z",
               "stars": 819,
               "identity": "github:sarvarbekabdupattoyev/dictator-win",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-03"
             },
             {
               "id": "github:synvia-corp/open-higgsfield",
@@ -36,7 +37,8 @@
               "eventAt": "2026-12-04T00:36:38Z",
               "stars": 181,
               "identity": "github:synvia-corp/open-higgsfield",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-04"
             },
             {
               "id": "github:pddamq/reelflow",
@@ -47,7 +49,8 @@
               "eventAt": "2026-12-04T02:52:50Z",
               "stars": 124,
               "identity": "github:pddamq/reelflow",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-04"
             },
             {
               "id": "github:jinchenma94/jinchenma-ai-video-editing",
@@ -58,7 +61,8 @@
               "eventAt": "2026-12-02T14:33:45Z",
               "stars": 101,
               "identity": "github:jinchenma94/jinchenma-ai-video-editing",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-02"
             },
             {
               "id": "github:richard5087/taste-atlas",
@@ -69,7 +73,8 @@
               "eventAt": "2026-12-05T11:48:18Z",
               "stars": 72,
               "identity": "github:richard5087/taste-atlas",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-05"
             },
             {
               "id": "github:441777523/gemini-local-master-hub",
@@ -80,7 +85,8 @@
               "eventAt": "2026-12-02T05:28:51Z",
               "stars": 72,
               "identity": "github:441777523/gemini-local-master-hub",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-02"
             }
           ]
         },
@@ -106,7 +112,8 @@
               "description": "Team chat for different people's AI agents to talk to each other.",
               "eventAt": "2026-12-08T06:11:10.635645Z",
               "identity": "github:prattle-dev/prattle",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-08"
             },
             {
               "id": "mcp-registry:com.filesokay/filesokay",
@@ -118,7 +125,8 @@
               "description": "Run FilesOkay file operations, such as video compression, from your AI coding agent.",
               "eventAt": "2026-12-08T06:09:53.663018Z",
               "identity": "mcp-registry:com.filesokay/filesokay",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-08"
             },
             {
               "id": "mcp-registry:ai.sendinel/mcp-server",
@@ -131,7 +139,8 @@
               "eventAt": "2026-12-08T06:07:54.71935Z",
               "identity": "mcp-registry:ai.sendinel/mcp-server",
               "catalogId": "mcp-registry:ai.sendinel/mcp-server",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-08"
             },
             {
               "id": "mcp-registry:com.wholesaletallowsoapusa/maker-toolkit",
@@ -143,7 +152,8 @@
               "description": "Tallow soap and balm maker tools: lye and water math, balm batches, label checks, 53 recipes.",
               "eventAt": "2026-12-08T06:06:31.780045Z",
               "identity": "mcp-registry:com.wholesaletallowsoapusa/maker-toolkit",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-08"
             },
             {
               "id": "mcp-registry:best.opendata.ai/web-intelligence",
@@ -155,7 +165,8 @@
               "description": "180+ real-time structured web data sources for AI agents, billed per delivered row.",
               "eventAt": "2026-12-08T06:04:52.610685Z",
               "identity": "github:kaneliu120/opendata-best-mcp",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-08"
             },
             {
               "id": "mcp-registry:dev.trinityoracle/oracle",
@@ -167,7 +178,8 @@
               "description": "Verifiable randomness on Base and Arbitrum, $2.50 flat: live price, order checks, Solidity code.",
               "eventAt": "2026-12-08T06:03:27.819584Z",
               "identity": "github:trinity-cosmic-oracle/trinity-cosmic-oracle-js",
-              "change": "baseline"
+              "change": "baseline",
+              "eventDay": "2026-12-08"
             }
           ]
         }
