@@ -22,10 +22,11 @@ export async function mountDashboard(root, ui, startExample) {
   const [sets, models, runs, reports] = await Promise.all(
     ['datasets', 'models', 'runs', 'inquiries'].map((p) => api('/api/team/' + p)),
   );
+  const archived = runs.filter(r => r.archived).length;
   const active = runs.filter((r) => ['running', 'queued'].includes(r.status)).length;
   root.innerHTML =
     '<div class="page-head"><div><h1>工作概览</h1><p>' +
-    (publicDemo ? '评测集和任务结果保存在当前浏览器。' : '团队评测进度与最近的选型记录') +
+    (publicDemo ? '查看公开模型的实测结果，或在当前浏览器运行自己的评测。' : '团队评测进度与最近的选型记录') +
     '</p></div><a class="' +
     (publicDemo ? 'secondary' : 'primary') +
     '" href="#/tasks/new">' +
@@ -36,7 +37,7 @@ export async function mountDashboard(root, ui, startExample) {
       : '') +
     stats(
       [
-        ['评测任务', runs.length, active + ' 个正在执行或排队', 'tasks'],
+        ['评测任务', runs.length, publicDemo ? archived + ' 份公开实测 · ' + (runs.length - archived) + ' 个个人任务' : active + ' 个正在执行或排队', 'tasks'],
         [
           '可评测题目',
           sets.reduce((n, s) => n + s.readyCount, 0),
@@ -62,7 +63,7 @@ export async function mountDashboard(root, ui, startExample) {
               '">' +
               esc(r.name) +
               '</a><small>' +
-              esc(r.model.name) +
+              esc(r.model.name) + (r.archived ? ' · 公开实测' : '') +
               '</small></td><td>' +
               pill(r.status) +
               '</td><td>' +

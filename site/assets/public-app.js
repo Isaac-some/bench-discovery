@@ -13,7 +13,6 @@ const navigation = {
   models: '模型配置',
   tasks: '评测任务',
   inquiry: '问询台',
-  capabilities: '平台能力',
 };
 document.querySelector('#top-nav').innerHTML = Object.entries(navigation)
   .map(([id, label]) => '<a href="#/' + id + '">' + label + '</a>')
@@ -73,6 +72,10 @@ async function render() {
   ui.closeModal();
   const [base, query = ''] = location.hash.replace(/^#\/?/, '').split('?');
   const [name, id] = base.split('/');
+  if (name === 'capabilities') {
+    location.replace('#/tasks');
+    return;
+  }
   const route = name || 'discover';
   const params = new URLSearchParams(query);
   const root = document.createElement('div');
@@ -96,10 +99,6 @@ async function render() {
         return await mountDiscovery(root, { ui, params });
       case 'wiki':
         return await mountWikiPage(root, { ui, params });
-      case 'capabilities': {
-        const { mountPublicCapabilities } = await import('./team-public-capabilities.js');
-        return mountPublicCapabilities(root);
-      }
       case 'dashboard': {
         const { mountDashboard } = await import('./team-dashboard.js');
         return await mountDashboard(root, ui, startExample);

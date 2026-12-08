@@ -199,7 +199,7 @@ function lockRun(id, fn) {
     : fn(!active.has(id));
 }
 async function readableRun(run, store) {
-  if (!run) throw Error('找不到本浏览器的任务。');
+  if (!run) throw Error('找不到此评测任务。');
   if (run.status !== 'running' || active.has(run.id)) return run;
   return lockRun(run.id, async (free) => {
     if (!free) return run;
@@ -359,10 +359,12 @@ export async function demoRuns(url, options = {}, store) {
   }
   if (section !== 'runs') throw Error('找不到评测接口。');
   if (options.method === 'POST' && (!id || id === 'external')) return start(data, id === 'external', store);
-  if (!id)
-    return Promise.all(
+  if (!id) {
+    const runs = await Promise.all(
       (await store.list('runs')).map(async (r) => publicSummary(await readableRun(r, store))),
     );
+    return runs.sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+  }
   const run = await readableRun(await store.get('runs', id), store);
   if (options.method === 'POST' && action === 'cancel' && run.status === 'running') {
     active.get(id)?.abort();

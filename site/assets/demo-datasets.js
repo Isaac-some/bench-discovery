@@ -299,7 +299,7 @@ export async function demoDatasets(url, options, store) {
   const method = options?.method || 'GET';
   if (method === 'POST' && id === 'public') return importPack(store, JSON.parse(options.body).key);
   if (method === 'GET' && !id)
-    return (await store.list('datasets')).map(summary).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    return (await store.list('datasets')).map(summary).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   if (method === 'GET' && id) {
     const d = await store.get('datasets', decodeURIComponent(id));
     if (!d) throw Error('找不到这个评测集版本。');

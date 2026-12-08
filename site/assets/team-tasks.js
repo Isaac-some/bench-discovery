@@ -3,6 +3,7 @@ const post = (v) => ({ method: 'POST', body: JSON.stringify(v) });
 const pct = (v) => (v == null ? '—' : Number(v.toFixed(1)) + '%');
 const display = (v) => (Array.isArray(v) ? v.join(' → ') : String(v ?? '—'));
 const evidenceLabels = {
+  archive: '公开实测归档',
   browser: '本机已留存',
   saved: '已回写 Wiki',
   failed: '回写失败',
@@ -13,18 +14,21 @@ const evidenceLabels = {
 export async function mountTasks(root, { id, ui, search }) {
   if (id === 'new' || id === 'external') return editor(root, ui, search, id === 'external');
   if (id) return detail(root, ui, id);
-  return list(root, ui);
+  return list(root, ui, search.get('dataset'));
 }
-async function list(root, u) {
+async function list(root, u, datasetId) {
   const [runs, drafts] = await Promise.all([u.api(base + 'runs'), u.api(base + 'drafts')]);
   const { esc, icon, pill, date } = u;
+  const set = datasetId && runs.flatMap(r => r.datasets || []).find(d => d.id === datasetId);
   root.innerHTML =
-    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '查看当前浏览器保存的执行进度、逐题回答和成绩。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
+    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '核对公开实测的模型回答与错例，或查看自己的运行记录。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
     icon('plus') +
     '发布任务</a></div></div>' +
-    '<div class="toolbar"><div class="filters" aria-label="任务状态">' +
+    (datasetId ? '<p class="archive-scope">评测集 · ' + esc(set?.name || datasetId) + ' <a class="text-link" href="#/tasks">查看全部任务</a></p>' : '') +
+    '<div class="toolbar"><div class="filters" aria-label="筛选任务">' +
     [
       ['all', '全部'],
+      ...(u.publicDemo ? [['archive','公开实测'], ['personal','我的任务']] : []),
       ['active', '进行中'],
       ['finished', '已结束'],
       ['draft', '草稿'],
@@ -44,12 +48,10 @@ async function list(root, u) {
       .filter((r) => {
         const active = ['running', 'queued'].includes(r.status);
         return (
-          (filter === 'all' ||
-            (filter === 'draft'
-              ? r.status === 'draft'
-              : filter === 'active'
-                ? active
-                : !active && r.status !== 'draft')) &&
+          (!datasetId || r.datasets?.some(d => d.id === datasetId) || r.datasetIds?.includes(datasetId)) &&
+          (filter === 'all' || (filter === 'archive' && r.archived) || (filter === 'personal' && !r.archived) ||
+           (filter === 'draft' && r.status === 'draft') || (filter === 'active' && active) ||
+           (filter === 'finished' && !active && r.status !== 'draft')) &&
           (r.name + ' ' + (r.model?.name || '')).toLowerCase().includes(query.value.trim().toLowerCase())
         );
       });
@@ -65,7 +67,7 @@ async function list(root, u) {
               '">' +
               esc(r.name) +
               '</a><small>' +
-              esc(r.model?.name || '待发布') +
+              esc(r.model?.name || '待发布') + (r.archived ? ' · 公开实测' : '') +
               '</small></td><td>' +
               (draft ? pill('草稿') : pill(r.status)) +
               '</td><td>' +
@@ -318,13 +320,13 @@ async function detail(root, u, id) {
           ['任务进度', r.processed + ' / ' + r.total, r.errors + ' 题调用失败'],
           [
             '执行方式',
-            r.source === 'offline' ? '本地规则' : r.source === 'external' ? '外部回传' : '模型直连',
+            r.archived ? '本机模型推理' : r.source === 'offline' ? '本地规则' : r.source === 'external' ? '外部回传' : '模型直连',
             r.datasets.length + ' 个评测集版本',
           ],
           [
             '知识留存',
             evidenceLabels[r.evidenceStatus] || '等待回写',
-            r.evidenceStatus === 'browser' ? '仅在当前浏览器保存本次评测记录' : r.evidenceStatus === 'unmapped' ? '题目缺少匹配的能力维度' : '仅绑定本次版本与评测范围',
+            r.archived ? '可查看本轮逐题输出与耗时' : r.evidenceStatus === 'browser' ? '仅在当前浏览器保存本次评测记录' : r.evidenceStatus === 'unmapped' ? '题目缺少匹配的能力维度' : '仅绑定本次版本与评测范围',
           ],
         ]
           .map(
@@ -341,6 +343,11 @@ async function detail(root, u, id) {
           )
           .join('') +
         '</div>' +
+        (r.archived ? '<section class="panel archive-method"><h2>实测方法</h2><p>' + esc(r.methodology) +
+          '</p><p><a class="text-link" target="_blank" rel="noreferrer" href="' + esc(r.model.cardUrl || r.model.url) + '">' +
+          esc(r.model.name) + ' · 模型来源 ↗</a></p>' +
+          (r.systemPrompt ? '<details><summary>查看本轮系统提示词</summary><pre>' + esc(r.systemPrompt) + '</pre></details>' : '') +
+          '</section>' : '') +
         '<section class="panel pad"><div class="panel-head" style="padding:0 0 12px"><h2>评测范围</h2>' +
         (r.evidenceStatus === 'failed' ? '<button class="secondary" data-sync>重试回写</button>' : '') +
         '</div><div class="row wrap">' +
@@ -426,9 +433,12 @@ async function detail(root, u, id) {
                   '<div class="result-pair"><div><small>标准答案</small><pre>' +
                   esc(display(i.expected)) +
                   '</pre></div><div><small>模型原始回答</small><pre>' +
-                  esc(i.output || i.error || '等待输出') +
-                  '</pre></div></div><small class="muted">' +
-                  esc(i.rule) +
+                  esc((i.rawOutput ?? i.output) || i.error || (r.archived ? '（空回答）' : '等待输出')) +
+                  '</pre></div></div>' +
+                  (r.archived && i.rawOutput !== undefined && i.rawOutput !== i.output
+                    ? '<p class="archive-graded">用于判分的答案 <strong>' + esc(i.output || '未提取到答案') + '</strong></p>' : '') +
+                  '<small class="muted">' +
+                  esc(({ exact:'文本匹配', choice:'选项匹配', numeric:'数值匹配', sequence:'顺序匹配' })[i.rule] || i.rule) +
                   ' · ' +
                   (i.durationMs == null ? '未记录耗时' : i.durationMs + ' ms') +
                   '</small></div></details>'
@@ -454,7 +464,7 @@ async function detail(root, u, id) {
         expanded = 0;
         paint();
       };
-      root.querySelectorAll('details').forEach(
+      root.querySelectorAll('details[data-index]').forEach(
         (el) =>
           (el.ontoggle = () => {
             if (el.open) expanded = Number(el.dataset.index);

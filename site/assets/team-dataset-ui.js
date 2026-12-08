@@ -49,8 +49,11 @@ export async function mountDatasets(container, { id, ui }) {
   container.replaceChildren(root);
   root.innerHTML = '<p class="muted" role="status">正在读取评测集…</p>';
   try {
-    if (id) showDetail(root, await ui.api(endpoint + '/' + encodeURIComponent(id)), ui);
-    else showList(root, await ui.api(endpoint), ui);
+    if (id) {
+      const dataset = await ui.api(endpoint + '/' + encodeURIComponent(id));
+      const runs = dataset.archived ? await ui.api('/api/team/runs') : [];
+      showDetail(root, dataset, ui, runs.filter(r => r.archived && r.datasetId === id));
+    } else showList(root, await ui.api(endpoint), ui);
   } catch (error) {
     root.innerHTML =
       '<section class="panel ds-box"><h2>无法读取评测集</h2><p class="error"></p><button class="secondary" type="button">重试</button></section>';
@@ -61,21 +64,24 @@ export async function mountDatasets(container, { id, ui }) {
 
 function showList(root, datasets, ui) {
   const { esc } = ui;
+  const published = datasets.filter(d => d.archived);
+  const personal = datasets.filter(d => !d.archived);
   root.innerHTML = `<header class="page-head"><div><h1>评测集</h1><p class="muted">管理样本、标准答案和评测所需的素材。</p></div>
     <div class="actions">${ui.publicDemo ? '<button class="secondary" type="button" data-compose>手工录题</button>' : ''}<button class="primary" type="button" data-upload>${ui.publicDemo ? '导入评测集' : '上传评测集'}</button></div></header>
     <section class="panel ds-library"><div class="toolbar ds-tabs"><div role="group" aria-label="评测集来源">
-      <button type="button" aria-pressed="true" data-tab="mine">${ui.publicDemo ? '我的评测集' : '团队评测集'} <span>${datasets.length}</span></button>
-      <button type="button" aria-pressed="false" data-tab="public">公开样例</button></div>
+      ${ui.publicDemo ? `<button type="button" data-tab="archive">公开评测集 <span>${published.length}</span></button>` : ''}
+      <button type="button" data-tab="mine">${ui.publicDemo ? '我的评测集' : '团队评测集'} <span>${personal.length}</span></button>
+      <button type="button" data-tab="public">${ui.publicDemo ? '更多题包' : '公开样例'}</button></div>
       <input class="ds-dataset-search" type="search" aria-label="搜索评测集" placeholder="搜索评测集名称"></div>
       <div data-content></div></section>`;
   const content = root.querySelector('[data-content]');
   const search = root.querySelector('input[type=search]');
-  let tab = 'mine';
+  let tab = ui.publicDemo ? 'archive' : 'mine';
   function render() {
     root
       .querySelectorAll('[data-tab]')
       .forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
-    search.hidden = tab !== 'mine';
+    search.hidden = tab === 'public';
     if (tab === 'public') {
       content.innerHTML =
         '<div class="ds-public">' +
@@ -89,15 +95,25 @@ function showList(root, datasets, ui) {
         '</div><p class="ds-notice" role="status"></p>';
       return;
     }
-    const filtered = datasets.filter((d) =>
-      String(d.name).toLowerCase().includes(search.value.trim().toLowerCase()),
-    );
+    const collection = tab === 'archive' ? published : personal;
+    const term = search.value.trim().toLowerCase();
+    const filtered = collection.filter(d => [d.name, d.description, d.source?.title]
+      .some(value => value?.toLowerCase().includes(term)));
     if (!filtered.length) {
-      content.innerHTML = datasets.length
+      content.innerHTML = collection.length
         ? '<div class="empty"><h2>没有匹配的评测集</h2><p>可以缩短搜索词再试一次。</p></div>'
         : '<div class="empty ds-welcome"><h2>添加第一份评测集</h2><p>' +
           (ui.publicDemo ? '导入自己的题目，或选择订单数值样例开始评测。题目只保存在当前浏览器。' : '上传自己的题目，或用 3 道公开数学题跑通一次评测。') +
           '</p><button class="secondary" type="button" data-browse>浏览公开样例</button></div>';
+      return;
+    }
+    if (tab === 'archive') {
+      content.innerHTML = '<div class="archive-library">' + filtered.map(d => `
+        <article><p class="archive-meta">${esc(d.source.title)}</p>
+          <h2><a href="${href(d.id)}">${esc(d.name)}</a></h2>
+          <p>${esc(d.description)}</p>
+          <footer><span>${number(d.sampleCount)} 道样本 · ${esc(d.source.license)}</span>
+            <a class="text-link" href="${href(d.id)}">查看题目 →</a></footer></article>`).join('') + '</div>';
       return;
     }
     content.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>可发布</th><th>版本</th><th>导入时间</th></tr></thead>
@@ -119,7 +135,8 @@ function showList(root, datasets, ui) {
     const button = event.target.closest('button');
     if (!button) return;
     if (button.hasAttribute('data-tab') || button.hasAttribute('data-browse')) {
-      tab = button.dataset.tab || 'public';
+      tab = button.dataset.tab || (ui.publicDemo ? 'archive' : 'public');
+      search.value = '';
       render();
       return;
     }
@@ -261,12 +278,12 @@ function uploadDialog(root, ui) {
   };
 }
 
-function showDetail(root, dataset, ui) {
+function showDetail(root, dataset, ui, runs) {
   const { esc } = ui,
     rows = dataset.samples;
   let release = () => {};
   root.innerHTML = `<header class="page-head"><div><a href="#/datasets" class="ds-back">‹ 评测集</a><h1>${esc(dataset.name)}</h1>
-      <p class="muted">版本 <code>${esc(dataset.version)}</code> · 导入于 ${esc(when(dataset.createdAt))}</p></div>
+      <p class="muted">${dataset.archived ? esc(dataset.description) : '版本 <code>' + esc(dataset.version) + '</code> · 导入于 ' + esc(when(dataset.createdAt))}</p></div>
     ${dataset.readyCount ? `<a class="primary" href="#/tasks/new?dataset=${encodeURIComponent(dataset.id)}">用此版本发布任务</a>` : ''}</header>
     <div class="ds-stats">${[
       ['全部样本', dataset.sampleCount],
@@ -276,7 +293,17 @@ function showDetail(root, dataset, ui) {
     ]
       .map(([label, v]) => `<div class="panel"><span>${label}</span><strong>${number(v)}</strong></div>`)
       .join('')}</div>
-    ${dataset.source ? `<p class="ds-source">来源 · <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a> · ${dataset.source.licenseUrl ? `<a href="${esc(dataset.source.licenseUrl)}" target="_blank" rel="noreferrer">${esc(dataset.source.license)}</a>` : esc(dataset.source.license)}</p>` : ''}
+    ${dataset.archived ? `<section class="panel archive-provenance"><header><h2>样本来源</h2><a class="text-link" href="#/tasks?dataset=${encodeURIComponent(dataset.id)}">查看实测任务 →</a></header>
+      <dl><div><dt>原始数据</dt><dd><a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a></dd></div>
+      <div><dt>评测范围</dt><dd>${esc(dataset.source.split)} · ${number(dataset.sampleCount)} / ${number(dataset.source.population)} 题</dd></div>
+      <div><dt>抽样方式</dt><dd>${esc(dataset.source.selection)}</dd></div>
+      <div><dt>署名与许可</dt><dd>${esc(dataset.source.attribution)} · <a href="${esc(dataset.source.licenseUrl)}" target="_blank" rel="noreferrer">${esc(dataset.source.license)}</a></dd></div>
+      <div><dt>题目整理</dt><dd>${esc(dataset.source.changes)}</dd></div></dl>
+      ${sourceNotices(dataset.source, esc)}
+      </section>` : dataset.source ? `<p class="ds-source">来源 · <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a> · ${dataset.source.licenseUrl ? `<a href="${esc(dataset.source.licenseUrl)}" target="_blank" rel="noreferrer">${esc(dataset.source.license)}</a>` : esc(dataset.source.license)}</p>` : ''}
+    ${runs.length ? `<section class="panel archive-comparison"><header><h2>同题模型对照</h2><span>本次 ${number(rows.length)} 道公开样本</span></header>
+      <div>${runs.map(run => `<a href="#/tasks/${encodeURIComponent(run.id)}"><span>${esc(run.model.name)}</span>
+      <strong>${Number(run.score.toFixed(1))}%</strong><small>${run.passed} / ${run.scored} 题答对</small><span class="text-link">逐题结果 →</span></a>`).join('')}</div></section>` : ''}
     <section class="panel ds-library"><div class="toolbar ds-sample-tools"><h2>样本核对</h2><select aria-label="筛选样本状态">
       <option value="all">全部状态</option><option value="ready">可发布评测</option><option value="pending">金标待复核</option><option value="missing">素材缺失或不可读</option></select>
       <input class="ds-dataset-search" type="search" aria-label="搜索样本" placeholder="搜索题号、问题或类别"></div>
@@ -345,6 +372,17 @@ function showDetail(root, dataset, ui) {
     render();
   };
   render();
+}
+
+function sourceNotices(source, esc) {
+  if (!source.notices?.length && !source.originalTask && !source.downloadUrl) return '';
+  const link = (url, label) => '<a target="_blank" rel="noreferrer" href="' + esc(url) + '">' + label + '</a>';
+  return '<details class="archive-notices"><summary>查看原始文件与许可</summary>' +
+    (source.downloadUrl ? '<p>' + link(source.downloadUrl, '官方数据包') + ' · <code>' + esc(source.member) + '</code></p>' : '') +
+    (source.originalTask ? '<p>' + link(source.originalTask, '原始任务说明') + ' · ' +
+      link(source.originalLicenseUrl, '原任务 Apache-2.0 许可') + '</p>' : '') +
+    (source.notices || []).map(notice => '<pre lang="en">' + esc(notice) + '</pre>').join('') +
+    '</details>';
 }
 
 function sampleDetail(d, s, ui) {

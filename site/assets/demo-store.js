@@ -1,4 +1,6 @@
 // Only this browser opens the demonstration database. Blobs remain in IndexedDB with their datasets.
+import { archiveRecords, isArchiveId } from './demo-archive.js';
+
 const collections = ['datasets', 'assets', 'models', 'runs', 'drafts', 'selections', 'reports'];
 let connection;
 
@@ -39,8 +41,16 @@ async function transact(names, mode, operation) {
 }
 
 export const demoStore = {
-  list: (name) => transact(name, 'readonly', (tx) => tx.objectStore(name).getAll()),
-  get: (name, id) => transact(name, 'readonly', (tx) => tx.objectStore(name).get(id)),
+  async list(name) {
+    const [personal, archive] = await Promise.all([
+      transact(name, 'readonly', tx => tx.objectStore(name).getAll()), archiveRecords(name),
+    ]);
+    return [...personal, ...archive];
+  },
+  async get(name, id) {
+    if (isArchiveId(name, id)) return (await archiveRecords(name)).find(row => row.id === id);
+    return transact(name, 'readonly', tx => tx.objectStore(name).get(id));
+  },
   put: (name, row) => transact(name, 'readwrite', (tx) => tx.objectStore(name).put(row)),
   remove: (name, id) => transact(name, 'readwrite', (tx) => tx.objectStore(name).delete(id)),
   putAll(entries) {
