@@ -1,6 +1,7 @@
+import { sampleBrowserVideo } from './browser-frames.js';
 import { arithmeticAnswer } from './demo-arithmetic.js';
 import { scoreTeamAnswer } from './team-score.js';
-import { targetUrl, checkAsset, requestFor, readOutput } from './team-model-protocols.js';
+import { targetUrl, checkAsset, requestFor, readOutput, videoInputConfig, browserExecutionVersion, recordedBrowserVersion } from './team-model-protocols.js';
 
 const remoteProtocols = new Set(['openai-chat','openai-responses','anthropic','gemini']);
 
@@ -57,7 +58,7 @@ function base64(bytes) {
     chunks.push(btoa(String.fromCharCode(...bytes.subarray(i, i+24576))));
   return chunks.join('');
 }
-async function partsFor(row, model, store) {
+async function partsFor(row, model, store, signal) {
   const parts = [{ text: row.sentInput }];
   let size = 0;
   for (const asset of row.attachments) {
@@ -67,7 +68,11 @@ async function partsFor(row, model, store) {
       throw Error('找不到此题的附件或格式不匹配。');
     size += blob.size;
     if (size > 70 * 1024 * 1024) throw Error('本题附件超过内联请求容量，请使用较短片段。');
-    if (mime.startsWith('text/') || mime === 'application/json') parts.push({text:await blob.text()});
+    if (mime.startsWith('video/') && model.videoInput?.mode === 'frames') {
+      const frames = await sampleBrowserVideo(blob,model.videoInput.count,signal);
+      (row.frameInputs ||= []).push({assetId:asset.id,seconds:frames.map(f => f.time)});
+      for (const f of frames) parts.push({text:'视频帧 · ' + f.time.toFixed(3) + ' 秒'},{mime:'image/jpeg',data:f.data});
+    } else if (mime.startsWith('text/') || mime === 'application/json') parts.push({text:await blob.text()});
     else parts.push({mime,data:base64(new Uint8Array(await blob.arrayBuffer()))});
   }
   return parts;
@@ -166,7 +171,7 @@ async function execute(run, controller, apiKey, store) {
     const start = performance.now();
     try {
       // Standard answers, categories and filenames stay in browser storage.
-      const parts = await partsFor(row,run.model,store);
+      const parts = await partsFor(row,run.model,store,controller.signal);
       controller.signal.throwIfAborted();
       const result = await predict(run.model, apiKey, parts, controller.signal);
       if (controller.signal.aborted) break;
@@ -211,9 +216,15 @@ async function readableRun(run, store) {
     return latest;
   });
 }
+async function visibleRun(run) {
+  if (!run.model) return run;
+  const {baseUrl,apiKey,...model} = run.model;
+  if (run.source === 'direct') model.evaluationVersion = await recordedBrowserVersion(run);
+  return {...run,model};
+}
 function publicSummary(run) {
   const { items, ...summary } = run;
-  return summary;
+  return visibleRun(summary);
 }
 async function snapshot(ids, model, store) {
   if (!Array.isArray(ids) || !ids.length) throw Error('请选择评测集。');
@@ -239,6 +250,7 @@ async function snapshot(ids, model, store) {
       items.push({
         datasetId: id,
         sampleId: s.id,
+        capabilityId: s.capabilityId,
         category: s.category,
         rule: s.rule,
         expected: s.expected,
@@ -279,18 +291,32 @@ async function start(data, external, store) {
       if (!free) throw Error('任务正在发布，请稍后查看任务列表。');
       if (data.draftId && !(await store.get('drafts', data.draftId))) throw Error('找不到要发布的草稿。');
       const name = text(data.name, '任务名称');
+      if (external && data.solutionDetails != null && (typeof data.solutionDetails !== 'string' || data.solutionDetails.length > 1200))
+        throw Error('方案组成说明最多 1200 字。');
       const model = external
         ? {
             name: text(data.solutionName, '方案名称'),
             modelId: text(data.solutionVersion, '方案版本'),
+            ...(data.solutionDetails?.trim() ? {composition:data.solutionDetails.trim()} : {}),
             protocol: 'external',
           }
-        : await getModel(data.modelId, store);
+        : {...await getModel(data.modelId, store), videoInput:videoInputConfig(data.videoInput)};
       if (!external && !model.enabled) throw Error('该执行模型已停用。');
       if (!external && !model.builtin) confirmDestination(model, data.destination);
       const selection = data.selectionId ? await store.get('selections', data.selectionId) : null;
       if (data.selectionId && !selection) throw Error('找不到关联的候选方案。');
       const { datasets, items } = await snapshot(data.datasetIds, external ? null : model, store);
+      if (!external) {
+        if (!items.some(row => row.attachments.some(a => a.mime?.startsWith('video/')))) {
+          if (model.videoInput.mode === 'frames') throw Error('抽帧仅适用于含视频附件的评测集。');
+          delete model.videoInput;
+        }
+        if (!model.builtin) {
+          model.evaluationVersion = await browserExecutionVersion(model);
+          if (!model.evaluationVersion) throw Error('无法确定该模型配置的测评版本。');
+          model.identityVersion = 1;
+        }
+      }
       if (!external && !model.builtin) {
         const mimeCounts = {};
         for (const row of items) for (const asset of row.attachments)
@@ -351,6 +377,7 @@ export async function demoRuns(url, options = {}, store) {
       name: text(data.name, '任务名称'),
       datasetIds: data.datasetIds || [],
       modelId: data.modelId || '',
+      videoInput: data.videoInput,
       selectionId: data.selectionId || '',
       updatedAt: now(),
     };
@@ -370,5 +397,5 @@ export async function demoRuns(url, options = {}, store) {
     active.get(id)?.abort();
     channel?.postMessage(id);
   }
-  return run;
+  return visibleRun(run);
 }

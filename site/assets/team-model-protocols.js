@@ -32,6 +32,10 @@ export function checkAsset(asset, model) {
   const mime = asset.mime?.split(';')[0]?.toLowerCase() || '';
   if (!asset.readable) throw Error('附件不可读：' + asset.name);
   if (mime.startsWith('video/')) {
+    if (model.videoInput?.mode === 'frames') {
+      if (!model.inputs?.includes('image')) throw Error('抽帧需要已开启图片输入的模型。');
+      return mime;
+    }
     if (model.protocol !== 'gemini' || !model.inputs.includes('video'))
       throw Error('视频题需要已启用视频输入的 Gemini 接口。');
   } else if (mime.startsWith('image/')) {
@@ -121,4 +125,56 @@ export function readOutput(protocol, data) {
   if (typeof output !== 'string' || !output.trim()) throw Error('模型没有返回可评分文本。');
   if (new TextEncoder().encode(output).byteLength > 512 * 1024) throw Error('模型回答超过单题记录容量。');
   return { output, usage: data.usage ?? data.usageMetadata ?? null };
+}
+
+export function videoInputConfig(value) {
+  if (!value || value.mode === 'direct') return {mode:'direct'};
+  if (value.mode !== 'frames' || !Number.isInteger(value.count) || value.count < 1 || value.count > 16)
+    throw Error('请选择直接输入，或为每段视频均匀抽取 1 至 16 张图片。');
+  return {mode:'frames',count:value.count};
+}
+
+export function frameTimes(duration, count) {
+  if (!Number.isFinite(duration) || duration <= 0) throw Error('无法读取视频时长。');
+  return Array.from({length:count}, (_,index) => (index + 0.5) * duration / count);
+}
+
+export function videoInputVersion(model, environment) {
+  return model.videoInput?.mode === 'frames'
+    ? model.modelId + ' · 均匀抽帧 ' + model.videoInput.count + ' 张 · ' + environment + ' v1'
+    : model.modelId;
+}
+
+
+// A recorded execution belongs to its concrete endpoint, wire protocol, input settings and harness.
+// Only the digest leaves the task snapshot. Credentials are never part of an identity.
+export function executionSettings(model, harness) {
+  if (!['openai-chat','openai-responses','anthropic','gemini'].includes(model.protocol) ||
+      !model.modelId || !model.baseUrl || !Array.isArray(model.inputs)) return null;
+  try {
+    const endpoint = targetUrl(model.baseUrl, model.protocol, model.modelId);
+    const input = videoInputConfig(model.videoInput);
+    return JSON.stringify([1, harness, model.protocol, endpoint.href, model.modelId,
+      [...new Set(model.inputs)].sort(), input.mode, input.count ?? null]);
+  } catch {
+    return null;
+  }
+}
+
+export function executionVersion(model, harness, fingerprint) {
+  return videoInputVersion(model, harness) + ' · 配置 ' + fingerprint;
+}
+
+export async function browserExecutionVersion(model) {
+  const settings = executionSettings(model, '浏览器');
+  if (!settings) return null;
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(settings)));
+  const fingerprint = Array.from(bytes.slice(0,16), b => b.toString(16).padStart(2,'0')).join('');
+  return executionVersion(model, '浏览器', fingerprint);
+}
+
+export function recordedBrowserVersion(run) {
+  if (run.source !== 'direct' || run.model.identityVersion === 1)
+    return run.model.evaluationVersion || (run.source === 'direct' ? null : run.model.modelId);
+  return browserExecutionVersion(run.model);
 }

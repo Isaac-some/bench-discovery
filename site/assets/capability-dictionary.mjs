@@ -1,4 +1,4 @@
-export const dictionaryVersion = '1.0.0';
+export const dictionaryVersion = '1.1.0';
 
 export const capabilityAxes = [
  ['perception','感知识别'], ['reasoning','关系与推理'], ['creation','生成与编辑'],
@@ -21,7 +21,8 @@ const groups = [
   ['state-recognition','状态识别','识别指定对象在某时刻或片段所处的状态。','输出能判断指定状态，实测与对应对象和范围的标签对照。'],
  ]],
  ['perception','actions','动作与变化识别',[
-  ['action-recognition','动作识别','判断对象做了什么动作，或镜头如何运动。','输出能识别指定动作，测试证据保留动作类型和输入模态。'],
+  ['camera-motion-recognition','运镜识别','以背景为参照判断相机运动，包括摄影机静止而主体移动的情况。','输出应与相机运动标注对照，并注明主体运动和可观察条件。'],
+  ['action-recognition','动作识别','判断人物或物体做了什么动作，或主体如何运动。','输出能识别指定动作，测试证据保留动作类型和输入模态。'],
   ['change-recognition','变化识别','判断指定对象是否发生变化，或识别变化类型。','输出能指出指定变化，实测以变化前后的样本或标注为准。'],
  ]],
  ['perception','localization','位置与区间定位',[
@@ -94,12 +95,37 @@ const groups = [
  ]],
 ];
 
+export const cameraMotionTerms = ['运镜', '镜头运动', '相机运动', '摄影机运动', 'camera motion'];
+const aliases = {
+  'camera-motion-recognition': cameraMotionTerms,
+  'action-recognition': ['主体动作', '主体运动', '主体移动'],
+  'change-recognition': ['对象状态变化', '状态变化'],
+  'visual-text-transcription': ['OCR', '图片文字转录'],
+  'speech-transcription': ['ASR', '语音转写'],
+};
+
 export const capabilityDictionary = groups.flatMap(([axisId,groupId,groupName,items]) =>
  items.map(([id,name,requirementRubric,resourceRubric]) =>
-  ({id,name,axisId,groupId,groupName,requirementRubric,resourceRubric})));
+  ({id,name,axisId,groupId,groupName,requirementRubric,resourceRubric,aliases:aliases[id] || []})));
 
 export const capabilityById = new Map(capabilityDictionary.map(item => [item.id,item]));
 export const matchTags = {
  formats: ['scan-pdf','text-pdf','image','audio','video','text','markdown','docx','csv','json','html','code','model-3d'],
  conditions: ['page-index','reading-order','timestamps','coordinates','local-only','open-source','api-access','batch','chinese','english','whole-book'],
 };
+
+// The same subject must own a camera-motion question at discovery and at writeback.
+
+export const categoryCapabilities = new Map(Object.entries({
+  方向: 'relative-direction',
+  '左右、方向测试': 'relative-direction',
+  动作识别测试: 'action-recognition',
+  主体运动: 'action-recognition',
+  动作先后测试: 'event-ordering',
+  景别测试: 'attribute-recognition',
+  对象状态变化: 'change-recognition',
+  数学推理: 'constraint-deduction',
+  数学应用题: 'constraint-deduction',
+  ...Object.fromEntries(cameraMotionTerms.flatMap(term =>
+    [[term, 'camera-motion-recognition'], [term + '测试', 'camera-motion-recognition']])),
+}));

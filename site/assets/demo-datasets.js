@@ -1,6 +1,6 @@
 // Imports stay in this browser. Public packs load only their fixed, publisher-attributed resources.
 import { perceptionVideo, perceptionQuestion, perceptionSource } from './team-perception-example.js';
-import { normalizeSamples } from './team-dataset-format.js';
+import { normalizeSamples, attachmentCountsFor } from './team-dataset-format.js';
 import { capabilityById } from './capability-dictionary.mjs';
 import { zipDirectory, zipMember } from './requirement-document.js';
 
@@ -216,10 +216,7 @@ async function sha(bytes) {
 }
 function summary(d) {
   const { samples, ...record } = d;
-  const attachmentCounts = {};
-  for (const s of samples) if (s.ready && s.goldStatus === 'confirmed')
-    for (const asset of s.attachments) attachmentCounts[asset.mime] = (attachmentCounts[asset.mime] || 0) + 1;
-  return {...record,attachmentCounts};
+  return {...record,attachmentCounts:attachmentCountsFor(samples)};
 }
 async function persist(store, id, name, version, parsed, source) {
   const samples = normalizeSamples(parsed, capabilityById);

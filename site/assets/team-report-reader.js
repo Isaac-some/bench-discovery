@@ -1,3 +1,4 @@
+import { archivedPilotComposition } from './team-pilot-solutions.js';
 import { wikiRoute } from './team-wiki-page.js';
 
 export const esc = (value) =>
@@ -134,8 +135,8 @@ function measurementGroup(g) {
           '">评测任务</a> · ' +
           esc(r.passed) +
           ' / ' +
-          esc(r.evaluated) +
-          ' 条样本通过</li>',
+          esc(r.total ?? r.evaluated) +
+          ' 条样本通过' + (r.total != null && r.total !== r.evaluated ? '，已判 ' + esc(r.evaluated) + ' 条' : '') + '</li>',
       )
       .join('') +
     '</ul></li>'
@@ -354,13 +355,39 @@ function audit(report) {
   );
 }
 
+const projectLabels = {unranked:'仅对照（总权重为零）',preferred:'池内首选',provisional:'待验证首选',tied:'并列首选',none:'全池未达标',insufficient:'现有证据不可区分'};
+function projectHeading(match) {
+  return [projectLabels[match.status], ...match.leaders.map(c => c.name + ' · ' + c.version)].join(' / ');
+}
+function projectHtml(match) {
+  const heading = esc(projectHeading(match));
+  const details = match.candidates.map(c => {
+    const configs = [...new Set(c.axes.flatMap(a => a.runs.map(r =>
+      r.composition || archivedPilotComposition(c.name, c.version, r.taskId))).filter(Boolean))];
+    const composition = configs.length
+      ? '<p><strong>方案组成与输入</strong></p>' + configs.map(v => '<p>' + esc(v) + '</p>').join('')
+      : '<p>尚未记录本版本的方案组成，可查看下方逐题证据。</p>';
+    const criteria = c.conditions.map(h => h.condition + ' · ' + ({met:'已核实',conflict:'冲突',unknown:'待核实'})[h.status] + (h.evidence ? ' · ' + h.evidence : ''));
+    const bounds = (low, high) => low == null ? '未加权' : low === high ? low.toFixed(1) : low.toFixed(1) + ' 至 ' + high.toFixed(1);
+    const rows = c.axes.map(a => {
+      const runs = a.runs.map(r => '<a href="#/tasks/' + encodeURIComponent(r.taskId) + '" data-task="' + esc(r.taskId) + '">' +
+        esc(r.passed + '/' + r.total + ' 通过，已判 ' + r.evaluated + ' 题') + '</a>').join('、');
+      return '<li><strong>' + esc(a.label + ' · ' + a.scene) + '</strong><p>' + esc('权重 ' + a.weight + (a.targetPercent == null ? '' : (a.priority === 'ordinary' ? ' · 达标封顶 ' : ' · 重点目标 ') + a.targetPercent + '%') + (a.minPercent == null ? '' : ' · 最低 ' + a.minPercent + '%')) +
+        ' · ' + esc((a.runs.length ? '观测范围 ' : '未知，可能范围 ') + bounds(a.low, a.high) + '%') + ' · ' + (runs || '缺少实测') + '</p>' + (a.gap ? '<small>' + esc(a.gap) + '</small>' : '') + '</li>';
+    }).join('');
+    return disclosure(c.name + ' · ' + c.version + (c.excluded ? ' · 硬条件冲突' : ''),
+      composition + '<p>加权贡献范围 ' + esc(bounds(c.lower, c.upper)) + '</p><ul>' + rows + lines(criteria) + '</ul>' + (c.nextTest ? '<p>' + esc(c.nextTest) + '</p>' : ''));
+  }).join('');
+  return '<p class="rr-lead">' + heading + '</p><p>按可核实贡献的下界比较。缺测项保留可能范围，复测结果保留最低与最高值。</p>' + details;
+}
+
 export function renderReportReader(box, report, { onSelectCandidate, onOpenTask } = {}) {
   const steps = report.steps || [],
     retrieval = report.retrieval,
     gaps = report.gaps || [];
   const candidates = steps.flatMap((s) => s.candidates || []);
-  const count = report.candidateCount ?? new Set(candidates.map((c) => c.uri || c.name)).size;
-  const tested = new Set(
+  const count = report.projectMatch?.candidates.length ?? report.candidateCount ?? new Set(candidates.map((c) => c.uri || c.name)).size;
+  const tested = report.projectMatch ? report.projectMatch.candidates.filter(c => c.axes.some(a => a.runs.length)).length : new Set(
     candidates.filter((c) => c.observations?.some((o) => o.runs?.length)).map((c) => c.uri || c.name),
   ).size;
   const hits = retrieval?.hits || [];
@@ -383,10 +410,15 @@ export function renderReportReader(box, report, { onSelectCandidate, onOpenTask 
   const docTitle = doc?.text?.match(/^#\s+([^\n]+)/m)?.[1];
   const firstSentence = clean(docTitle || report.title || '问询报告').split(/[\n。！？；：]/u)[0];
   const topic = firstSentence.length > 40 ? firstSentence.split(/[，,]/u)[0] : firstSentence;
+  const missingFromProfile = report.projectProfile && report.projectDraft ? [
+    ...report.projectDraft.axes.filter(a => !report.projectProfile.axes.some(v => v.capabilityId === a.capabilityId)).map(a => a.label),
+    ...report.projectDraft.hardConditions.filter(h => !(report.projectProfile.hardConditions || []).includes(h.condition)).map(h => h.condition),
+  ] : [];
+  const scopeNote = missingFromProfile.length ? '以下原文要求尚待纳入本次比较：' + missingFromProfile.join('、') + '。' : '';
   const testedSummary = tested
     ? '其中 ' + fmt(tested) + ' 个候选关联了团队评测记录。'
     : '这些候选的业务效果仍需团队样本验证。';
-  const lead = report.example
+  const lead = report.projectMatch ? projectHeading(report.projectMatch) + '。' + tested + ' 个配置有可追溯实测。' + scopeNote : report.example
     ? '示例选取了 ' + fmt(count) + ' 个候选，可查看其公开依据并带入评测。'
     : count
     ? '找到 ' + fmt(count) + ' 个可供评测的候选。' + testedSummary
@@ -411,6 +443,13 @@ export function renderReportReader(box, report, { onSelectCandidate, onOpenTask 
           ? '<p class="rr-meta">' + esc(report.extraction.reason) + '</p>'
           : ''),
     },
+    {id:'profile-draft', label:'需求画像草稿', html:report.projectDraft && (report.projectDraft.axes.length || report.projectDraft.hardConditions.length) ?
+      '<p>从需求原文提取，项目权重和题组由负责人核对。</p><ul>' +
+      report.projectDraft.axes.map(a => '<li><strong>' + esc(a.label) + '</strong> · ' +
+        esc('目标 ' + (a.targetPercent == null ? '待核对' : a.targetPercent + '%') + ' · 下限 ' + (a.minPercent == null ? '待核对' : a.minPercent + '%') + ' · 权重 ' + (a.weight ?? '待核对')) +
+        a.sources.map(s => '<p>' + esc(s.fileName + ' · ' + s.quote) + '</p>').join('') + '</li>').join('') +
+      report.projectDraft.hardConditions.map(h => '<li>硬条件 · ' + esc(h.condition) + '<p>' + esc(h.fileName + ' · ' + h.quote) + '</p></li>').join('') + '</ul>' : ''},
+    {id:'project', label:'项目画像与首选', html: report.projectMatch ? projectHtml(report.projectMatch) : ''},
     {
       id: 'gaps',
       label: '证据缺口',

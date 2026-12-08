@@ -44,7 +44,7 @@ const ui = { ...workspaceUI(api), publicDemo: true, wikiTitle: '公开知识库'
 document.querySelector('.dock').innerHTML = [
   ['tasks/new', 'plus', '发布评测任务'],
   ['datasets', 'upload', '打开评测集'],
-  ['inquiry', 'inquiry', '查看问询示例'],
+  ['inquiry', 'inquiry', '打开问询台'],
 ]
   .map(
     ([route, icon, label]) =>
@@ -112,6 +112,10 @@ async function render() {
         return await mountModels(root, { id, ui });
       }
       case 'tasks': {
+        if (id && decodeURIComponent(id).startsWith('pilot:')) {
+          const { mountPilotAnswers } = await import('./demo-project.js');
+          return await mountPilotAnswers(root, decodeURIComponent(id));
+        }
         const { mountTasks } = await import('./team-tasks.js');
         const stop = await mountTasks(root, { id, ui, search: params });
         if (version === generation) cleanup = stop;

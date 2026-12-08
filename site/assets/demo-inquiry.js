@@ -1,3 +1,4 @@
+import { createProject, mountProjectForm, projectChoices } from './demo-project.js';
 import { esc, renderReportReader } from './team-report-reader.js';
 
 const pdfSources = [
@@ -168,8 +169,15 @@ function getScenario(id) {
 export async function demoInquiry(url, options = {}, store) {
   const method = options.method || 'GET';
   const [, , , section, id] = url.pathname.split('/');
+  if (section === 'inquiries' && method === 'POST' && !id) return createProject(JSON.parse(options.body),store);
   if (section === 'inquiries' && method === 'GET') {
-    if (id === 'config') return { available: false };
+    if (id === 'config') return { available: false, projectOptions:await projectChoices(store) };
+    if (id?.startsWith('project-')) {
+      const report=await store.get('reports',id);
+      if (!report) throw Error('此浏览器未保存这份项目报告。');
+      return report;
+    }
+    if (id === 'history') return {reports:(await store.list('reports')).filter(r=>r.id.startsWith('project-')).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))};
     if (id) return reportFor(getScenario(id));
     return {
       reports: scenarios.map((s) => ({
@@ -231,9 +239,12 @@ export async function mountDemoInquiry(root, { id, ui }) {
       },
     });
   }
+  const history = (await ui.api('/api/team/inquiries/history')).reports;
   root.className = 'di-workspace';
   root.innerHTML =
-    '<header class="di-head"><h1>问询台</h1><p>选择一份预置示例，查看候选方案、原始依据和待验证的问题。</p></header>' +
+    '<header class="di-head"><h1>问询台</h1><p>选取与当前交付条件接近的实测，保存这次推荐与逐项依据。</p></header>' +
+    '<section data-project></section>' +
+    (history.length?'<section class="panel pad stack"><h2>本浏览器的项目报告</h2>'+history.map(r=>'<a href="#/inquiry/'+encodeURIComponent(r.id)+'">'+esc(r.title)+'</a>').join('')+'</section>':'') +
     '<section class="di-scenarios" aria-label="示例问询报告">' +
     scenarios
       .map(
@@ -258,4 +269,5 @@ export async function mountDemoInquiry(root, { id, ui }) {
       )
       .join('') +
     '</section>';
+  await mountProjectForm(root.querySelector('[data-project]'),ui);
 }

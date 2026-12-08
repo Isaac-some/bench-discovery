@@ -124,7 +124,7 @@ async function editor(root, u, search, external) {
       .join('') +
     '</select></label>' +
     (external
-      ? '<div class="form-grid"><label class="field">外部方案名称<input name="solution" required maxlength="160" placeholder="实际运行的工具或组合"></label><label class="field">方案版本与配置<input name="version" required maxlength="160" placeholder="模型版本、工具版本或采样配置"></label></div>'
+      ? '<div class="form-grid"><label class="field">外部方案名称<input name="solution" required maxlength="160" placeholder="实际运行的工具或组合"></label><label class="field">方案版本与配置<input name="version" required maxlength="160" placeholder="模型版本、工具版本或采样配置"></label><label class="field">方案组成与输入（可选）<textarea name="composition" maxlength="1200" placeholder="执行框架、使用的模型和工具、输入要求；纯工具流程可写无模型"></textarea></label></div>'
       : '<label class="field">执行模型<select name="model">' +
         option('', '选择已启用的模型', !draft?.modelId) +
         models
@@ -160,6 +160,12 @@ async function editor(root, u, search, external) {
       : '<p class="subtle">先在<a href="#/datasets">评测集</a>导入题包或装载公开题。</p>') +
     '</div></fieldset>' +
     '<p class="subtle" data-count></p>' +
+    (!external ? '<details data-video-options hidden><summary>高级参数 · 视频输入</summary><div class="stack">' +
+      '<label class="field">输入方式<select name="videoMode"><option value="direct">直接输入原视频</option><option value="frames"' +
+      (draft?.videoInput?.mode === 'frames' ? ' selected' : '') + '>均匀抽帧后输入图片</option></select></label>' +
+      '<label class="field" data-frame-field hidden>每段视频的抽帧张数<input name="frameCount" type="number" value="' +
+      esc(draft?.videoInput?.count ?? 4) + '" min="1" max="16" step="1"><small>把时长均分，取每段中点，按顺序发送画面和时间戳。音轨不随帧图发送。</small></label>' +
+      '<p class="subtle" data-video-hint></p></div></details>' : '') +
     (u.publicDemo && !external ? '<div data-model-info></div>' : '') +
     (external
       ? '<label class="field">逐题原始回答（JSON）<textarea name="outputs" rows="7" placeholder="选择评测集后可生成填写模板"></textarea></label><div><button type="button" class="secondary" data-template>生成回答模板</button></div>'
@@ -185,12 +191,24 @@ async function editor(root, u, search, external) {
       '本次将评测 ' +
       picked.reduce((v, s) => v + s.readyCount, 0) +
       ' 题。仅执行素材可读、标准答案已确认的题目。';
+    const mimeCounts = selectedAttachments();
+    const hasVideo = Object.keys(mimeCounts).some(mime => mime.startsWith('video/'));
+    const panel = form.querySelector('[data-video-options]');
+    const framed = hasVideo && form.elements.videoMode?.value === 'frames';
+    if (panel) {
+      panel.hidden = !hasVideo;
+      panel.querySelector('[data-frame-field]').hidden = !framed;
+      form.elements.frameCount.disabled = !framed;
+      panel.querySelector('[data-video-hint]').textContent = framed ? '需要模型支持图片输入。当前配置只影响本任务。' :
+        '直接输入需要已开启视频输入的 Gemini 接口。';
+    }
     const info = form.querySelector('[data-model-info]');
     if (info) {
       const model = models.find(m => m.id === form.elements.model.value);
       if (model?.builtin) info.innerHTML = '<p class="subtle">离线执行算式及常见订单计算，在浏览器中逐题判分。</p>';
       else if (model) {
-        const assets = Object.entries(selectedAttachments()).map(([mime,n]) => n + ' 份 ' + mime);
+        const assets = Object.entries(mimeCounts).map(([mime,n]) => framed && mime.startsWith('video/')
+          ? n + ' 段视频提取的 ' + n * Number(form.elements.frameCount.value) + ' 张图片与时间戳' : n + ' 份 ' + mime);
         const files = assets.length ? '及附件（' + assets.join('、') + '）' : '（无附件）';
         const count = picked.reduce((n,s) => n+s.readyCount,0);
         info.innerHTML = '<label class="check-row"><input type="checkbox" name="remoteConsent"> <span>同意将 ' +
@@ -200,7 +218,7 @@ async function editor(root, u, search, external) {
       else info.replaceChildren();
     }
   }
-  form.addEventListener('change', (e) => { if (['model','datasets'].includes(e.target.name)) counts(); });
+  form.addEventListener('change', (e) => { if (['model','datasets','videoMode','frameCount'].includes(e.target.name)) counts(); });
   counts();
   const template = form.querySelector('[data-template]');
   if (template)
@@ -230,6 +248,8 @@ async function editor(root, u, search, external) {
     const data = {
       name: f.name.value.trim(),
       modelId: f.model?.value,
+      videoInput: form.querySelector('[data-video-options]')?.hidden === false
+        ? (f.videoMode.value === 'frames' ? {mode:'frames',count:Number(f.frameCount.value)} : {mode:'direct'}) : undefined,
       datasetIds: ids(),
       selectionId: f.selection.value,
       requestId: key,
@@ -254,7 +274,7 @@ async function editor(root, u, search, external) {
         }
         const r = await api(
           base + 'runs/external',
-          post({ ...data, solutionName: f.solution.value, solutionVersion: f.version.value, outputs }),
+          post({ ...data, solutionName: f.solution.value, solutionVersion: f.version.value, solutionDetails: f.composition.value.trim(), outputs }),
         );
         go('tasks/' + r.id);
       } else {
@@ -318,7 +338,8 @@ async function detail(root, u, id) {
         '</h1><p>' +
         esc(r.model.name) +
         ' · ' +
-        esc(r.model.modelId) +
+        esc(r.model.evaluationVersion || r.model.modelId) +
+        (r.model.videoInput?.mode === 'direct' ? ' · 原视频直接输入' : '') +
         ' · ' +
         esc(date(r.createdAt)) +
         '</p></div><div class="actions">' +
@@ -441,6 +462,7 @@ async function detail(root, u, id) {
                   esc(i.sentInput ?? i.input) +
                   '</div>' +
                   media +
+                  (i.frameInputs || []).map(trace => '<p>抽帧时刻（秒） · ' + esc(trace.seconds.map(t => t.toFixed(3)).join('、')) + '</p>').join('') +
                   '<div class="result-pair"><div><small>标准答案</small><pre>' +
                   esc(display(i.expected)) +
                   '</pre></div><div><small>模型原始回答</small><pre>' +

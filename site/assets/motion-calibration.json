@@ -1,0 +1,948 @@
+{
+  "pack": "horizontal-motion-20261209",
+  "split": "calibration",
+  "version": "1",
+  "cv2": "5.1.0",
+  "numpy": "2.4.6",
+  "runnerSha256": "66a3f367aff49d67ee7575b278fd9889c64b875e44c77bbe48eadb4ff6c5657a",
+  "packSha256": "bb101cbeed9131fbf48a2d12f12ee4504056a05048a131ee41373e0e427699fa",
+  "stats": {
+    "A-static": {
+      "hits": {
+        "camera": 9,
+        "subject": 15
+      },
+      "total": 27,
+      "validRows": 27,
+      "jointCorrect": 9,
+      "eligible": false,
+      "value": 42.2222
+    },
+    "B-phase": {
+      "hits": {
+        "camera": 23,
+        "subject": 21
+      },
+      "total": 27,
+      "validRows": 27,
+      "jointCorrect": 21,
+      "eligible": true,
+      "value": 82.2222
+    },
+    "C-background": {
+      "hits": {
+        "camera": 27,
+        "subject": 27
+      },
+      "total": 27,
+      "validRows": 27,
+      "jointCorrect": 27,
+      "eligible": true,
+      "value": 100.0
+    },
+    "D-flow": {
+      "hits": {
+        "camera": 27,
+        "subject": 21
+      },
+      "total": 27,
+      "validRows": 27,
+      "jointCorrect": 21,
+      "eligible": true,
+      "value": 91.1111
+    }
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "source": "generator-70187",
+      "decodedFramesSha256": "024c5ab9524309bcea754e19812afc590aa9f859ba7c8036a7709d05f7074e0e",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "source": "generator-70188",
+      "decodedFramesSha256": "adff51ff6aadd780faf675e35da4df40e3b21832f5c7b89814f247156a20f867",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "source": "generator-70189",
+      "decodedFramesSha256": "f3b4fb02f58d3ff0ff206ca7cbb7076cb1d3bada4056f58426f88ad4971ba929",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "source": "generator-70190",
+      "decodedFramesSha256": "d5e94b33e804326f8ee8d832dc92194159294173c95907ea5d55b8398d1ac307",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "source": "generator-70191",
+      "decodedFramesSha256": "1638d860b90550c69d15ae972f050fe91821c69b1732f62ef791897f61746df8",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "source": "generator-70192",
+      "decodedFramesSha256": "dfca375de4a2110934c667f16a0dc5d284b713ff36860e2b022c0748daf5fbda",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "source": "generator-70193",
+      "decodedFramesSha256": "a9b8044295ffc470829dbb7e9cd376127e98c1ddba78dc543d0dacb811830881",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "source": "generator-70194",
+      "decodedFramesSha256": "760f18228dc1ea41f00d6d5e60bf1a0ae12e392e2404d352c3df942ebd577794",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "source": "generator-70195",
+      "decodedFramesSha256": "6b384241ebdb32eda3afd14a9fc735b78d1dfaad9c417d1f25fd2406b1e6c038",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "source": "generator-70196",
+      "decodedFramesSha256": "23fe85b62cc848cd612329f463540d66923294e47fe05de5eeca2e2342b5b5d0",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "source": "generator-70197",
+      "decodedFramesSha256": "d85680a631ffd3e42b75d268de6693571d758da3b8c9409e506c2c6a65e5efb4",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "source": "generator-70198",
+      "decodedFramesSha256": "718d9292e8badfef475f96216242cf77041e8a14c4ea11af4cafcedbe36ed31d",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "C13",
+      "source": "generator-70199",
+      "decodedFramesSha256": "9b8577124bc850f89711d244365241694838a2675374c99d12b11da60a8bcd3e",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "source": "generator-70200",
+      "decodedFramesSha256": "1128077e484f2cff101c9644f838daffd9987d81746e1bd3df854b162195b840",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "source": "generator-70201",
+      "decodedFramesSha256": "be7af4f2e9fdb7d82c6ced77d981498816411e73a95be00889f100822e81bee6",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "C16",
+      "source": "generator-70202",
+      "decodedFramesSha256": "72b6d343fa902b6d4f55ee0672fc040fe5b2d31e701cc919f8916fd9d2596601",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C17",
+      "source": "generator-70203",
+      "decodedFramesSha256": "b0bc54986a1433f4ea18362da88d399ca719067470318111c807539a5bc2cdf0",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "C18",
+      "source": "generator-70204",
+      "decodedFramesSha256": "bb9ac3441f47f1b75ceb60c9155c49248ee995aaf36b5e365f37fe940232cf0d",
+      "box": [
+        39,
+        22,
+        114,
+        84
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "C19",
+      "source": "generator-70205",
+      "decodedFramesSha256": "83ebebb04e1ece56287311f0c26954467e826c7994607aa3e3016351bc707c8f",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C20",
+      "source": "generator-70206",
+      "decodedFramesSha256": "fb313c6282fc488ba06daea0d5fbfd5d66185912a5214e785e54b8166c272073",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C21",
+      "source": "generator-70207",
+      "decodedFramesSha256": "dea6c0a87a1f004411566f39494ccd78459e01ba60b7fdbca6642d38769c8365",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C22",
+      "source": "generator-70208",
+      "decodedFramesSha256": "8aee63ef37bc112544079fd3bedd9c6e844d425e1f9e536c3d7d12a4bc41d93e",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C23",
+      "source": "generator-70209",
+      "decodedFramesSha256": "40ced82a069732944c2cff17e4b9da82c03dfcdfb962dc69eecdae042293db85",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C24",
+      "source": "generator-70210",
+      "decodedFramesSha256": "1fbe04a9e628de93e8f3ed40724313ce0733ea3ca18416320d1db1cc3d1a017d",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C25",
+      "source": "generator-70211",
+      "decodedFramesSha256": "19593b4fc8678a81f5fe5ebd6ac8b686d78b8d80e45629ad355232c2f2ec5092",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C26",
+      "source": "generator-70212",
+      "decodedFramesSha256": "01cec97bef7910356efdeec2c7390688c47fed688fd37a0f95ceaf699ed5242b",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "C27",
+      "source": "generator-70213",
+      "decodedFramesSha256": "6c6d3b46bdcdfe2c85200fb5b6c40948846814b1808f61e516cb39f893d73bbb",
+      "box": [
+        72,
+        40,
+        48,
+        47
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    }
+  ]
+}

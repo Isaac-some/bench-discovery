@@ -1,0 +1,619 @@
+{
+  "pack": "horizontal-motion-CAVIAR-20261209",
+  "split": "holdout2",
+  "version": "1",
+  "cv2": "5.1.0",
+  "numpy": "2.4.6",
+  "rows": [
+    {
+      "id": "J09",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "9f53c0fa99546e6df8c0d2cc5d22af9dc6aded8376a73700ea05256ed5aa7349",
+      "box": [
+        148,
+        72,
+        29,
+        73
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "J06",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "0fc688cf30f73e5379e53e695f4df7a0a9bc25d56a29263bb2d54a74471e4734",
+      "box": [
+        149,
+        70,
+        28,
+        72
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "J13",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "16808fc5bd869f0f7576d7e1d937ec9203a425446db61021175a7d8f975cff3d",
+      "box": [
+        184,
+        64,
+        31,
+        86
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "J10",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "7e26d7bd3f87ee48ddabe4e56c0e837e485abe09c992faba3873c4fc9618fea0",
+      "box": [
+        164,
+        65,
+        28,
+        90
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "J04",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "c8213275a709a882aba946cff8505d77c9fc9f5d7f940f133e2114542a7cdf60",
+      "box": [
+        136,
+        71,
+        36,
+        91
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "J07",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "af578c292f23fc7f9c8728c735b09a0ac37ad7a7026227e51c4ceb39ddbbaa28",
+      "box": [
+        105,
+        77,
+        29,
+        92
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "J11",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "ae4abef3520a5c1c7da61a421a08e020601605ffb940283966e2b5810857041e",
+      "box": [
+        56,
+        13,
+        18,
+        40
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "J01",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "5c098d75f8a728e92abd505f61456f025a3d07a5258268a4f4686b07d50f7320",
+      "box": [
+        113,
+        55,
+        25,
+        67
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "left"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "left"
+        }
+      }
+    },
+    {
+      "id": "J14",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "b40d33832fbac9f8aabe9f64279961fe311bd5f205a00043aa20a4182cd46b4d",
+      "box": [
+        76,
+        90,
+        46,
+        104
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "J05",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "0fb38eb5875e8f2a843ee65cf0266fe5c8ce0e56e619edd43b7e8b106ce672fc",
+      "box": [
+        122,
+        95,
+        40,
+        110
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "J02",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "dde80a7d0b973498faf8a2f4c85a37b3d2a92b4bc33afa9f7c84a8b1bf2aad1c",
+      "box": [
+        158,
+        101,
+        36,
+        115
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "J08",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "507d02e24ef407ed057fe1e449906f6f613b07bea76a13aa40c87c2d834228e4",
+      "box": [
+        180,
+        111,
+        35,
+        120
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "J16",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "6e33322c5724b4736978af0d8edad7324654e7e44189aa948fcf4137bfb3a6f3",
+      "box": [
+        201,
+        120,
+        37,
+        128
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "right"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "right"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "right"
+        }
+      }
+    },
+    {
+      "id": "J03",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "e0c3f1bcaca8e3422bead62331d59e99ddf7de03104a4da81477974f8fde9923",
+      "box": [
+        129,
+        47,
+        21,
+        57
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "J17",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "7ae54873d3c79cbe0736665d381080ec6dd77f88c76e7fc3cba7a018216592a8",
+      "box": [
+        108,
+        43,
+        22,
+        59
+      ],
+      "expected": {
+        "camera": "left",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "right"
+        },
+        "B-phase": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "left",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "left",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "J12",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "b5efccfeaf9dc296dbaf922c243869d127f810ba355dfb481b55990c9c2470d8",
+      "box": [
+        106,
+        40,
+        22,
+        59
+      ],
+      "expected": {
+        "camera": "still",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "B-phase": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "still",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "still",
+          "subject": "still"
+        }
+      }
+    },
+    {
+      "id": "J15",
+      "source": "CAVIAR-EnterExitCrossingPaths1cor",
+      "decodedFramesSha256": "06f00084b7eb5589d50e9a58ad74cb54fab47eabee9832e196484659e4602adb",
+      "box": [
+        134,
+        42,
+        19,
+        54
+      ],
+      "expected": {
+        "camera": "right",
+        "subject": "still"
+      },
+      "outputs": {
+        "A-static": {
+          "camera": "still",
+          "subject": "left"
+        },
+        "B-phase": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "C-background": {
+          "camera": "right",
+          "subject": "still"
+        },
+        "D-flow": {
+          "camera": "right",
+          "subject": "still"
+        }
+      }
+    }
+  ],
+  "stats": {
+    "A-static": {
+      "hits": {
+        "camera": 6,
+        "subject": 6
+      },
+      "total": 17,
+      "validRows": 17,
+      "jointCorrect": 4,
+      "eligible": false,
+      "value": 35.2941
+    },
+    "B-phase": {
+      "hits": {
+        "camera": 17,
+        "subject": 12
+      },
+      "total": 17,
+      "validRows": 17,
+      "jointCorrect": 12,
+      "eligible": true,
+      "value": 88.2353
+    },
+    "C-background": {
+      "hits": {
+        "camera": 17,
+        "subject": 12
+      },
+      "total": 17,
+      "validRows": 17,
+      "jointCorrect": 12,
+      "eligible": true,
+      "value": 88.2353
+    },
+    "D-flow": {
+      "hits": {
+        "camera": 17,
+        "subject": 17
+      },
+      "total": 17,
+      "validRows": 17,
+      "jointCorrect": 17,
+      "eligible": true,
+      "value": 100.0
+    }
+  },
+  "packSha256": "00652b19417feb33de2c742ab3da0863735f4c1206159ed1fb4e3c4a41f9edf5",
+  "candidateRunnerSha256": "181d3cfb464f63e00256d0b2ecd283eea8f2d66a310c778afcf6f85aa278f101",
+  "inputRunnerSha256": "efb63597feef20b3910b1580c9fc7e86b43d7cf126de2b281ca393591d8aca57"
+}

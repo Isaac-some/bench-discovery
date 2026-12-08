@@ -137,3 +137,10 @@ export function normalizeSamples({ rows, answers, media }, capabilityById) {
   if (byId && [...byId.keys()].some((id) => !seen.has(id))) throw invalid('参考答案含未出现在输入清单的题号');
   return samples;
 }
+
+export function attachmentCountsFor(samples) {
+  const counts = {};
+  for (const s of samples) if (s.ready)
+    for (const asset of s.attachments || []) counts[asset.mime] = (counts[asset.mime] || 0) + 1;
+  return counts;
+}
