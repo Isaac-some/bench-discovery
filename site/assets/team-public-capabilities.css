@@ -1,0 +1,37 @@
+.pc-workspace { margin:20px 0 48px; color:var(--ink); }
+.pc-title p { margin:8px 0 22px; color:var(--muted); }
+.pc-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--line); }
+.pc-links a { padding:18px 16px; color:inherit; text-decoration:none; }
+.pc-links a + a { border-left:1px solid var(--line); }
+.pc-links strong,.pc-links small { display:block; }
+.pc-links strong { font-size:17px; }
+.pc-links strong span { color:var(--green); font-weight:400; }
+.pc-links small { color:var(--muted); font-size:13px; line-height:1.55; margin-top:6px; }
+.pc-links a:hover strong { text-decoration:underline; text-underline-offset:4px; }
+.pc-show { margin-top:32px; }
+.pc-show header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+.pc-show h2 { font-size:22px; }
+.pc-choices { display:flex; align-items:center; flex-wrap:wrap; gap:3px; padding:3px; border-radius:24px; background:#fff; border:1px solid var(--line); }
+.pc-choices button { border:0; background:transparent; color:var(--ink); border-radius:20px; padding:8px 14px; font:inherit; font-size:13px; cursor:pointer; }
+.pc-choices button[aria-pressed=true] { background:var(--ink); color:#fff; }
+.pc-example { display:grid; grid-template-columns:minmax(200px,.7fr) minmax(0,2fr); background:#fafbf7; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+.pc-explain { padding:clamp(20px,2.5vw,38px); align-self:center; }
+.pc-explain h3 { font-size:clamp(22px,2.4vw,36px); line-height:1.25; text-wrap:balance; }
+.pc-explain p { margin:14px 0; line-height:1.75; }
+.pc-explain .pc-example-detail { font-size:13px; color:var(--muted); }
+.pc-explain a { color:var(--green); text-underline-offset:4px; }
+.pc-example figure { margin:0; display:flex; align-items:center; border-inline-start:1px solid var(--line); background:#eeefea; }
+.pc-example img { display:block; width:100%; height:auto; }
+@media(max-width:840px) {
+  .pc-links { grid-template-columns:1fr 1fr; }
+  .pc-links a:nth-child(3) { border-left:none; }
+  .pc-links a:nth-child(n+3) { border-top:1px solid var(--line); }
+  .pc-example { grid-template-columns:1fr; }
+  .pc-example figure { border-inline-start:0; border-top:1px solid var(--line); }
+}
+@media(max-width:520px) {
+  .pc-links a { padding:12px 8px; }
+  .pc-choices button { padding:7px 11px; }
+  .pc-example { border-radius:12px; }
+  .pc-show header { align-items:flex-start; }
+}
