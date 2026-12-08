@@ -1,0 +1,36 @@
+.demo-start {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  margin: 0 0 18px;
+  color: #203222;
+  border: 1px solid #cbd5c3;
+  border-radius: var(--radius);
+  background: #eaf0e2;
+}
+.demo-start h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.demo-start p {
+  margin: 5px 0 0;
+  color: #4d5949;
+  line-height: 1.6;
+}
+.demo-start button {
+  flex: none;
+}
+#top-nav {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+@media (max-width: 650px) {
+  .demo-start {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+}

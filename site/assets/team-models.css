@@ -1,0 +1,68 @@
+.team-models .page-head > button,
+.team-models td button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.team-models .data-table td:first-child {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 690px) {
+  .team-models .table-wrap {
+    overflow: visible;
+  }
+  .team-models table,
+  .team-models tbody {
+    display: block;
+  }
+  .team-models thead {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+  .team-models tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px 14px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .team-models .data-table td {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .team-models td:first-child {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .team-models td:nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: right;
+  }
+  .team-models td:nth-child(2),
+  .team-models td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .team-models td:nth-child(2)::before,
+  .team-models td:nth-child(3)::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    margin-right: 10px;
+  }
+  .team-models td:last-child {
+    grid-column: 1 / -1;
+  }
+  .team-models td .actions {
+    gap: 4px;
+  }
+}
+
+.team-models [hidden],
+[data-model-form] [hidden] {
+  display: none;
+}

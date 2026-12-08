@@ -1,0 +1,42 @@
+main select:not([multiple]):not([size]),
+dialog select:not([multiple]):not([size]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23454e41' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  padding-inline-end: 38px;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+@media (forced-colors: active) {
+  main select:not([multiple]):not([size]),
+  dialog select:not([multiple]):not([size]) {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 12px;
+  }
+}
+[data-model-form] .model-input-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.model-input-options > label:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fafbf8;
+  cursor: pointer;
+}
+.model-input-options > label:has(input:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+.model-input-options input { margin: 0; }
+[data-model-form] .field { min-width: 0; }
+[data-model-form] .field > small:empty { display: none; }

@@ -1,0 +1,52 @@
+// Only this browser opens the demonstration database. Blobs remain in IndexedDB with their datasets.
+const collections = ['datasets', 'assets', 'models', 'runs', 'drafts', 'selections', 'reports'];
+let connection;
+
+function open() {
+  if (!connection) {
+    connection = new Promise((resolve, reject) => {
+      const name = 'bench-public-workspace:' + new URL('../', import.meta.url).pathname;
+      const request = indexedDB.open(name, 1);
+      request.onupgradeneeded = () => {
+        for (const collection of collections) request.result.createObjectStore(collection, { keyPath: 'id' });
+      };
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => {
+          db.close();
+          connection = null;
+        };
+        resolve(db);
+      };
+      request.onerror = () => reject(new Error('此浏览器无法打开本地存储。请允许此站保存数据后再试。'));
+    }).catch((error) => {
+      connection = null;
+      throw error;
+    });
+  }
+  return connection;
+}
+
+async function transact(names, mode, operation) {
+  const db = await open();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(names, mode);
+    const request = operation(transaction);
+    transaction.oncomplete = () => resolve(request?.result);
+    transaction.onabort = () =>
+      reject(transaction.error || new Error('本地数据未保存，请检查浏览器可用空间。'));
+  });
+}
+
+export const demoStore = {
+  list: (name) => transact(name, 'readonly', (tx) => tx.objectStore(name).getAll()),
+  get: (name, id) => transact(name, 'readonly', (tx) => tx.objectStore(name).get(id)),
+  put: (name, row) => transact(name, 'readwrite', (tx) => tx.objectStore(name).put(row)),
+  remove: (name, id) => transact(name, 'readwrite', (tx) => tx.objectStore(name).delete(id)),
+  putAll(entries) {
+    if (!entries.length) return Promise.resolve();
+    return transact([...new Set(entries.map(([name]) => name))], 'readwrite', (tx) => {
+      for (const [name, record] of entries) tx.objectStore(name).put(record);
+    });
+  },
+};

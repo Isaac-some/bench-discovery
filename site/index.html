@@ -3,23 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#efefeb">
-  <meta name="description" content="检索模型、MCP、Skill、工具和公开排行，查阅原始出处与 BENCH 知识库。">
+  <meta name="description" content="查找模型与工具，在浏览器导入题集、执行评测、核对单题结果，并浏览示例问询报告。">
   <title>发现与推荐 · BENCH</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/team-style.css">
   <link rel="stylesheet" href="./assets/team-discovery.css">
   <link rel="stylesheet" href="./assets/team-wiki.css">
   <link rel="stylesheet" href="./assets/team-public-capabilities.css">
+  <link rel="stylesheet" href="./assets/team-dataset.css" data-team-dataset-style>
+  <link rel="stylesheet" href="./assets/team-models.css" data-model-style>
+  <link rel="stylesheet" href="./assets/team-inquiry.css" data-team-inquiry-style>
+  <link rel="stylesheet" href="./assets/demo-inquiry.css">
+  <link rel="stylesheet" href="./assets/team-forms.css">
+  <link rel="stylesheet" href="./assets/demo-workspace.css">
   <script type="module" src="./assets/public-app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至工作内容</a>
   <header class="mast">
-    <a class="brand" href="#/discover" aria-label="BENCH 发现首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>BENCH</strong><small>公开资源目录</small></span></a>
-    <nav id="top-nav" aria-label="主导航"><a href="#/discover">发现</a><a href="#/wiki">知识库</a><a href="#/capabilities">平台能力</a></nav>
+    <a class="brand" href="#/discover" aria-label="BENCH 发现首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>BENCH</strong><small>Agent 评测工作区</small></span></a>
+    <nav id="top-nav" aria-label="主导航"></nav>
   </header>
   <main id="main" tabindex="-1"><p class="muted pad" role="status">正在读取公开目录…</p></main>
+  <nav class="dock" aria-label="快捷操作"></nav>
   <dialog id="overlay"></dialog>
+  <div id="toast" role="status"></div>
 </body>
 </html>

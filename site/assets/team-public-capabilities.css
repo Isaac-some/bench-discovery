@@ -35,3 +35,9 @@
   .pc-example { border-radius:12px; }
   .pc-show header { align-items:flex-start; }
 }
+
+.pc-title {position:relative; padding-right:150px;}
+.pc-title > a {position:absolute;right:0;top:6px;}
+.pc-example-actions {display:flex;align-items:center;flex-wrap:wrap;gap:14px;}
+.pc-example-actions a.primary{color:white;}
+@media(max-width:650px){.pc-title{padding-right:0}.pc-title> a{position:static;margin-bottom:16px}.pc-title p{margin-bottom:12px}}

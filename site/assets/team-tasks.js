@@ -1,0 +1,495 @@
+const base = '/api/team/';
+const post = (v) => ({ method: 'POST', body: JSON.stringify(v) });
+const pct = (v) => (v == null ? '—' : Number(v.toFixed(1)) + '%');
+const display = (v) => (Array.isArray(v) ? v.join(' → ') : String(v ?? '—'));
+const evidenceLabels = {
+  browser: '本机已留存',
+  saved: '已回写 Wiki',
+  failed: '回写失败',
+  pending: '等待回写',
+  unmapped: '未匹配能力',
+  partial: '部分已回写',
+};
+export async function mountTasks(root, { id, ui, search }) {
+  if (id === 'new' || id === 'external') return editor(root, ui, search, id === 'external');
+  if (id) return detail(root, ui, id);
+  return list(root, ui);
+}
+async function list(root, u) {
+  const [runs, drafts] = await Promise.all([u.api(base + 'runs'), u.api(base + 'drafts')]);
+  const { esc, icon, pill, date } = u;
+  root.innerHTML =
+    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '查看当前浏览器保存的执行进度、逐题回答和成绩。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
+    icon('plus') +
+    '发布任务</a></div></div>' +
+    '<div class="toolbar"><div class="filters" aria-label="任务状态">' +
+    [
+      ['all', '全部'],
+      ['active', '进行中'],
+      ['finished', '已结束'],
+      ['draft', '草稿'],
+    ]
+      .map(([k, n]) => '<button type="button" data-filter="' + k + '">' + n + '</button>')
+      .join('') +
+    '</div><label class="search"><span class="sr">搜索任务或模型</span><input type="search" placeholder="搜索任务或模型"></label></div><div class="panel table-wrap" data-list></div>';
+  let filter = 'all';
+  const query = root.querySelector('input');
+  function draw() {
+    root.querySelectorAll('[data-filter]').forEach((b) => {
+      b.classList.toggle('selected', b.dataset.filter === filter);
+      b.setAttribute('aria-pressed', b.dataset.filter === filter);
+    });
+    const rows = [...runs, ...drafts.map((d) => ({ ...d, status: 'draft', createdAt: d.updatedAt }))]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .filter((r) => {
+        const active = ['running', 'queued'].includes(r.status);
+        return (
+          (filter === 'all' ||
+            (filter === 'draft'
+              ? r.status === 'draft'
+              : filter === 'active'
+                ? active
+                : !active && r.status !== 'draft')) &&
+          (r.name + ' ' + (r.model?.name || '')).toLowerCase().includes(query.value.trim().toLowerCase())
+        );
+      });
+    root.querySelector('[data-list]').innerHTML = rows.length
+      ? '<table class="data-table"><thead><tr><th>任务 / 模型或方案</th><th>状态</th><th>已判分</th><th>正确率</th><th>创建时间</th></tr></thead><tbody>' +
+        rows
+          .map((r) => {
+            const draft = r.status === 'draft';
+            return (
+              '<tr><td><a href="#/tasks/' +
+              (draft ? 'new?draft=' : '') +
+              esc(r.id) +
+              '">' +
+              esc(r.name) +
+              '</a><small>' +
+              esc(r.model?.name || '待发布') +
+              '</small></td><td>' +
+              (draft ? pill('草稿') : pill(r.status)) +
+              '</td><td>' +
+              (draft ? '—' : r.scored + ' / ' + r.total) +
+              '</td><td>' +
+              pct(r.score) +
+              '</td><td>' +
+              esc(date(r.createdAt)) +
+              '</td></tr>'
+            );
+          })
+          .join('') +
+        '</tbody></table>'
+      : '<div class="empty"><h3>没有符合条件的任务</h3><p>发布任务或调整筛选条件后，记录会出现在这里。</p></div>';
+  }
+  root.querySelectorAll('[data-filter]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        filter = b.dataset.filter;
+        draw();
+      }),
+  );
+  query.oninput = draw;
+  draw();
+}
+async function editor(root, u, search, external) {
+  const { esc, go, api } = u;
+  const [sets, models, selections, drafts] = await Promise.all(
+    ['datasets', 'models', 'selections', 'drafts'].map((x) => api(base + x)),
+  );
+  const draft = drafts.find((x) => x.id === search.get('draft'));
+  const selected = draft?.datasetIds || [search.get('dataset')].filter(Boolean),
+    initial = search.get('selection') || draft?.selectionId;
+  const option = (value, name, chosen) =>
+    '<option value="' + esc(value) + '"' + (chosen ? ' selected' : '') + '>' + esc(name) + '</option>';
+  root.innerHTML =
+    '<div class="page-head"><div><a class="back" href="#/tasks">← 评测任务</a><h1>' +
+    (external ? '回传外部结果' : '发布评测任务') +
+    '</h1></div></div>' +
+    '<form class="panel pad stack" style="max-width:880px" data-task><label class="field">任务名称<input name="name" required maxlength="160" value="' +
+    esc(draft?.name || '') +
+    '" placeholder="例如：仓储事件识别 · 第一轮"></label>' +
+    '<label class="field">关联问询候选<select name="selection">' +
+    option('', '不关联', !initial) +
+    selections
+      .map((s) => option(s.id, s.name + (s.version ? ' · ' + s.version : ''), s.id === initial))
+      .join('') +
+    '</select></label>' +
+    (external
+      ? '<div class="form-grid"><label class="field">外部方案名称<input name="solution" required maxlength="160" placeholder="实际运行的工具或组合"></label><label class="field">方案版本与配置<input name="version" required maxlength="160" placeholder="模型版本、工具版本或采样配置"></label></div>'
+      : '<label class="field">执行模型<select name="model">' +
+        option('', '选择已启用的模型', !draft?.modelId) +
+        models
+          .filter((m) => m.enabled)
+          .map((m) => option(m.id, m.name + ' · ' + m.modelId, m.id === (draft?.modelId || (u.publicDemo ? 'builtin:arithmetic' : ''))))
+          .join('') +
+        '</select></label>' +
+        (!models.some((m) => m.enabled)
+          ? '<p class="subtle">请先<a href="#/models/new">添加并启用评测模型</a>。</p>'
+          : '')) +
+    '<fieldset class="set-picker"><legend>评测集版本</legend><div class="checks">' +
+    (sets.length
+      ? sets
+          .map(
+            (s) =>
+              '<label class="check-row"><input type="checkbox" name="datasets" value="' +
+              esc(s.id) +
+              '" ' +
+              (s.readyCount ? '' : 'disabled') +
+              ' ' +
+              (selected.includes(s.id) && s.readyCount ? 'checked' : '') +
+              '><span>' +
+              esc(s.name) +
+              '<small class="muted"> · ' +
+              esc(s.version.slice(0, 8)) +
+              '</small></span><small>' +
+              s.readyCount +
+              ' / ' +
+              s.sampleCount +
+              ' 题可测</small></label>',
+          )
+          .join('')
+      : '<p class="subtle">先在<a href="#/datasets">评测集</a>导入题包或装载公开题。</p>') +
+    '</div></fieldset>' +
+    '<p class="subtle" data-count></p>' +
+    (u.publicDemo && !external ? '<div data-model-info></div>' : '') +
+    (external
+      ? '<label class="field">逐题原始回答（JSON）<textarea name="outputs" rows="7" placeholder="选择评测集后可生成填写模板"></textarea></label><div><button type="button" class="secondary" data-template>生成回答模板</button></div>'
+      : '') +
+    '<p class="error" role="alert"></p><div class="actions"><button class="primary" type="submit">' +
+    (external ? '核对并回传' : '确认发布') +
+    '</button>' +
+    (!external ? '<button type="button" class="secondary" data-draft>保存草稿</button>' : '') +
+    '<a class="text-link" href="#/tasks">取消</a></div></form>';
+  const form = root.querySelector('form'),
+    error = form.querySelector('.error'),
+    key = crypto.randomUUID?.() || 'run-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+  const ids = () => [...form.querySelectorAll('[name=datasets]:checked')].map((el) => el.value);
+  function counts() {
+    const picked = sets.filter((s) => ids().includes(s.id));
+    form.querySelector('[data-count]').textContent =
+      '本次将评测 ' +
+      picked.reduce((v, s) => v + s.readyCount, 0) +
+      ' 题。仅执行素材可读、标准答案已确认的题目。';
+    const info = form.querySelector('[data-model-info]');
+    if (info) {
+      const model = models.find(m => m.id === form.elements.model.value);
+      if (model?.builtin) info.innerHTML = '<p class="subtle">离线执行算式及常见订单计算，在浏览器中逐题判分。</p>';
+      else if (model) info.innerHTML = '<label class="check-row"><input type="checkbox" name="remoteConsent"> <span>同意将所选题目的输入发送至 ' + esc(model.baseUrl) + '，由我的模型服务账户承担费用。</span></label>';
+      else info.replaceChildren();
+    }
+  }
+  form.addEventListener('change', (e) => { if (['model','datasets'].includes(e.target.name)) counts(); });
+  counts();
+  const template = form.querySelector('[data-template]');
+  if (template)
+    template.onclick = async () => {
+      try {
+        if (!ids().length) throw Error('先选择评测集。');
+        if (form.elements.outputs.value.trim()) throw Error('请先清空现有回答，再生成模板。');
+        const selectedSets = await Promise.all(ids().map((id) => api(base + 'datasets/' + id)));
+        form.elements.outputs.value = JSON.stringify(
+          selectedSets.flatMap((ds) =>
+            ds.samples
+              .filter((s) => s.ready)
+              .map((s) => ({ datasetId: ds.id, sampleId: s.id, output: '' })),
+          ),
+          null,
+          2,
+        );
+      } catch (e) {
+        error.textContent = e.message;
+      }
+    };
+  let busy = false;
+  async function submit(asDraft) {
+    if (busy) return;
+    const f = form.elements;
+    if (!form.reportValidity()) return;
+    const data = {
+      name: f.name.value.trim(),
+      modelId: f.model?.value,
+      datasetIds: ids(),
+      selectionId: f.selection.value,
+      requestId: key,
+    };
+    busy = true;
+    error.textContent = '';
+    form.querySelectorAll('.actions button').forEach((b) => (b.disabled = true));
+    try {
+      if (asDraft) {
+        await api(base + 'drafts', post({ ...data, id: draft?.id }));
+        u.notify('草稿已保存');
+        go('tasks');
+        return;
+      }
+      if (!data.datasetIds.length) throw Error('请选择至少一个有可测题目的评测集。');
+      if (external) {
+        let outputs;
+        try {
+          outputs = JSON.parse(f.outputs.value);
+        } catch {
+          throw Error('逐题回答需要有效的 JSON 数组。');
+        }
+        const r = await api(
+          base + 'runs/external',
+          post({ ...data, solutionName: f.solution.value, solutionVersion: f.version.value, outputs }),
+        );
+        go('tasks/' + r.id);
+      } else {
+        if (!data.modelId) throw Error('请选择执行模型。');
+        const target = models.find(m => m.id === data.modelId);
+        if (u.publicDemo && !target?.builtin) {
+          if (!f.remoteConsent?.checked) throw Error('请先核对服务地址并确认使用自己的模型额度。');
+          data.destination = target.baseUrl;
+        }
+        const r = await api(base + 'runs', post({ ...data, draftId: draft?.id }));
+        go('tasks/' + r.id);
+      }
+    } catch (e) {
+      error.textContent = e.message;
+    } finally {
+      busy = false;
+      form.querySelectorAll('.actions button').forEach((b) => (b.disabled = false));
+    }
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    submit(false);
+  };
+  const save = form.querySelector('[data-draft]');
+  if (save) save.onclick = () => submit(true);
+}
+async function detail(root, u, id) {
+  const { esc, api, pill, date } = u;
+  let timer,
+    alive = true,
+    page = 0,
+    filter = 'all',
+    expanded = 0,
+    oldStatus = '';
+  const encode = encodeURIComponent;
+  async function refresh() {
+    const r = await api(base + 'runs/' + encode(id));
+    if (!root.isConnected || !alive) return;
+    const running = ['running', 'queued'].includes(r.status);
+    const stamp = JSON.stringify([r.status, r.processed, r.evidenceStatus]);
+    function paint() {
+      const filtered = r.items.filter((i) => filter === 'all' || i.status === filter);
+      const pages = Math.max(1, Math.ceil(filtered.length / 15));
+      page = Math.min(page, pages - 1);
+      const categories = new Map();
+      for (const i of r.items) {
+        const k = i.category || '未分类',
+          c = categories.get(k) || [0, 0];
+        if (i.status === 'passed') c[0]++;
+        if (i.status === 'passed' || i.status === 'failed') c[1]++;
+        categories.set(k, c);
+      }
+      root.innerHTML =
+        '<div class="page-head"><div><a class="back" href="#/tasks">← 评测任务</a><h1>' +
+        esc(r.name) +
+        '</h1><p>' +
+        esc(r.model.name) +
+        ' · ' +
+        esc(r.model.modelId) +
+        ' · ' +
+        esc(date(r.createdAt)) +
+        '</p></div><div class="actions">' +
+        pill(r.status) +
+        (running ? '<button class="secondary" data-cancel>停止任务</button>' : '') +
+        '</div></div>' +
+        '<div class="stats">' +
+        [
+          ['正确率', pct(r.score), r.passed + ' 题正确 / ' + r.scored + ' 题已判分'],
+          ['任务进度', r.processed + ' / ' + r.total, r.errors + ' 题调用失败'],
+          [
+            '执行方式',
+            r.source === 'offline' ? '本地规则' : r.source === 'external' ? '外部回传' : '模型直连',
+            r.datasets.length + ' 个评测集版本',
+          ],
+          [
+            '知识留存',
+            evidenceLabels[r.evidenceStatus] || '等待回写',
+            r.evidenceStatus === 'browser' ? '仅在当前浏览器保存本次评测记录' : r.evidenceStatus === 'unmapped' ? '题目缺少匹配的能力维度' : '仅绑定本次版本与评测范围',
+          ],
+        ]
+          .map(
+            ([k, v, n], i) =>
+              '<div class="stat"><span class="label">' +
+              k +
+              '</span><strong class="value" ' +
+              (i > 1 ? 'style="font-size:22px"' : '') +
+              '>' +
+              esc(v) +
+              '</strong><small>' +
+              esc(n) +
+              '</small></div>',
+          )
+          .join('') +
+        '</div>' +
+        '<section class="panel pad"><div class="panel-head" style="padding:0 0 12px"><h2>评测范围</h2>' +
+        (r.evidenceStatus === 'failed' ? '<button class="secondary" data-sync>重试回写</button>' : '') +
+        '</div><div class="row wrap">' +
+        r.datasets
+          .map(
+            (d) =>
+              '<a class="secondary" href="#/datasets/' +
+              esc(d.id) +
+              '">' +
+              esc(d.name) +
+              ' · ' +
+              esc(d.version.slice(0, 8)) +
+              ' · ' +
+              d.count +
+              ' 题' +
+              (d.skipped ? '（跳过 ' + d.skipped + '）' : '') +
+              '</a>',
+          )
+          .join('') +
+        '</div>' +
+        (r.selection
+          ? '<div class="entry">来源候选：<a href="#/inquiry/' +
+            esc(r.selection.reportId) +
+            '">' +
+            esc(r.selection.name) +
+            ' · 查看问询报告</a></div>'
+          : '') +
+        '<div class="row wrap" style="margin-top:12px">' +
+        [...categories]
+          .map(([k, c]) => '<span class="pill">' + esc(k) + ' · ' + c[0] + '/' + c[1] + ' 答对</span>')
+          .join('') +
+        '</div></section>' +
+        '<div class="toolbar"><h2>逐题结果</h2><label class="field">筛选结果<select data-filter>' +
+        [
+          ['all', '全部结果'],
+          ['failed', '答错'],
+          ['passed', '答对'],
+          ['error', '调用失败'],
+        ]
+          .map(
+            ([k, n]) =>
+              '<option value="' + k + '" ' + (k === filter ? 'selected' : '') + '>' + n + '</option>',
+          )
+          .join('') +
+        '</select></label></div>' +
+        '<section class="panel pad">' +
+        (filtered.length
+          ? filtered
+              .slice(page * 15, page * 15 + 15)
+              .map((i, j) => {
+                const ix = page * 15 + j;
+                const media = (i.attachments || [])
+                  .filter((a) => a.readable)
+                  .map((a) => {
+                    if (u.publicDemo) return '<a href="#/datasets/' + encode(i.datasetId) + '">' + esc(a.name) + ' · 查看题集附件</a>';
+                    const src = base + 'datasets/' + encode(i.datasetId) + '/assets/' + encode(a.id);
+                    return a.mime?.startsWith('video/')
+                      ? '<video class="media" preload="none" controls src="' + src + '"></video>'
+                      : a.mime?.startsWith('image/')
+                        ? '<img class="media" loading="lazy" alt="' +
+                          esc(a.name) +
+                          '" src="' +
+                          src +
+                          '">'
+                        : '';
+                  })
+                  .join('');
+                return (
+                  '<details data-index="' +
+                  ix +
+                  '" ' +
+                  (ix === expanded ? 'open' : '') +
+                  '><summary>' +
+                  esc(i.sampleId) +
+                  ' · ' +
+                  esc(i.category || '未分类') +
+                  '　' +
+                  pill(i.status, i.status === 'failed' ? '答错' : undefined) +
+                  '</summary><div class="stack" style="padding-top:12px"><div class="pre">' +
+                  esc(i.sentInput ?? i.input) +
+                  '</div>' +
+                  media +
+                  '<div class="result-pair"><div><small>标准答案</small><pre>' +
+                  esc(display(i.expected)) +
+                  '</pre></div><div><small>模型原始回答</small><pre>' +
+                  esc(i.output || i.error || '等待输出') +
+                  '</pre></div></div><small class="muted">' +
+                  esc(i.rule) +
+                  ' · ' +
+                  (i.durationMs == null ? '未记录耗时' : i.durationMs + ' ms') +
+                  '</small></div></details>'
+                );
+              })
+              .join('')
+          : '<p class="empty">没有符合筛选条件的题目。</p>') +
+        (pages > 1
+          ? '<div class="pages"><button class="secondary" data-prev ' +
+            (page ? '' : 'disabled') +
+            '>上一页</button>' +
+            (page + 1) +
+            ' / ' +
+            pages +
+            '<button class="secondary" data-next ' +
+            (page < pages - 1 ? '' : 'disabled') +
+            '>下一页</button></div>'
+          : '') +
+        '</section>';
+      root.querySelector('[data-filter]').onchange = (e) => {
+        filter = e.target.value;
+        page = 0;
+        expanded = 0;
+        paint();
+      };
+      root.querySelectorAll('details').forEach(
+        (el) =>
+          (el.ontoggle = () => {
+            if (el.open) expanded = Number(el.dataset.index);
+          }),
+      );
+      for (const [k, delta] of [
+        ['prev', -1],
+        ['next', 1],
+      ]) {
+        const b = root.querySelector('[data-' + k + ']');
+        if (b)
+          b.onclick = () => {
+            page += delta;
+            paint();
+          };
+      }
+      const cancel = root.querySelector('[data-cancel]');
+      if (cancel)
+        cancel.onclick = async () => {
+          cancel.disabled = true;
+          try {
+            await api(base + 'runs/' + id + '/cancel', post({}));
+            clearTimeout(timer);
+            await refresh();
+          } catch (e) {
+            u.notify(e.message);
+          }
+        };
+      const sync = root.querySelector('[data-sync]');
+      if (sync)
+        sync.onclick = async () => {
+          try {
+            await api(base + 'runs/' + id + '/sync', post({}));
+            await refresh();
+          } catch (e) {
+            u.notify(e.message);
+          }
+        };
+    }
+    if (stamp !== oldStatus) {
+      oldStatus = stamp;
+      paint();
+    }
+    if (running || (['completed', 'partial'].includes(r.status) && r.evidenceStatus === 'pending'))
+      timer = setTimeout(() => refresh().catch((e) => u.notify(e.message)), 1000);
+  }
+  await refresh();
+  return () => {
+    alive = false;
+    clearTimeout(timer);
+  };
+}
