@@ -163,18 +163,17 @@ function itemInfo(item, esc) {
     '</div>'
   );
 }
-const chinaDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Shanghai'});
-const hotDate = value => chinaDay.format(new Date(value));
 const hotState = (source, item) => source.status === 'retained' ? '沿用上期' :
   ({new:'新上榜', continuing:'持续上榜', baseline:'首次观测'})[item.change];
 function hotMetric(source, item) {
-  if (source.id === 'github') return num(item.stars) + ' 星 · ' + hotDate(item.eventAt).slice(5) + ' 创建';
-  return '版本 ' + item.version + ' · ' + hotDate(item.eventAt).slice(5) + ' 发布';
+  // Older snapshots carry only the upstream ISO timestamp.
+  const day = item.eventDay?.slice(5) || (item.eventAt.slice(5,10) + ' UTC');
+  if (source.id === 'github') return num(item.stars) + ' 星 · ' + day + ' 创建';
+  return '版本 ' + item.version + ' · ' + day + ' 发布';
 }
 function hotHeader(edition, esc) {
-  const isToday = edition.date === hotDate(Date.now());
   return '<header class="ds-hot-head"><div><h2>每日热点</h2><time datetime="' + esc(edition.date) + '">' +
-    (isToday ? '今日观察' : '最近一期') + ' · ' + esc(edition.date) + '</time></div>' +
+    '观测日期 · ' + esc(edition.date) + '</time></div>' +
     '<a href="#/discover?view=daily">查看热点与往期 ↗</a></header>';
 }
 export function dailyHighlights(sources) {
