@@ -1,7 +1,7 @@
-# BENCH 公开检索站
+# BENCH 公开评测工作台
 
-查找模型、MCP、Skill、工具、API 和论文，按来源查阅榜单和检索复评记录，并从团队公开 Wiki 回到原始证据。
+[进入评测工作台](https://isaac-some.github.io/bench-discovery/#/dashboard) · [检索资源](https://isaac-some.github.io/bench-discovery/#/discover) · [问询台示例](https://isaac-some.github.io/bench-discovery/#/inquiry)
 
-[打开公开站](https://isaac-some.github.io/bench-discovery/) · [部署记录](https://github.com/Isaac-some/bench-discovery/actions/workflows/pages.yml)
+从「运行示例评测」开始，在浏览器里跑四道订单题，核对每道题的输出、标准答案和判分。也可以导入自己的评测集、选择模型运行任务，或回传外部方案的作答。内置评测无需模型密钥，题集与任务存放在当前浏览器。问询台提供预置示例报告。
 
-公开目录随采集快照更新，通过 GitHub Actions 构建并发布。
+目录、排行榜和公开 Wiki 使用已发布的来源快照。站点通过 GitHub Actions 发布。[部署记录](https://github.com/Isaac-some/bench-discovery/actions/workflows/pages.yml)
