@@ -49,11 +49,24 @@ export async function mountDatasets(container, { id, ui }) {
   container.replaceChildren(root);
   root.innerHTML = '<p class="muted" role="status">正在读取评测集…</p>';
   try {
+    if (ui.localOcr && id === 'public-ocr-screenshots') {
+      const { mountOCR } = await ui.localOcr();
+      return await mountOCR(root, ui);
+    }
     if (id) {
       const dataset = await ui.api(endpoint + '/' + encodeURIComponent(id));
+      if (ui.publicDemo && dataset.kind === 'ocr-benchmark') {
+        const { mountOCR } = await import('./demo-ocr.js');
+        return await mountOCR(root, ui);
+      }
       const runs = dataset.archived ? await ui.api('/api/team/runs') : [];
       showDetail(root, dataset, ui, runs.filter(r => r.archived && r.datasetId === id));
-    } else showList(root, await ui.api(endpoint), ui);
+    } else {
+      const [records, ocr] = await Promise.all([
+        ui.api(endpoint), ui.localOcr ? ui.localOcr().then(m => m.ocrDataset()) : null,
+      ]);
+      showList(root, ocr ? [ocr, ...records] : records, ui);
+    }
   } catch (error) {
     root.innerHTML =
       '<section class="panel ds-box"><h2>无法读取评测集</h2><p class="error"></p><button class="secondary" type="button">重试</button></section>';
@@ -70,7 +83,7 @@ function showList(root, datasets, ui) {
     <div class="actions">${ui.publicDemo ? '<button class="secondary" type="button" data-compose>手工录题</button>' : ''}<button class="primary" type="button" data-upload>${ui.publicDemo ? '导入评测集' : '上传评测集'}</button></div></header>
     <section class="panel ds-library"><div class="toolbar ds-tabs"><div role="group" aria-label="评测集来源">
       ${ui.publicDemo ? `<button type="button" data-tab="archive">公开评测集 <span>${published.length}</span></button>` : ''}
-      <button type="button" data-tab="mine">${ui.publicDemo ? '我的评测集' : '团队评测集'} <span>${personal.length}</span></button>
+      <button type="button" data-tab="mine">${ui.publicDemo ? '我的评测集' : '全部评测集'} <span>${ui.publicDemo ? personal.length : datasets.length}</span></button>
       <button type="button" data-tab="public">${ui.publicDemo ? '更多题包' : '公开样例'}</button></div>
       <input class="ds-dataset-search" type="search" aria-label="搜索评测集" placeholder="搜索评测集名称"></div>
       <div data-content></div></section>`;
@@ -95,7 +108,7 @@ function showList(root, datasets, ui) {
         '</div><p class="ds-notice" role="status"></p>';
       return;
     }
-    const collection = tab === 'archive' ? published : personal;
+    const collection = tab === 'archive' ? published : ui.publicDemo ? personal : datasets;
     const term = search.value.trim().toLowerCase();
     const filtered = collection.filter(d => [d.name, d.description, d.source?.title]
       .some(value => value?.toLowerCase().includes(term)));
@@ -112,17 +125,17 @@ function showList(root, datasets, ui) {
         <article><p class="archive-meta">${esc(d.source.title)}</p>
           <h2><a href="${href(d.id)}">${esc(d.name)}</a></h2>
           <p>${esc(d.description)}</p>
-          <footer><span>${number(d.sampleCount)} 道样本 · ${esc(d.source.license)}</span>
+          <footer><span>${number(d.sampleCount)} 道样本 · ${esc(d.kind === 'ocr-benchmark' ? '工作流实测' : d.source.license)}</span>
             <a class="text-link" href="${href(d.id)}">查看题目 →</a></footer></article>`).join('') + '</div>';
       return;
     }
-    content.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>可发布</th><th>版本</th><th>导入时间</th></tr></thead>
+    content.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>可发布</th><th>版本</th><th>${ui.publicDemo ? '导入时间' : '记录时间'}</th></tr></thead>
       <tbody>${filtered
         .map(
           (
             d,
           ) => `<tr><td><a class="ds-name" href="${href(d.id)}">${esc(d.name)}</a></td><td>${number(d.sampleCount)}</td>
-      <td><span class="ds-status ${d.readyCount ? 'ds-good' : ''}">${number(d.readyCount)} / ${number(d.sampleCount)}</span></td>
+      <td>${d.archived ? '<span class="ds-status">公开实测归档</span>' : '<span class="ds-status ' + (d.readyCount ? 'ds-good' : '') + '">' + number(d.readyCount) + ' / ' + number(d.sampleCount) + '</span>'}</td>
       <td><code>${esc(d.version)}</code></td><td>${esc(when(d.createdAt))}</td></tr>`,
         )
         .join('')}</tbody></table></div>`;

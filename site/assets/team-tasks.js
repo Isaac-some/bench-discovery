@@ -13,22 +13,29 @@ const evidenceLabels = {
 };
 export async function mountTasks(root, { id, ui, search }) {
   if (id === 'new' || id === 'external') return editor(root, ui, search, id === 'external');
+  if (ui.localOcr && id?.startsWith('archive-ocr-')) {
+    const { mountOCR } = await ui.localOcr();
+    return mountOCR(root, ui, id);
+  }
   if (id) return detail(root, ui, id);
   return list(root, ui, search.get('dataset'));
 }
 async function list(root, u, datasetId) {
-  const [runs, drafts] = await Promise.all([u.api(base + 'runs'), u.api(base + 'drafts')]);
+  const [saved, drafts, archive] = await Promise.all([
+    u.api(base + 'runs'), u.api(base + 'drafts'), u.localOcr ? u.localOcr().then(m => m.ocrRuns()) : [],
+  ]);
+  const runs = [...saved, ...archive];
   const { esc, icon, pill, date } = u;
   const set = datasetId && runs.flatMap(r => r.datasets || []).find(d => d.id === datasetId);
   root.innerHTML =
-    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '核对公开实测的模型回答与错例，或查看自己的运行记录。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
+    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '对照模型回答、Agent 工作流的识别质量与成本，查看逐题结果。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
     icon('plus') +
     '发布任务</a></div></div>' +
     (datasetId ? '<p class="archive-scope">评测集 · ' + esc(set?.name || datasetId) + ' <a class="text-link" href="#/tasks">查看全部任务</a></p>' : '') +
     '<div class="toolbar"><div class="filters" aria-label="筛选任务">' +
     [
       ['all', '全部'],
-      ...(u.publicDemo ? [['archive','公开实测'], ['personal','我的任务']] : []),
+      ...(u.publicDemo ? [['archive','公开实测'], ['agent','Agent 与工具'], ['personal','我的任务']] : [['agent','Agent 与工具']]),
       ['active', '进行中'],
       ['finished', '已结束'],
       ['draft', '草稿'],
@@ -49,10 +56,10 @@ async function list(root, u, datasetId) {
         const active = ['running', 'queued'].includes(r.status);
         return (
           (!datasetId || r.datasets?.some(d => d.id === datasetId) || r.datasetIds?.includes(datasetId)) &&
-          (filter === 'all' || (filter === 'archive' && r.archived) || (filter === 'personal' && !r.archived) ||
+          (filter === 'all' || (filter === 'archive' && r.archived) || (filter === 'agent' && r.kind === 'ocr-benchmark') || (filter === 'personal' && !r.archived) ||
            (filter === 'draft' && r.status === 'draft') || (filter === 'active' && active) ||
            (filter === 'finished' && !active && r.status !== 'draft')) &&
-          (r.name + ' ' + (r.model?.name || '')).toLowerCase().includes(query.value.trim().toLowerCase())
+          (r.name + ' ' + (r.actor || r.model?.name || '')).toLowerCase().includes(query.value.trim().toLowerCase())
         );
       });
     root.querySelector('[data-list]').innerHTML = rows.length
@@ -67,7 +74,7 @@ async function list(root, u, datasetId) {
               '">' +
               esc(r.name) +
               '</a><small>' +
-              esc(r.model?.name || '待发布') + (r.archived ? ' · 公开实测' : '') +
+              esc(r.actor || r.model?.name || '待发布') + (r.archived ? ' · 公开实测' : '') +
               '</small></td><td>' +
               (draft ? pill('草稿') : pill(r.status)) +
               '</td><td>' +
@@ -287,6 +294,10 @@ async function detail(root, u, id) {
   async function refresh() {
     const r = await api(base + 'runs/' + encode(id));
     if (!root.isConnected || !alive) return;
+    if (u.publicDemo && r.kind === 'ocr-benchmark') {
+      const { mountOCR } = await import('./demo-ocr.js');
+      return mountOCR(root, u, r.id);
+    }
     const running = ['running', 'queued'].includes(r.status);
     const stamp = JSON.stringify([r.status, r.processed, r.evidenceStatus]);
     function paint() {

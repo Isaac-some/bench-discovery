@@ -34,6 +34,11 @@ async function readCatalog(query) {
 }
 export async function publicRead(path) {
   const {pathname, searchParams:q} = new URL(path, 'https://bench.invalid');
+  if (pathname === '/api/team/discovery/daily') {
+    const res = await fetch(new URL('../data/daily-discovery.json', import.meta.url), {cache:'no-cache'});
+    if (!res.ok) throw Error('每日热点暂时无法读取');
+    return res.json();
+  }
   if (pathname === '/api/team/discovery') return readCatalog(q);
   if (pathname === '/api/team/discovery/boards') {
     const {boards} = await load('home');

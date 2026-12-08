@@ -163,13 +163,76 @@ function itemInfo(item, esc) {
     '</div>'
   );
 }
-function featured(items, esc) {
+const chinaDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Shanghai'});
+const hotDate = value => chinaDay.format(new Date(value));
+const hotState = (source, item) => source.status === 'retained' ? '沿用上期' :
+  ({new:'新上榜', continuing:'持续上榜', baseline:'首次观测'})[item.change];
+function hotMetric(source, item) {
+  if (source.id === 'github') return num(item.stars) + ' 星 · ' + hotDate(item.eventAt).slice(5) + ' 创建';
+  return '版本 ' + item.version + ' · ' + hotDate(item.eventAt).slice(5) + ' 发布';
+}
+function hotHeader(edition, esc) {
+  const isToday = edition.date === hotDate(Date.now());
+  return '<header class="ds-hot-head"><div><h2>每日热点</h2><time datetime="' + esc(edition.date) + '">' +
+    (isToday ? '今日观察' : '最近一期') + ' · ' + esc(edition.date) + '</time></div>' +
+    '<a href="#/discover?view=daily">查看热点与往期 ↗</a></header>';
+}
+export function dailyHighlights(sources) {
+  const picked = sources.map(s => s.items[0]);
+  if (sources.some((s,i) => s.status === 'ok' && picked[i]?.change === 'new')) return picked;
+  // Keep a continuing leader while surfacing the highest-ranked newcomer in one stream.
+  for (const i of [1,0]) {
+    const source = sources[i];
+    const fresh = source?.status === 'ok' && source.items.find(item => item.change === 'new');
+    if (fresh) { picked[i] = fresh; break; }
+  }
+  return picked;
+}
+function hotCard(source, item, i, esc) {
+  return '<a class="ds-pick ds-pick-' + i + ' ds-hot-card" href="' + esc(link(item.url)) +
+    '" target="_blank" rel="noopener noreferrer"><span class="ds-pick-label">' + esc(source.label) +
+    ' · ' + esc(hotState(source,item)) + '</span><strong>' + esc(item.title) +
+    '</strong><span class="ds-pick-desc">' + esc(hotMetric(source,item)) +
+    '</span></a>';
+}
+function dailyPanel(days, selected, esc) {
+  const edition = days.find(d => d.date === selected) || days[0];
+  if (!edition) return '<section class="ds-panel pad"><h2>每日热点</h2><p>暂未读到公开热点快照。</p></section>';
+  return '<section aria-label="每日热点"><header class="ds-hot-head"><div><h2>每日热点</h2>' +
+    '<time>' + esc(edition.date) + ' · 北京时间</time></div><label>查看日期 <select data-hot-date aria-label="查看热点日期">' +
+    days.map(d=>'<option' + (d.date === edition.date ? ' selected' : '') + '>' + esc(d.date) + '</option>').join('') +
+    '</select></label></header><div class="ds-hot-streams">' + edition.sources.map(source=>{
+      const github = source.id === 'github';
+      return '<section class="ds-panel"><header class="ds-hot-source"><span>' + esc(source.name) + '</span><h3>' +
+        esc(source.label) + '</h3><p>' + (github ? '采样近七天新建、已识别出代码语言的 ai-agent 仓库，按观测时的累计星数排序。' :
+        '采样近 24 小时的活跃 MCP 版本，按登记的发布时间排序。') + '</p>' +
+        '<small>' + (source.status === 'retained' ? '本期未取得有效记录，沿用 ' + esc(source.observedOn) + ' 的观测。' :
+          source.status === 'unavailable' ? '本期暂无有效观测。' :
+          '已查 ' + num(source.scanned) + ' 条' + (source.capped ? ' · 本轮达到采样上限' : '') +
+          (source.comparedOn ? ' · 对照 ' + esc(source.comparedOn) : ' · 首次建立基线')) +
+        '</small></header><ol class="ds-hot-list">' + source.items.map(item => {
+          const delta = item.starChange;
+          return '<li><div><a href="' + esc(link(item.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) +
+            ' ↗</a><small>' + esc(item.publisher) + '</small></div><p>' + esc(hotMetric(source,item)) +
+            ' · <b>' + esc(hotState(source,item)) + '</b>' + (Number.isFinite(delta) ? ' · 较上期 ' +
+              (delta > 0 ? '+' : '') + num(delta) + ' 星' : '') + '</p>' +
+            (item.description ? '<details><summary>来源说明</summary><p>' + esc(item.description) + '</p></details>' : '') +
+            (item.catalogId ? '<a class="ds-hot-catalog" href="' + esc(route({q:github ? item.publisher + '/' + item.title : item.publisher})) +
+              '">在目录中查找 →</a>' : '') + '</li>';
+        }).join('') + '</ol>' + (source.queryUrl ? '<a class="ds-hot-query" href="' + esc(link(source.queryUrl)) +
+          '" target="_blank" rel="noopener noreferrer">查看来源查询 ↗</a>' : '') + '</section>';
+    }).join('') + '</div></section>';
+}
+function featured(items, esc, edition) {
   if (!items.length) return '';
+  const highlights = dailyHighlights(edition?.sources || []);
   return (
-    '<section class="ds-picks" aria-label="重点推荐">' +
+    (edition ? hotHeader(edition, esc) : '') + '<section class="ds-picks" aria-label="重点推荐">' +
     items
       .slice(0, 3)
       .map((item, i) => {
+        if (i && highlights[i - 1])
+          return hotCard(edition.sources[i - 1], highlights[i - 1], i, esc);
         const miner = /^(?:opendatalab\/)?mineru$/i.test(item.name);
         const reranker = item.id === 'modelscope:Qwen/Qwen3-Reranker-0.6B';
         const playwright = [
@@ -192,7 +255,7 @@ function featured(items, esc) {
               : item.featuredReason || item.description;
         const label =
           i === 0
-            ? '重点推荐'
+            ? '编辑推荐'
             : reranker
               ? '轻量模型 · 0.6B'
               : playwright
@@ -665,6 +728,11 @@ export async function mountDiscovery(root, { ui, params }) {
     !options.kind &&
     !options.source &&
     options.page === 1;
+  let editions = [];
+  if (home || view === 'daily') {
+    try { editions = (await api(endpoint + '/daily')).days; }
+    catch { /* Keep the searchable catalog usable if the daily snapshot is temporarily unavailable. */ }
+  }
   const board = result.boards.find((b) => b.id === options.board) || result.boards[0];
   const detail =
     board && (view === 'boards' || home)
@@ -687,10 +755,11 @@ export async function mountDiscovery(root, { ui, params }) {
     '<form class="ds-search" role="search"><span aria-hidden="true">⚲</span><input type="search" aria-label="搜索资源" name="q" value="' +
     esc(options.q) +
     '" placeholder="搜索模型、MCP、Skill、工具…" maxlength="300"><button>搜索</button></form></div>' +
-    (home ? featured(result.featured, esc) : '') +
+    (home ? featured(result.featured, esc, editions[0]) : '') +
     '<nav class="ds-views" aria-label="发现分区">' +
     [
       ['catalog', '资源目录'],
+      ['daily', '每日热点'],
       ['boards', '排行榜'],
       ['sites', '评测原站'],
       ['audit', '检索记录'],
@@ -707,7 +776,7 @@ export async function mountDiscovery(root, { ui, params }) {
       )
       .join('') +
     '</nav>' +
-    (view === 'boards'
+    (view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
       ? boardPanel(result, detail, options, esc, true)
       : view === 'sites' ? sitePanel(result, esc, true)
       : view === 'audit'
@@ -728,6 +797,8 @@ export async function mountDiscovery(root, { ui, params }) {
     const q = event.currentTarget.elements.q.value.trim();
     location.hash = route({ ...facetValues, q, kind: options.kind, source: options.source, lang:options.lang });
   };
+  const dates = root.querySelector('[data-hot-date]');
+  if (dates) dates.onchange = () => { location.hash = route({view:'daily', date:dates.value}); };
   const sources = root.querySelector('[data-sources]');
   if (sources)
     sources.onchange = () => {

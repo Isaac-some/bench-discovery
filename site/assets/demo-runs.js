@@ -21,7 +21,7 @@ const channel =
     : null;
 if (channel) channel.onmessage = ({ data }) => active.get(data)?.abort();
 const now = () => new Date().toISOString();
-const rules = new Set(['numeric', 'exact', 'sequence', 'choice']);
+const rules = new Set(['numeric', 'exact', 'sequence', 'choice', 'ocr-text']);
 
 function text(value, label, limit = 200) {
   if (typeof value !== 'string' || !value.trim() || value.trim().length > limit)

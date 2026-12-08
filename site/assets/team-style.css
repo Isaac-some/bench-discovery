@@ -801,3 +801,52 @@ summary {
     padding: 17px;
   }
 }
+
+.ocr-report { display: grid; gap: 16px; min-width: 0; }
+.ocr-report .page-head { margin-bottom: 0; }
+.ocr-panel { padding: clamp(16px, 2.3vw, 26px); min-width: 0; }
+.ocr-panel h2 { font-size: 19px; margin: 0; }
+.ocr-panel h3 { font-size: 15px; margin: 0; }
+.ocr-panel p { margin: 6px 0 12px; line-height: 1.65; }
+.ocr-strategies, .ocr-cost, .ocr-images, .ocr-transcripts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px;
+}
+.ocr-strategies { margin-top: 16px; }
+.ocr-strategies article {
+  display: flex; flex-direction: column; padding: 16px; gap: 4px; border: 1px solid var(--line);
+  background: #fafbf8; min-width: 0; border-radius: 12px;
+}
+.ocr-strategies .ocr-current { border-color: #819576; background: #f0f5eb; }
+.ocr-strategies article > p { margin: 0 0 8px; color: var(--muted); flex: 1; }
+.ocr-key { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.ocr-key strong { font-size: 27px; letter-spacing: -.04em; }
+.ocr-strategies article small, .ocr-outcome, .ocr-images figcaption { color: var(--muted); font-size: 13px; }
+.ocr-strategies dl, .ocr-receipt dl { margin: 7px 0; }
+.ocr-strategies dl > div, .ocr-receipt dl > div {
+  display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line);
+}
+.ocr-strategies dl dt, .ocr-receipt dt { color: var(--muted); }
+.ocr-strategies dl dd, .ocr-receipt dd { margin: 0; overflow-wrap: anywhere; }
+.ocr-strategies article > a { margin-top: 7px; }
+.ocr-cost { margin-top: 12px; column-gap: 30px; }
+.ocr-cost p { margin-bottom: 6px; }
+.ocr-tools { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; }
+.ocr-tools label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ocr-tools select { max-width: 100%; min-width: 0; }
+.ocr-images { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.ocr-images figure { margin: 0; min-width: 0; }
+.ocr-images img { display: block; max-width: 100%; width: auto; height: auto; max-height: 290px; object-fit: contain; border: 1px solid var(--line); }
+.ocr-images figcaption { margin: 6px 0; }
+.ocr-images figcaption a { margin-left: 6px; }
+.ocr-transcripts { margin-top: 12px; }
+.ocr-transcripts article { border-top: 1px solid var(--line); min-width: 0; padding-top: 12px; }
+.ocr-transcripts pre {
+  font: 14px/1.7 ui-monospace, monospace; margin: 8px 0;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ocr-receipt { margin-top: 14px; }
+.ocr-receipt dt { flex-shrink: 0; }
+.ocr-decision {
+  margin: 12px 0; padding: 14px 16px; border-left: 3px solid #819576; background: #f5f7f1;
+}
+.ocr-decision pre { white-space: pre-wrap; overflow-wrap: anywhere; }

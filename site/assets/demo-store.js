@@ -1,4 +1,5 @@
 // Only this browser opens the demonstration database. Blobs remain in IndexedDB with their datasets.
+import { ocrAsset } from './demo-ocr.js';
 import { archiveRecords, isArchiveId } from './demo-archive.js';
 
 const collections = ['datasets', 'assets', 'models', 'runs', 'drafts', 'selections', 'reports'];
@@ -48,6 +49,7 @@ export const demoStore = {
     return [...personal, ...archive];
   },
   async get(name, id) {
+    if (name === 'assets' && id.startsWith('ocr-shot-')) return ocrAsset(id);
     if (isArchiveId(name, id)) return (await archiveRecords(name)).find(row => row.id === id);
     return transact(name, 'readonly', tx => tx.objectStore(name).get(id));
   },

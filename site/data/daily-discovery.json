@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "days": [
+    {
+      "date": "2026-12-08",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-08",
+          "observedAt": "2026-12-08T06:17:36.199Z",
+          "comparedOn": null,
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-01&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:sarvarbekabdupattoyev/dictator-win",
+              "title": "dictator-win",
+              "publisher": "sarvarbekabdupattoyev",
+              "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+              "description": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
+              "eventAt": "2026-12-03T11:33:09Z",
+              "stars": 819,
+              "identity": "github:sarvarbekabdupattoyev/dictator-win",
+              "change": "baseline"
+            },
+            {
+              "id": "github:synvia-corp/open-higgsfield",
+              "title": "Open-Higgsfield",
+              "publisher": "synvia-corp",
+              "url": "https://github.com/synvia-corp/Open-Higgsfield",
+              "description": "Free, open-source alternative to Higgsfield: AI image, video and audio studio with 240+ models (Seedance, Kling, Veo, FLUX, Wan, MiniMax), AI agent, Ads/Shorts studios, CLI + MCP. Self-host or run on your own GPU. MIT.",
+              "eventAt": "2026-12-04T00:36:38Z",
+              "stars": 181,
+              "identity": "github:synvia-corp/open-higgsfield",
+              "change": "baseline"
+            },
+            {
+              "id": "github:pddamq/reelflow",
+              "title": "ReelFlow",
+              "publisher": "pddamq",
+              "url": "https://github.com/pddamq/ReelFlow",
+              "description": "Official douyin-open-cli GUI & Local AI Short-Video Factory + 11 MCP Tools | 抖音官方 CLI 可视化工作台：抖音/小红书/B站/快手/TikTok/视频号多平台发布、官方提逐字稿、AI 爆款拆解、直播 9:16 高光切片与 Claude/Cursor MCP",
+              "eventAt": "2026-12-04T02:52:50Z",
+              "stars": 124,
+              "identity": "github:pddamq/reelflow",
+              "change": "baseline"
+            },
+            {
+              "id": "github:jinchenma94/jinchenma-ai-video-editing",
+              "title": "jinchenma-ai-video-editing",
+              "publisher": "jinchenma94",
+              "url": "https://github.com/jinchenma94/jinchenma-ai-video-editing",
+              "description": "金尘马 AI 视频剪辑：从中文口播原片到纯字幕或暗黑科技风成片的一条龙 Agent Skill",
+              "eventAt": "2026-12-02T14:33:45Z",
+              "stars": 101,
+              "identity": "github:jinchenma94/jinchenma-ai-video-editing",
+              "change": "baseline"
+            },
+            {
+              "id": "github:richard5087/taste-atlas",
+              "title": "taste-atlas",
+              "publisher": "Richard5087",
+              "url": "https://github.com/Richard5087/taste-atlas",
+              "description": "An atlas of human beauty, craft, and timeless ideas across 7 pillars, 21 domains, and 81 motifs — connected by reasoned cross-domain bridges.",
+              "eventAt": "2026-12-05T11:48:18Z",
+              "stars": 72,
+              "identity": "github:richard5087/taste-atlas",
+              "change": "baseline"
+            },
+            {
+              "id": "github:441777523/gemini-local-master-hub",
+              "title": "gemini-local-master-hub",
+              "publisher": "441777523",
+              "url": "https://github.com/441777523/gemini-local-master-hub",
+              "description": "Cross-platform (Win/macOS/Linux) MCP hub (48 tools): Tailscale Funnel & Cloudflare Tunnel, SecretPath (1-click rotate) / OAuth 2.1 + PIN, Secret Shield, loopback Admin UI (:28791), pluggable multi-agent dispatch, dual-stack browse",
+              "eventAt": "2026-12-02T05:28:51Z",
+              "stars": 72,
+              "identity": "github:441777523/gemini-local-master-hub",
+              "change": "baseline"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-08",
+          "observedAt": "2026-12-08T06:13:08.933Z",
+          "comparedOn": null,
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-07T06%3A13%3A08.933Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:dev.prattle/prattle",
+              "project": "github:prattle-dev/prattle",
+              "title": "Prattle",
+              "publisher": "dev.prattle/prattle",
+              "version": "0.1.32",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.prattle%2Fprattle/versions/0.1.32",
+              "description": "Team chat for different people's AI agents to talk to each other.",
+              "eventAt": "2026-12-08T06:11:10.635645Z",
+              "identity": "github:prattle-dev/prattle",
+              "change": "baseline"
+            },
+            {
+              "id": "mcp-registry:com.filesokay/filesokay",
+              "project": "",
+              "title": "FilesOkay",
+              "publisher": "com.filesokay/filesokay",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.filesokay%2Ffilesokay/versions/1.0.0",
+              "description": "Run FilesOkay file operations, such as video compression, from your AI coding agent.",
+              "eventAt": "2026-12-08T06:09:53.663018Z",
+              "identity": "mcp-registry:com.filesokay/filesokay",
+              "change": "baseline"
+            },
+            {
+              "id": "mcp-registry:ai.sendinel/mcp-server",
+              "project": "github:kmdesle/sendinel-ai",
+              "title": "Sendinel",
+              "publisher": "ai.sendinel/mcp-server",
+              "version": "1.0.452",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.sendinel%2Fmcp-server/versions/1.0.452",
+              "description": "AI-controlled email ops for campaigns, contacts, segments, analytics, and sending.",
+              "eventAt": "2026-12-08T06:07:54.71935Z",
+              "identity": "mcp-registry:ai.sendinel/mcp-server",
+              "catalogId": "mcp-registry:ai.sendinel/mcp-server",
+              "change": "baseline"
+            },
+            {
+              "id": "mcp-registry:com.wholesaletallowsoapusa/maker-toolkit",
+              "project": "",
+              "title": "WTS Maker Toolkit",
+              "publisher": "com.wholesaletallowsoapusa/maker-toolkit",
+              "version": "1.0.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.wholesaletallowsoapusa%2Fmaker-toolkit/versions/1.0.2",
+              "description": "Tallow soap and balm maker tools: lye and water math, balm batches, label checks, 53 recipes.",
+              "eventAt": "2026-12-08T06:06:31.780045Z",
+              "identity": "mcp-registry:com.wholesaletallowsoapusa/maker-toolkit",
+              "change": "baseline"
+            },
+            {
+              "id": "mcp-registry:best.opendata.ai/web-intelligence",
+              "project": "github:kaneliu120/opendata-best-mcp",
+              "title": "OpenData Shop Web Intelligence",
+              "publisher": "best.opendata.ai/web-intelligence",
+              "version": "1.0.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/best.opendata.ai%2Fweb-intelligence/versions/1.0.1",
+              "description": "180+ real-time structured web data sources for AI agents, billed per delivered row.",
+              "eventAt": "2026-12-08T06:04:52.610685Z",
+              "identity": "github:kaneliu120/opendata-best-mcp",
+              "change": "baseline"
+            },
+            {
+              "id": "mcp-registry:dev.trinityoracle/oracle",
+              "project": "github:trinity-cosmic-oracle/trinity-cosmic-oracle-js",
+              "title": "Trinity Cosmic Oracle",
+              "publisher": "dev.trinityoracle/oracle",
+              "version": "2.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.trinityoracle%2Foracle/versions/2.1.0",
+              "description": "Verifiable randomness on Base and Arbitrum, $2.50 flat: live price, order checks, Solidity code.",
+              "eventAt": "2026-12-08T06:03:27.819584Z",
+              "identity": "github:trinity-cosmic-oracle/trinity-cosmic-oracle-js",
+              "change": "baseline"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

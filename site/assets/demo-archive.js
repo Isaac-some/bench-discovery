@@ -1,4 +1,5 @@
 // Published records are shared, immutable files. Visitor records live separately in IndexedDB.
+import { ocrDataset, ocrRuns } from './demo-ocr.js';
 import { normalizeSamples } from './team-dataset-format.js';
 import { capabilityById } from './capability-dictionary.mjs';
 
@@ -17,8 +18,8 @@ async function loadJSON(file) {
 
 async function loadRecords(collection) {
   if (collection === 'datasets') {
-    const sets = await loadJSON('./recorded-datasets.json');
-    return sets.map(({ rows, ...dataset }) => {
+    const [sets, screenshots] = await Promise.all([loadJSON('./recorded-datasets.json'), ocrDataset()]);
+    return [screenshots, ...sets.map(({ rows, ...dataset }) => {
       const samples = normalizeSamples({ rows, media: rows.map(() => []) }, capabilityById);
       return {
         ...dataset, archived: true, samples,
@@ -26,12 +27,12 @@ async function loadRecords(collection) {
         goldCount: samples.filter(s => s.goldStatus === 'confirmed').length,
         readyCount: samples.filter(s => s.ready).length,
       };
-    });
+    })];
   }
-  const [archive, sets] = await Promise.all([
-    loadJSON('./demo-archive-runs.json'), archiveRecords('datasets'),
+  const [archive, sets, workflows] = await Promise.all([
+    loadJSON('./demo-archive-runs.json'), archiveRecords('datasets'), ocrRuns(),
   ]);
-  return archive.runs.map(run => {
+  return [...workflows, ...archive.runs.map(run => {
     const dataset = sets.find(d => d.id === run.datasetId);
     const bySample = new Map(dataset.samples.map(s => [s.id, s]));
     const items = run.items.map(result => {
@@ -49,7 +50,7 @@ async function loadRecords(collection) {
       total, scored: total, processed: total, errors: 0, passed, failed: total - passed,
       score: total ? passed * 100 / total : null,
     };
-  });
+  })];
 }
 
 export function archiveRecords(collection) {

@@ -29,6 +29,10 @@ function sequence(value) {
 }
 
 export function scoreTeamAnswer(rule, expected, output) {
+  if (rule === 'ocr-text') {
+    const visibleText = (value) => normalize(value).replace(/\s/gu, '');
+    return visibleText(output) === visibleText(expected) ? 100 : 0;
+  }
   const answer = stripFence(output);
   if (rule === 'numeric') {
     const actual = numberValue(answer);
