@@ -1,7 +1,9 @@
 # BENCH 公开评测工作台
 
-[进入评测工作台](https://isaac-some.github.io/bench-discovery/#/dashboard) · [检索资源](https://isaac-some.github.io/bench-discovery/#/discover) · [问询台示例](https://isaac-some.github.io/bench-discovery/#/inquiry)
+[公开评测集](https://isaac-some.github.io/bench-discovery/#/datasets) · [评测任务与逐题结果](https://isaac-some.github.io/bench-discovery/#/tasks) · [现场运行评测](https://isaac-some.github.io/bench-discovery/#/dashboard)
 
-从「运行示例评测」开始，在浏览器里跑四道订单题，核对每道题的输出、标准答案和判分。也可以导入自己的评测集、选择模型运行任务，或回传外部方案的作答。内置评测无需模型密钥，题集与任务存放在当前浏览器。问询台提供预置示例报告。
+从公开评测集选择数学、科学、中文因果或日期推理，即可对照两款本地模型在相同样本上的表现。进入任务后可筛选错题，查看原题、标准答案、模型原始回答和单题耗时。各题集的来源、许可和抽样范围在详情页列出。
 
-目录、排行榜和公开 Wiki 使用已发布的来源快照。站点通过 GitHub Actions 发布。[部署记录](https://github.com/Isaac-some/bench-discovery/actions/workflows/pages.yml)
+工作概览提供可在浏览器运行的四道订单样题。访客也可导入题集、使用自己的模型接口或回传外部答案。个人题集和任务保存在访客浏览器。问询台使用预置示例报告。
+
+[资源检索](https://isaac-some.github.io/bench-discovery/#/discover) · [公开 Wiki](https://isaac-some.github.io/bench-discovery/#/wiki) · [问询台示例](https://isaac-some.github.io/bench-discovery/#/inquiry) · [部署记录](https://github.com/Isaac-some/bench-discovery/actions/workflows/pages.yml)
