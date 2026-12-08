@@ -1,5 +1,8 @@
 import { arithmeticAnswer } from './demo-arithmetic.js';
 import { scoreTeamAnswer } from './team-score.js';
+import { targetUrl, checkAsset, requestFor, readOutput } from './team-model-protocols.js';
+
+const remoteProtocols = new Set(['openai-chat','openai-responses','anthropic','gemini']);
 
 const builtin = {
   id: 'builtin:arithmetic',
@@ -41,44 +44,58 @@ function modelUrl(raw) {
 }
 function keyFor(model) {
   const entry = keys.get(model.id);
-  return entry && entry.baseUrl === model.baseUrl ? entry.key : '';
+  return entry && entry.baseUrl === model.baseUrl && entry.protocol === model.protocol ? entry.key : '';
 }
 function confirmDestination(model, destination) {
   if (destination !== model.baseUrl) throw Error('请核对模型服务地址并确认发送。');
 }
-async function predict(model, apiKey, input, signal) {
-  if (model.builtin) return arithmeticAnswer(input);
-  const address = modelUrl(model.baseUrl);
-  const path = address.endsWith('/chat/completions')
-    ? address
-    : address + (new URL(address).pathname === '/' ? '/v1' : '') + '/chat/completions';
-  const headers = { 'Content-Type': 'application/json' };
-  if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
+function base64(bytes) {
+  if (bytes.toBase64) return bytes.toBase64();
+  const chunks = [];
+  // Each chunk is a multiple of 3 bytes so only the last can contain base64 padding.
+  for (let i = 0; i < bytes.length; i += 24576)
+    chunks.push(btoa(String.fromCharCode(...bytes.subarray(i, i+24576))));
+  return chunks.join('');
+}
+async function partsFor(row, model, store) {
+  const parts = [{ text: row.sentInput }];
+  let size = 0;
+  for (const asset of row.attachments) {
+    const mime = checkAsset(asset, model);
+    const { blob } = await store.get('assets', asset.id) || {};
+    if (!blob || blob.type.split(';')[0].toLowerCase() !== mime)
+      throw Error('找不到此题的附件或格式不匹配。');
+    size += blob.size;
+    if (size > 70 * 1024 * 1024) throw Error('本题附件超过内联请求容量，请使用较短片段。');
+    if (mime.startsWith('text/') || mime === 'application/json') parts.push({text:await blob.text()});
+    else parts.push({mime,data:base64(new Uint8Array(await blob.arrayBuffer()))});
+  }
+  return parts;
+}
+async function predict(model, apiKey, parts, signal) {
+  if (model.builtin) return arithmeticAnswer(parts[0].text);
+  const path = targetUrl(model.baseUrl,model.protocol,model.modelId);
+  const { headers, body } = requestFor(model, parts, apiKey);
+  if (model.protocol === 'anthropic') {
+    headers['anthropic-dangerous-direct-browser-access'] = 'true';
+    body.max_tokens = 256;
+  } else if (model.protocol === 'gemini') body.generationConfig = {maxOutputTokens:256};
+  else if (model.protocol === 'openai-responses') body.max_output_tokens = 256;
+  else body.max_tokens = 256;
   let res;
   try {
     res = await fetch(path, {
-      method: 'POST',
-      headers,
-      credentials: 'omit',
-      redirect: 'error',
-      referrerPolicy: 'no-referrer',
-      signal: AbortSignal.any([signal, AbortSignal.timeout(45000)]),
-      body: JSON.stringify({
-        model: model.modelId,
-        messages: [{ role: 'user', content: input }],
-        max_tokens: 256,
-      }),
+      method:'POST', headers, credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
+      signal:AbortSignal.any([signal, AbortSignal.timeout(45000)]), body:JSON.stringify(body),
     });
   } catch {
-    throw Error(signal.aborted ? '已停止任务。' : '连接中断或超时，请确认服务允许浏览器跨域访问。');
+    throw Error(signal.aborted ? '已停止任务。' : '浏览器无法读取服务响应，请检查跨域访问（CORS）、服务地址和网络。');
   }
   if (!res.ok) {
     await res.body?.cancel();
-    throw Error('模型服务返回 HTTP ' + res.status + '，请检查配置及额度。');
+    throw Error('模型服务返回 HTTP ' + res.status + '，请检查浏览器访问权限、模型配置及额度。');
   }
-  const value = (await res.json()).choices?.[0]?.message?.content;
-  if (typeof value !== 'string' || !value.trim()) throw Error('模型响应缺少文字回答。');
-  return value;
+  return readOutput(model.protocol,await res.json()).output;
 }
 async function getModel(id, store) {
   const m = id === builtin.id ? builtin : await store.get('models', id);
@@ -93,26 +110,28 @@ async function models(id, action, options, data, store) {
     if (!old.enabled) throw Error('模型已停用。');
     if (!old.builtin) confirmDestination(old, data.destination);
     const started = performance.now();
-    await predict(old, keyFor(old), old.builtin ? '2 + 2' : 'Reply with OK.', new AbortController().signal);
+    await predict(old, keyFor(old), [{text: old.builtin ? '2 + 2' : 'Reply with OK.'}], new AbortController().signal);
     return { ok: true, latencyMs: Math.round(performance.now() - started) };
   }
   if (options.method !== 'POST' || action || old?.builtin) throw Error('此模型操作不可用。');
-  if (data.protocol !== 'openai-chat') throw Error('浏览器直连支持 OpenAI Chat Completions 协议。');
+  if (!remoteProtocols.has(data.protocol)) throw Error('模型协议无效。');
   const record = {
     id: id || crypto.randomUUID(),
     name: text(data.name, '显示名称', 160),
     modelId: text(data.modelId, '模型 ID', 250),
     baseUrl: modelUrl(data.baseUrl),
-    protocol: 'openai-chat',
+    protocol: data.protocol,
     enabled: data.enabled !== false,
-    inputs: ['text'],
+    inputs: ['text', ...(data.inputs?.includes('image') ? ['image'] : []),
+      ...(data.protocol === 'gemini' && data.inputs?.includes('video') ? ['video'] : [])],
     updatedAt: now(),
   };
+  targetUrl(record.baseUrl, record.protocol, record.modelId);
   const key = (data.apiKey || '').trim();
   if (key.length > 4096 || /[\r\n]/.test(key)) throw Error('密钥格式无效。');
   await store.put('models', record);
-  if (key) keys.set(record.id, { baseUrl: record.baseUrl, key });
-  else if (old?.baseUrl !== record.baseUrl) keys.delete(record.id);
+  if (key) keys.set(record.id, { baseUrl: record.baseUrl, protocol: record.protocol, key });
+  else if (old?.baseUrl !== record.baseUrl || old?.protocol !== record.protocol) keys.delete(record.id);
   return { ...record, keyConfigured: !!keyFor(record) };
 }
 
@@ -146,8 +165,10 @@ async function execute(run, controller, apiKey, store) {
     if (controller.signal.aborted) break;
     const start = performance.now();
     try {
-      // Only the question and its public output-format instruction cross the model boundary.
-      const result = await predict(run.model, apiKey, row.sentInput, controller.signal);
+      // Standard answers, categories and filenames stay in browser storage.
+      const parts = await partsFor(row,run.model,store);
+      controller.signal.throwIfAborted();
+      const result = await predict(run.model, apiKey, parts, controller.signal);
       if (controller.signal.aborted) break;
       scoreRow(run, row, result);
     } catch (error) {
@@ -212,8 +233,9 @@ async function snapshot(ids, model, store) {
     });
     for (const s of eligible) {
       if (!rules.has(s.rule)) throw Error('包含未支持的评分规则。');
-      if (model && s.attachments?.length)
-        throw Error('当前执行器支持文本题。带附件的题目可使用「回传外部结果」完成评测。');
+      if (model?.builtin && s.attachments?.length)
+        throw Error('本地算术基线仅支持文本题。带附件的题目可选择支持该格式的访客模型，或回传外部结果。');
+      if (model) for (const asset of s.attachments || []) checkAsset(asset,model);
       items.push({
         datasetId: id,
         sampleId: s.id,
@@ -269,6 +291,13 @@ async function start(data, external, store) {
       const selection = data.selectionId ? await store.get('selections', data.selectionId) : null;
       if (data.selectionId && !selection) throw Error('找不到关联的候选方案。');
       const { datasets, items } = await snapshot(data.datasetIds, external ? null : model, store);
+      if (!external && !model.builtin) {
+        const mimeCounts = {};
+        for (const row of items) for (const asset of row.attachments)
+          mimeCounts[asset.mime] = (mimeCounts[asset.mime] || 0) + 1;
+        if (Object.entries(mimeCounts).some(([mime,n]) => data.attachmentCounts?.[mime] !== n))
+          throw Error('附件数量已变更，请重新核对发送内容。');
+      }
       const run = {
         id,
         requestId,

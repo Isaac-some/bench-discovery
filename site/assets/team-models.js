@@ -25,7 +25,7 @@ export async function mountModels(container, { id, ui }) {
   root.className = 'team-models';
   container.replaceChildren(root);
   const { esc } = ui;
-  root.innerHTML = `<header class="page-head"><div><h1>评测模型</h1><p class="muted">${ui.publicDemo ? '本地算术基线可直接运行。也可以连接自己的文本模型服务。' : '配置执行任务的模型，检查服务连接与输入能力。'}</p></div>
+  root.innerHTML = `<header class="page-head"><div><h1>评测模型</h1><p class="muted">${ui.publicDemo ? '本地算术基线可直接运行。也可以连接自己的模型服务。' : '配置执行任务的模型，检查服务连接与输入能力。'}</p></div>
     <button class="primary" data-new type="button">添加模型</button></header>
     <section class="panel" aria-label="模型列表"><div class="panel-head">
       <h2>${ui.publicDemo ? '本浏览器的执行模型' : '团队模型'} <small class="subtle" data-count></small></h2>
@@ -91,16 +91,16 @@ export async function mountModels(container, { id, ui }) {
     const initial = m?.protocol || 'openai-chat';
     const modal = ui.modal(
       m ? '编辑评测模型' : '添加评测模型',
-      `<form data-model-form autocomplete="off">${ui.publicDemo ? '<p class="subtle">凭据仅保存在当前标签页的内存中。使用自己的服务时，浏览器会直接请求该地址，需要服务允许跨域访问。</p>' : ''}<div class="form-grid">
+      `<form data-model-form autocomplete="off">${ui.publicDemo ? '<p class="subtle">凭据仅保存在当前标签页的内存中。请求由浏览器直达你的服务，需要服务允许跨域访问。请按实际模型能力勾选图片或视频。</p>' : ''}<div class="form-grid">
       <label class="field">显示名称<input name="name" required maxlength="160" placeholder="任务中使用的名称" value="${esc(m?.name || '')}"></label>
-      <label class="field">连接协议<select name="protocol">${Object.entries(protocols).filter(([id]) => !ui.publicDemo || id === 'openai-chat')
+      <label class="field">连接协议<select name="protocol">${Object.entries(protocols)
         .map(([id, p]) => `<option value="${id}" ${id === initial ? 'selected' : ''}>${p.name}</option>`)
         .join('')}</select></label>
       <label class="field full">模型 ID<input name="modelId" class="mono" required maxlength="250" spellcheck="false" placeholder="填写供应商提供的模型标识" value="${esc(m?.modelId || '')}"></label>
       <label class="field full">接口地址<input type="url" name="baseUrl" required maxlength="2048" class="mono" spellcheck="false" value="${esc(m?.baseUrl || protocols[initial].url)}"></label>
       <label class="field full">API 密钥<input type="password" name="apiKey" maxlength="4096" autocomplete="new-password" placeholder="${m?.keyConfigured ? '已配置 · 留空保留原密钥' : '服务需要鉴权时填写'}"><small class="subtle" data-key-note></small></label>
       <div class="field full" role="group" aria-label="支持的输入类型"><span>输入能力</span><div class="model-input-options">
-        <label><input type="checkbox" checked disabled> 文本</label><label ${ui.publicDemo ? 'hidden' : ''}><input type="checkbox" name="image" ${m?.inputs?.includes('image') ? 'checked' : ''}> 图片</label>
+        <label><input type="checkbox" checked disabled> 文本</label><label><input type="checkbox" name="image" ${m?.inputs?.includes('image') ? 'checked' : ''}> 图片</label>
         <label data-video><input type="checkbox" name="video" ${m?.inputs?.includes('video') ? 'checked' : ''}> 视频</label></div></div>
       <label class="check-row full"><input type="checkbox" name="enabled" ${m?.enabled === false ? '' : 'checked'}> 启用此模型，可用于新评测任务</label></div>
       <p class="error" role="alert" data-form-error></p><div class="actions"><button class="secondary" data-cancel type="button">取消</button>

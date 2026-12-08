@@ -79,7 +79,7 @@ function showList(root, datasets, ui) {
     if (tab === 'public') {
       content.innerHTML =
         '<div class="ds-public">' +
-        (ui.publicDemo ? [orderPack,...publicPacks.filter(p => p.key !== 'perception-test')] : publicPacks)
+        (ui.publicDemo ? [orderPack,...publicPacks] : publicPacks)
           .map(
             (pack) =>
               `<article><div><span class="pill">${pack.label}</span><h2>${pack.title}</h2><p class="muted">${pack.detail}</p></div>
@@ -276,7 +276,7 @@ function showDetail(root, dataset, ui) {
     ]
       .map(([label, v]) => `<div class="panel"><span>${label}</span><strong>${number(v)}</strong></div>`)
       .join('')}</div>
-    ${dataset.source ? `<p class="ds-source">来源 · <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a> · ${esc(dataset.source.license)}</p>` : ''}
+    ${dataset.source ? `<p class="ds-source">来源 · <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a> · ${dataset.source.licenseUrl ? `<a href="${esc(dataset.source.licenseUrl)}" target="_blank" rel="noreferrer">${esc(dataset.source.license)}</a>` : esc(dataset.source.license)}</p>` : ''}
     <section class="panel ds-library"><div class="toolbar ds-sample-tools"><h2>样本核对</h2><select aria-label="筛选样本状态">
       <option value="all">全部状态</option><option value="ready">可发布评测</option><option value="pending">金标待复核</option><option value="missing">素材缺失或不可读</option></select>
       <input class="ds-dataset-search" type="search" aria-label="搜索样本" placeholder="搜索题号、问题或类别"></div>

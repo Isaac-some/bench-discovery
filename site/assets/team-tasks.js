@@ -164,6 +164,12 @@ async function editor(root, u, search, external) {
     error = form.querySelector('.error'),
     key = crypto.randomUUID?.() || 'run-' + Date.now() + '-' + Math.random().toString(16).slice(2);
   const ids = () => [...form.querySelectorAll('[name=datasets]:checked')].map((el) => el.value);
+  function selectedAttachments() {
+    const counts = {};
+    for (const set of sets.filter(s => ids().includes(s.id)))
+      for (const [mime,n] of Object.entries(set.attachmentCounts || {})) counts[mime] = (counts[mime] || 0) + n;
+    return counts;
+  }
   function counts() {
     const picked = sets.filter((s) => ids().includes(s.id));
     form.querySelector('[data-count]').textContent =
@@ -174,7 +180,14 @@ async function editor(root, u, search, external) {
     if (info) {
       const model = models.find(m => m.id === form.elements.model.value);
       if (model?.builtin) info.innerHTML = '<p class="subtle">离线执行算式及常见订单计算，在浏览器中逐题判分。</p>';
-      else if (model) info.innerHTML = '<label class="check-row"><input type="checkbox" name="remoteConsent"> <span>同意将所选题目的输入发送至 ' + esc(model.baseUrl) + '，由我的模型服务账户承担费用。</span></label>';
+      else if (model) {
+        const assets = Object.entries(selectedAttachments()).map(([mime,n]) => n + ' 份 ' + mime);
+        const files = assets.length ? '及附件（' + assets.join('、') + '）' : '（无附件）';
+        const count = picked.reduce((n,s) => n+s.readyCount,0);
+        info.innerHTML = '<label class="check-row"><input type="checkbox" name="remoteConsent"> <span>同意将 ' +
+          count + ' 道题的输入' + esc(files) + '发送至 ' + esc(model.baseUrl) +
+          '，由我的模型服务账户承担费用。</span></label>';
+      }
       else info.replaceChildren();
     }
   }
@@ -241,6 +254,7 @@ async function editor(root, u, search, external) {
         if (u.publicDemo && !target?.builtin) {
           if (!f.remoteConsent?.checked) throw Error('请先核对服务地址并确认使用自己的模型额度。');
           data.destination = target.baseUrl;
+          data.attachmentCounts = selectedAttachments();
         }
         const r = await api(base + 'runs', post({ ...data, draftId: draft?.id }));
         go('tasks/' + r.id);

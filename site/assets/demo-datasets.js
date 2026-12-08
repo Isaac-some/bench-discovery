@@ -1,4 +1,5 @@
-// Datasets stay in this visitor's browser. Only the bundled public benchmark uses fetch.
+// Imports stay in this browser. Public packs load only their fixed, publisher-attributed resources.
+import { perceptionVideo, perceptionQuestion, perceptionSource } from './team-perception-example.js';
 import { normalizeSamples } from './team-dataset-format.js';
 import { capabilityById } from './capability-dictionary.mjs';
 import { zipDirectory, zipMember } from './requirement-document.js';
@@ -215,7 +216,10 @@ async function sha(bytes) {
 }
 function summary(d) {
   const { samples, ...record } = d;
-  return record;
+  const attachmentCounts = {};
+  for (const s of samples) if (s.ready && s.goldStatus === 'confirmed')
+    for (const asset of s.attachments) attachmentCounts[asset.mime] = (attachmentCounts[asset.mime] || 0) + 1;
+  return {...record,attachmentCounts};
 }
 async function persist(store, id, name, version, parsed, source) {
   const samples = normalizeSamples(parsed, capabilityById);
@@ -238,10 +242,30 @@ async function persist(store, id, name, version, parsed, source) {
 }
 
 async function importPack(store, key) {
-  if (!['order-demo', 'gsm8k-smoke', 'gsm8k'].includes(key)) throw Error('找不到该内置题集。');
+  if (!['order-demo', 'gsm8k-smoke', 'gsm8k', 'perception-test'].includes(key)) throw Error('找不到该内置题集。');
   const id = key === 'order-demo' ? 'demo-order-v1' : 'demo-' + key + '-v1';
   const saved = await store.get('datasets', id);
   if (saved) return summary(saved);
+  if (key === 'perception-test') {
+    let bytes;
+    try {
+      const response = await fetch(perceptionVideo.browserUrl, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: AbortSignal.timeout(90000),
+      });
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      bytes = await response.arrayBuffer();
+    } catch {
+      throw Error('未能从 DeepMind 公开数据仓库下载视频，请检查网络后重试。');
+    }
+    if (bytes.byteLength !== perceptionVideo.size || await sha(bytes) !== perceptionVideo.sha256)
+      throw Error('视频文件与已核验的原始样本不符，请重新导入。');
+    const mime = 'video/mp4', assetId = id + '-video';
+    return persist(store, id, 'Perception Test · 视频样例', perceptionVideo.sha256.slice(0, 12), {
+      rows: [perceptionQuestion],
+      media: [[{ id: assetId, name: perceptionVideo.filename, mime, readable: true }]],
+      assets: [{ id: assetId, blob: new Blob([bytes], { type: mime }) }],
+    }, perceptionSource);
+  }
   if (key === 'order-demo')
     return persist(store, id, '订单数值核对', 'v1', { rows: orderRows, media: orderRows.map(() => []) });
   const response = await fetch(new URL('./open-datasets/gsm8k-test.jsonl', import.meta.url));
