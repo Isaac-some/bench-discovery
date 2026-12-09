@@ -1,3 +1,4 @@
+import { harnesses, harnessPanel, matchesHarness } from './team-harnesses.js';
 import { wikiRoute } from './team-wiki-page.js';
 const kinds = {
   model: '模型',
@@ -109,6 +110,7 @@ function evidenceRows(item, esc) {
 }
 function itemInfo(item, esc) {
   const src = link(item.url);
+  const harness = harnesses.find(h => item.observations?.some(o => o.id === 'harness:' + h.id));
   return (
     '<div class="ds-detail">' +
     emblem(item.kind) +
@@ -152,6 +154,7 @@ function itemInfo(item, esc) {
       )
       .join('') +
     '</div>' +
+    (harness ? '<a class="secondary" href="' + esc(route({view:'harnesses',q:harness.id})) + '">查看框架评测条件</a> ' : '') +
     (item.reviewState === 'reviewed' || !item.reviewState
       ? '<a class="secondary" href="' + esc(wikiRoute(item.id)) + '">查看 Wiki 依据</a> '
       : '') +
@@ -713,7 +716,7 @@ export async function mountDiscovery(root, { ui, params }) {
   );
   const query = new URLSearchParams({
     ...facetValues,
-    q: options.q,
+    q: view === 'harnesses' ? '' : options.q,
     kind: options.kind,
     source: options.source,
     page: view === 'catalog' ? options.page : 1,
@@ -753,11 +756,12 @@ export async function mountDiscovery(root, { ui, params }) {
     ' 条资源，查阅来源与公开排名。</p></div>' +
     '<form class="ds-search" role="search"><span aria-hidden="true">⚲</span><input type="search" aria-label="搜索资源" name="q" value="' +
     esc(options.q) +
-    '" placeholder="搜索模型、MCP、Skill、工具…" maxlength="300"><button>搜索</button></form></div>' +
+    '" placeholder="' + (view === 'harnesses' ? '搜索框架、配置或工具特性…' : '搜索模型、MCP、Skill、工具…') + '" maxlength="300"><button>搜索</button></form></div>' +
     (home ? featured(result.featured, esc, editions[0]) : '') +
     '<nav class="ds-views" aria-label="发现分区">' +
     [
       ['catalog', '资源目录'],
+      ['harnesses', 'Agent 运行框架'],
       ['daily', '每日热点'],
       ['boards', '排行榜'],
       ['sites', '评测原站'],
@@ -775,7 +779,7 @@ export async function mountDiscovery(root, { ui, params }) {
       )
       .join('') +
     '</nav>' +
-    (view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
+    (view === 'harnesses' ? harnessPanel(options.q, esc) : view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
       ? boardPanel(result, detail, options, esc, true)
       : view === 'sites' ? sitePanel(result, esc, true)
       : view === 'audit'
@@ -783,6 +787,8 @@ export async function mountDiscovery(root, { ui, params }) {
         : '<div class="' +
           (home ? 'ds-columns' : '') +
           '">' +
+          (options.q && harnesses.some(h => matchesHarness(h, options.q))
+            ? '<a class="ds-audit-link" href="' + esc(route({view:'harnesses', q:options.q})) + '">查看匹配框架的同题实测与配置 →</a>' : '') +
           catalog(result, options, ui) +
           (home
             ? '<aside>' +
@@ -794,7 +800,7 @@ export async function mountDiscovery(root, { ui, params }) {
   root.querySelector('form').onsubmit = (event) => {
     event.preventDefault();
     const q = event.currentTarget.elements.q.value.trim();
-    location.hash = route({ ...facetValues, q, kind: options.kind, source: options.source, lang:options.lang });
+    location.hash = route({ view: view === 'harnesses' ? view : '', ...facetValues, q, kind: options.kind, source: options.source, lang:options.lang });
   };
   const dates = root.querySelector('[data-hot-date]');
   if (dates) dates.onchange = () => { location.hash = route({view:'daily', date:dates.value}); };

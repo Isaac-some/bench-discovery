@@ -2,16 +2,19 @@
 import { ocrAsset } from './demo-ocr.js';
 import { archiveRecords, isArchiveId } from './demo-archive.js';
 
-const collections = ['datasets', 'assets', 'models', 'runs', 'drafts', 'selections', 'reports'];
+const collections = ['datasets', 'assets', 'models', 'runs', 'drafts', 'selections', 'reports','controlPlans'];
 let connection;
 
 function open() {
   if (!connection) {
     connection = new Promise((resolve, reject) => {
       const name = 'bench-public-workspace:' + new URL('../', import.meta.url).pathname;
-      const request = indexedDB.open(name, 1);
+      const request = indexedDB.open(name, 2);
       request.onupgradeneeded = () => {
-        for (const collection of collections) request.result.createObjectStore(collection, { keyPath: 'id' });
+        for (const collection of collections) {
+          if (!request.result.objectStoreNames.contains(collection))
+            request.result.createObjectStore(collection, { keyPath:'id' });
+        }
       };
       request.onsuccess = () => {
         const db = request.result;

@@ -54,8 +54,9 @@ async function runRows(task, datasets) {
   if (!['completed', 'partial', 'failed', 'cancelled'].includes(task.status) || !task.model) return [];
   const version = await recordedBrowserVersion(task);
   if (!version) return [];
-  const uri =
-    task.source === 'external'
+  const uri = task.source === 'external' && task.model.externalSetup
+    ? 'external-setup:' + JSON.stringify([task.model.name, task.model.externalSetup])
+    : task.source === 'external'
       ? (task.model.composition ? 'external-config:' + JSON.stringify([task.model.name, task.model.composition.normalize('NFKC')]) : 'external:' + task.model.name)
       : 'model:' + (task.model.id || task.model.name);
   const groups = new Map();

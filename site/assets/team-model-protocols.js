@@ -124,7 +124,9 @@ export function readOutput(protocol, data) {
   else output = data.choices?.[0]?.message?.content;
   if (typeof output !== 'string' || !output.trim()) throw Error('模型没有返回可评分文本。');
   if (new TextEncoder().encode(output).byteLength > 512 * 1024) throw Error('模型回答超过单题记录容量。');
-  return { output, usage: data.usage ?? data.usageMetadata ?? null };
+  const reported = protocol === 'gemini' ? data.modelVersion : data.model;
+  const reportedModel = typeof reported === 'string' && reported.trim().length <= 250 ? reported.trim() : '';
+  return { output, usage: data.usage ?? data.usageMetadata ?? null, ...(reportedModel ? {reportedModel} : {}) };
 }
 
 export function videoInputConfig(value) {
@@ -177,4 +179,19 @@ export function recordedBrowserVersion(run) {
   if (run.source !== 'direct' || run.model.identityVersion === 1)
     return run.model.evaluationVersion || (run.source === 'direct' ? null : run.model.modelId);
   return browserExecutionVersion(run.model);
+}
+
+// Compare service identity independently from the model selected on that service.
+// Gemini embeds the model name in its route, so retain the actual service prefix.
+export async function controlledModelSettings(model, runner) {
+  const url = targetUrl(model.baseUrl, model.protocol, model.modelId);
+  if (model.protocol === 'gemini')
+    url.pathname = url.pathname.replace(/\/models\/[^/]+:generateContent$/, '/models/{model}:generateContent');
+  const service = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(url.href));
+  return {
+    runner, protocol:model.protocol, endpoint:Array.from(new Uint8Array(service),x=>x.toString(16).padStart(2,'0')).join(''),
+    inputs:[...new Set(model.inputs)].sort(), model:model.modelId,
+    videoInput:model.videoInput ? videoInputConfig(model.videoInput) : null,
+    sampling:'使用服务端默认采样，平台未指定 seed 或温度',
+  };
 }

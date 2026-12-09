@@ -1,7 +1,8 @@
+import { controlVersion, externalControls, prepareExternalPlan, checkControlPlan, compareControlRun, inputMismatch } from './team-control.js';
 import { sampleBrowserVideo } from './browser-frames.js';
 import { arithmeticAnswer } from './demo-arithmetic.js';
 import { scoreTeamAnswer } from './team-score.js';
-import { targetUrl, checkAsset, requestFor, readOutput, videoInputConfig, browserExecutionVersion, recordedBrowserVersion } from './team-model-protocols.js';
+import { targetUrl, checkAsset, requestFor, readOutput, videoInputConfig, browserExecutionVersion, recordedBrowserVersion, controlledModelSettings } from './team-model-protocols.js';
 
 const remoteProtocols = new Set(['openai-chat','openai-responses','anthropic','gemini']);
 
@@ -68,9 +69,17 @@ async function partsFor(row, model, store, signal) {
       throw Error('找不到此题的附件或格式不匹配。');
     size += blob.size;
     if (size > 70 * 1024 * 1024) throw Error('本题附件超过内联请求容量，请使用较短片段。');
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()));
+    (row.rawAssetDigests ||= []).push(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join(''));
     if (mime.startsWith('video/') && model.videoInput?.mode === 'frames') {
       const frames = await sampleBrowserVideo(blob,model.videoInput.count,signal);
       (row.frameInputs ||= []).push({assetId:asset.id,seconds:frames.map(f => f.time)});
+      const fingerprints = [];
+      for (const frame of frames) {
+        const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(frame.data)));
+        fingerprints.push(Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join(''));
+      }
+      (row.frameDigests ||= []).push(fingerprints);
       for (const f of frames) parts.push({text:'视频帧 · ' + f.time.toFixed(3) + ' 秒'},{mime:'image/jpeg',data:f.data});
     } else if (mime.startsWith('text/') || mime === 'application/json') parts.push({text:await blob.text()});
     else parts.push({mime,data:base64(new Uint8Array(await blob.arrayBuffer()))});
@@ -78,7 +87,7 @@ async function partsFor(row, model, store, signal) {
   return parts;
 }
 async function predict(model, apiKey, parts, signal) {
-  if (model.builtin) return arithmeticAnswer(parts[0].text);
+  if (model.builtin) return {output:arithmeticAnswer(parts[0].text)};
   const path = targetUrl(model.baseUrl,model.protocol,model.modelId);
   const { headers, body } = requestFor(model, parts, apiKey);
   if (model.protocol === 'anthropic') {
@@ -100,7 +109,7 @@ async function predict(model, apiKey, parts, signal) {
     await res.body?.cancel();
     throw Error('模型服务返回 HTTP ' + res.status + '，请检查浏览器访问权限、模型配置及额度。');
   }
-  return readOutput(model.protocol,await res.json()).output;
+  return readOutput(model.protocol,await res.json());
 }
 async function getModel(id, store) {
   const m = id === builtin.id ? builtin : await store.get('models', id);
@@ -166,16 +175,22 @@ function failRow(run, row, message) {
   run.processed++;
 }
 async function execute(run, controller, apiKey, store) {
+  const baseline = run.controlPlan ? await store.get('runs',run.controlPlan.baselineRunId) : null;
   for (const [i, row] of run.items.entries()) {
     if (controller.signal.aborted) break;
     const start = performance.now();
     try {
       // Standard answers, categories and filenames stay in browser storage.
       const parts = await partsFor(row,run.model,store,controller.signal);
+      if (baseline) {
+        const issue = inputMismatch(baseline.items[i],row,run.controlPlan.variable);
+        if (issue) throw Error(issue);
+      }
       controller.signal.throwIfAborted();
       const result = await predict(run.model, apiKey, parts, controller.signal);
       if (controller.signal.aborted) break;
-      scoreRow(run, row, result);
+      if (result.reportedModel) row.reportedModel = result.reportedModel;
+      scoreRow(run, row, result.output);
     } catch (error) {
       if (controller.signal.aborted) break;
       failRow(run, row, error.message);
@@ -255,6 +270,7 @@ async function snapshot(ids, model, store) {
         rule: s.rule,
         expected: s.expected,
         input: s.input,
+        answerFormat: s.answerFormat || '',
         sentInput: model?.builtin
           ? s.input
           : model
@@ -301,6 +317,10 @@ async function start(data, external, store) {
             protocol: 'external',
           }
         : {...await getModel(data.modelId, store), videoInput:videoInputConfig(data.videoInput)};
+      if (external && data.externalSetup != null) {
+        model.externalSetup = externalControls(data.externalSetup);
+        if (model.composition) throw Error('使用结构化运行配置时请将组成说明移入对应字段。');
+      }
       if (!external && !model.enabled) throw Error('该执行模型已停用。');
       if (!external && !model.builtin) confirmDestination(model, data.destination);
       const selection = data.selectionId ? await store.get('selections', data.selectionId) : null;
@@ -315,6 +335,7 @@ async function start(data, external, store) {
           model.evaluationVersion = await browserExecutionVersion(model);
           if (!model.evaluationVersion) throw Error('无法确定该模型配置的测评版本。');
           model.identityVersion = 1;
+          model.controlSettings = await controlledModelSettings(model,'浏览器执行器 v1');
         }
       }
       if (!external && !model.builtin) {
@@ -327,6 +348,7 @@ async function start(data, external, store) {
       const run = {
         id,
         requestId,
+        ...(external || !model.builtin ? {controlVersion} : {}),
         name,
         model,
         modelId: model.id || model.modelId,
@@ -347,6 +369,13 @@ async function start(data, external, store) {
         failed: 0,
         score: null,
       };
+      if (data.controlPlan != null) {
+        const ref = data.controlPlan;
+        if (typeof ref?.baselineRunId !== 'string') throw Error('请选择基线任务。');
+        const base = await store.get('runs',ref.baselineRunId);
+        const registered = typeof ref.planId === 'string' ? await store.get('controlPlans',ref.planId) : null;
+        run.controlPlan = checkControlPlan(base,run,ref,registered);
+      }
       if (external) gradeImport(run, data.outputs);
       await store.put('runs', run);
       if (data.draftId) await store.remove('drafts', data.draftId);
@@ -385,6 +414,23 @@ export async function demoRuns(url, options = {}, store) {
     return draft;
   }
   if (section !== 'runs') throw Error('找不到评测接口。');
+  if (id === 'control-plans') {
+    if (options.method === 'POST' && !action) {
+      if (typeof data.baselineRunId !== 'string') throw Error('请选择基线任务。');
+      const base = await store.get('runs',data.baselineRunId);
+      const form = prepareExternalPlan(base,data.variable,data.value);
+      const entry = {...form,id:crypto.randomUUID(),createdAt:now()};
+      await store.put('controlPlans',entry);
+      return entry;
+    }
+    if (!options.method || options.method === 'GET') {
+      if (!action) return store.list('controlPlans');
+      const entry = await store.get('controlPlans',action);
+      if (!entry) throw Error('实验登记不存在。');
+      return entry;
+    }
+    throw Error('实验登记不支持此操作。');
+  }
   if (options.method === 'POST' && (!id || id === 'external')) return start(data, id === 'external', store);
   if (!id) {
     const runs = await Promise.all(
@@ -397,5 +443,8 @@ export async function demoRuns(url, options = {}, store) {
     active.get(id)?.abort();
     channel?.postMessage(id);
   }
-  return visibleRun(run);
+  const view = await visibleRun(run);
+  if (run.controlPlan)
+    view.control = compareControlRun(await store.get('runs',run.controlPlan.baselineRunId),run);
+  return view;
 }

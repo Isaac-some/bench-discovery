@@ -1,3 +1,4 @@
+import { chooseControl, usableBaseline, checkVariant, baselinePanel, externalFields, readSetup, controlReport, mountControlPairs, planPanel, bindPlan } from './team-control-ui.js';
 const base = '/api/team/';
 const post = (v) => ({ method: 'POST', body: JSON.stringify(v) });
 const pct = (v) => (v == null ? '—' : Number(v.toFixed(1)) + '%');
@@ -12,6 +13,7 @@ const evidenceLabels = {
   partial: '部分已回写',
 };
 export async function mountTasks(root, { id, ui, search }) {
+  if (id === 'control') return chooseControl(root, ui, search);
   if (id === 'new' || id === 'external') return editor(root, ui, search, id === 'external');
   if (ui.localOcr && id?.startsWith('archive-ocr-')) {
     const { mountOCR } = await ui.localOcr();
@@ -28,7 +30,7 @@ async function list(root, u, datasetId) {
   const { esc, icon, pill, date } = u;
   const set = datasetId && runs.flatMap(r => r.datasets || []).find(d => d.id === datasetId);
   root.innerHTML =
-    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '对照模型回答、Agent 工作流的识别质量与成本，查看逐题结果。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
+    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '对照模型回答、Agent 工作流的识别质量与成本，查看逐题结果。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/control">单变量对照</a><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
     icon('plus') +
     '发布任务</a></div></div>' +
     (datasetId ? '<p class="archive-scope">评测集 · ' + esc(set?.name || datasetId) + ' <a class="text-link" href="#/tasks">查看全部任务</a></p>' : '') +
@@ -106,16 +108,26 @@ async function editor(root, u, search, external) {
     ['datasets', 'models', 'selections', 'drafts'].map((x) => api(base + x)),
   );
   const draft = drafts.find((x) => x.id === search.get('draft'));
-  const selected = draft?.datasetIds || [search.get('dataset')].filter(Boolean),
-    initial = search.get('selection') || draft?.selectionId;
+  const baselineId = search.get('baseline');
+  const variable = search.get('variable');
+  const baseline = baselineId ? await api(base + 'runs/' + encodeURIComponent(baselineId)) : null;
+  if (baseline) checkVariant(baseline, variable, external, sets);
+  const planId = search.get('plan');
+  const plan = planId ? await api(base + 'runs/control-plans/' + encodeURIComponent(planId)) : null;
+  if (plan && (!baseline || plan.baselineRunId !== baseline.id || plan.variable !== variable))
+    throw Error('实验登记与基线或被测项不符，请回到单变量对照页。');
+  const selected = baseline?.datasets.map(d=>d.id) || draft?.datasetIds || [search.get('dataset')].filter(Boolean);
+  const initial = baseline ? baseline.selection?.id : search.get('selection') || draft?.selectionId;
+  const video = baseline?.model.videoInput || draft?.videoInput;
+  const modelId = baseline?.model.id || draft?.modelId || (u.publicDemo ? 'builtin:arithmetic' : '');
   const option = (value, name, chosen) =>
     '<option value="' + esc(value) + '"' + (chosen ? ' selected' : '') + '>' + esc(name) + '</option>';
   root.innerHTML =
     '<div class="page-head"><div><a class="back" href="#/tasks">← 评测任务</a><h1>' +
-    (external ? '回传外部结果' : '发布评测任务') +
+    (baseline ? (plan ? '回传变体 B' : '配置变体 B') : external ? '回传外部结果' : '发布评测任务') +
     '</h1></div></div>' +
-    '<form class="panel pad stack" style="max-width:880px" data-task><label class="field">任务名称<input name="name" required maxlength="160" value="' +
-    esc(draft?.name || '') +
+    '<form class="panel pad stack" style="max-width:880px" data-task>' + baselinePanel(u, baseline, variable) + '<label class="field">任务名称<input name="name" required maxlength="160" value="' +
+    esc(baseline ? baseline.name + ' · B' : draft?.name || '') +
     '" placeholder="例如：仓储事件识别 · 第一轮"></label>' +
     '<label class="field">关联问询候选<select name="selection">' +
     option('', '不关联', !initial) +
@@ -124,12 +136,12 @@ async function editor(root, u, search, external) {
       .join('') +
     '</select></label>' +
     (external
-      ? '<div class="form-grid"><label class="field">外部方案名称<input name="solution" required maxlength="160" placeholder="实际运行的工具或组合"></label><label class="field">方案版本与配置<input name="version" required maxlength="160" placeholder="模型版本、工具版本或采样配置"></label><label class="field">方案组成与输入（可选）<textarea name="composition" maxlength="1200" placeholder="执行框架、使用的模型和工具、输入要求；纯工具流程可写无模型"></textarea></label></div>'
+      ? '<div class="form-grid"><label class="field">外部方案名称<input name="solution" required maxlength="160" value="' + esc(baseline?.model.name || '') + '" placeholder="实际运行的工具或组合"></label><label class="field">方案版本与配置<input name="version" required maxlength="160" value="' + esc(baseline?.model.modelId || '') + '" placeholder="模型版本、工具版本或采样配置"></label><label class="field">方案组成与输入（可选）<textarea name="composition" maxlength="1200" placeholder="执行框架、使用的模型和工具、输入要求；纯工具流程可写无模型">' + esc(baseline?.model.composition || '') + '</textarea></label></div>' + externalFields(u,baseline,variable,search.get('setup')==='1',plan)
       : '<label class="field">执行模型<select name="model">' +
         option('', '选择已启用的模型', !draft?.modelId) +
         models
           .filter((m) => m.enabled)
-          .map((m) => option(m.id, m.name + ' · ' + m.modelId, m.id === (draft?.modelId || (u.publicDemo ? 'builtin:arithmetic' : ''))))
+          .map((m) => option(m.id, m.name + ' · ' + m.modelId, m.id === modelId))
           .join('') +
         '</select></label>' +
         (!models.some((m) => m.enabled)
@@ -137,7 +149,7 @@ async function editor(root, u, search, external) {
           : '')) +
     '<fieldset class="set-picker"><legend>评测集版本</legend><div class="checks">' +
     (sets.length
-      ? sets
+      ? sets.filter(s=>!baseline || selected.includes(s.id))
           .map(
             (s) =>
               '<label class="check-row"><input type="checkbox" name="datasets" value="' +
@@ -162,22 +174,41 @@ async function editor(root, u, search, external) {
     '<p class="subtle" data-count></p>' +
     (!external ? '<details data-video-options hidden><summary>高级参数 · 视频输入</summary><div class="stack">' +
       '<label class="field">输入方式<select name="videoMode"><option value="direct">直接输入原视频</option><option value="frames"' +
-      (draft?.videoInput?.mode === 'frames' ? ' selected' : '') + '>均匀抽帧后输入图片</option></select></label>' +
+      (video?.mode === 'frames' ? ' selected' : '') + '>均匀抽帧后输入图片</option></select></label>' +
       '<label class="field" data-frame-field hidden>每段视频的抽帧张数<input name="frameCount" type="number" value="' +
-      esc(draft?.videoInput?.count ?? 4) + '" min="1" max="16" step="1"><small>把时长均分，取每段中点，按顺序发送画面和时间戳。音轨不随帧图发送。</small></label>' +
+      esc(video?.count ?? 4) + '" min="1" max="16" step="1"><small>把时长均分，取每段中点，按顺序发送画面和时间戳。音轨不随帧图发送。</small></label>' +
       '<p class="subtle" data-video-hint></p></div></details>' : '') +
     (u.publicDemo && !external ? '<div data-model-info></div>' : '') +
+    planPanel(baseline, plan, external) +
     (external
-      ? '<label class="field">逐题原始回答（JSON）<textarea name="outputs" rows="7" placeholder="选择评测集后可生成填写模板"></textarea></label><div><button type="button" class="secondary" data-template>生成回答模板</button></div>'
+      ? '<div data-answer-fields><label class="field">逐题原始回答（JSON）<textarea name="outputs" rows="7" placeholder="选择评测集后可生成填写模板"></textarea></label><div><button type="button" class="secondary" data-template>生成回答模板</button></div></div>'
       : '') +
     '<p class="error" role="alert"></p><div class="actions"><button class="primary" type="submit">' +
     (external ? '核对并回传' : '确认发布') +
     '</button>' +
-    (!external ? '<button type="button" class="secondary" data-draft>保存草稿</button>' : '') +
+    (!external && !baseline ? '<button type="button" class="secondary" data-draft>保存草稿</button>' : '') +
     '<a class="text-link" href="#/tasks">取消</a></div></form>';
   const form = root.querySelector('form'),
     error = form.querySelector('.error'),
     key = crypto.randomUUID?.() || 'run-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+  if (baseline) {
+    form.elements.selection.disabled = true;
+    form.querySelectorAll('[name=datasets]').forEach(el => { el.disabled = true; });
+    if (!external) {
+      form.elements.model.disabled = variable !== 'model';
+      form.elements.videoMode.disabled = variable !== 'videoInput';
+    }
+  }
+  if (form.elements.composition) {
+    const syncSetup = () => {
+      const active = !!baseline || form.elements.useSetup.checked;
+      form.querySelector('[data-setup]').hidden = !active;
+      form.elements.composition.closest('label').hidden = active;
+    };
+    syncSetup();
+    if (form.elements.useSetup) form.elements.useSetup.onchange = syncSetup;
+  }
+  bindPlan(form,u,baseline,variable,plan,external);
   const ids = () => [...form.querySelectorAll('[name=datasets]:checked')].map((el) => el.value);
   function selectedAttachments() {
     const counts = {};
@@ -198,7 +229,7 @@ async function editor(root, u, search, external) {
     if (panel) {
       panel.hidden = !hasVideo;
       panel.querySelector('[data-frame-field]').hidden = !framed;
-      form.elements.frameCount.disabled = !framed;
+      form.elements.frameCount.disabled = !framed || (!!baseline && variable !== 'videoInput');
       panel.querySelector('[data-video-hint]').textContent = framed ? '需要模型支持图片输入。当前配置只影响本任务。' :
         '直接输入需要已开启视频输入的 Gemini 接口。';
     }
@@ -250,6 +281,7 @@ async function editor(root, u, search, external) {
       modelId: f.model?.value,
       videoInput: form.querySelector('[data-video-options]')?.hidden === false
         ? (f.videoMode.value === 'frames' ? {mode:'frames',count:Number(f.frameCount.value)} : {mode:'direct'}) : undefined,
+      ...(baseline ? {controlPlan:{baselineRunId:baseline.id,variable,...(plan ? {planId:plan.id} : {})}} : {}),
       datasetIds: ids(),
       selectionId: f.selection.value,
       requestId: key,
@@ -266,6 +298,8 @@ async function editor(root, u, search, external) {
       }
       if (!data.datasetIds.length) throw Error('请选择至少一个有可测题目的评测集。');
       if (external) {
+        if (baseline && !plan) throw Error('请先登记本轮变体配置，再回传运行结果。');
+        const externalSetup = readSetup(form, plan);
         let outputs;
         try {
           outputs = JSON.parse(f.outputs.value);
@@ -274,7 +308,7 @@ async function editor(root, u, search, external) {
         }
         const r = await api(
           base + 'runs/external',
-          post({ ...data, solutionName: f.solution.value, solutionVersion: f.version.value, solutionDetails: f.composition.value.trim(), outputs }),
+          post({ ...data, externalSetup, solutionName: f.solution.value, solutionVersion: f.version.value, solutionDetails: externalSetup ? '' : f.composition.value.trim(), outputs }),
         );
         go('tasks/' + r.id);
       } else {
@@ -344,6 +378,7 @@ async function detail(root, u, id) {
         esc(date(r.createdAt)) +
         '</p></div><div class="actions">' +
         pill(r.status) +
+        (usableBaseline(r) ? '<a class="secondary" href="#/tasks/control?baseline='+encode(r.id)+'">以此为基线</a>' : '') +
         (running ? '<button class="secondary" data-cancel>停止任务</button>' : '') +
         '</div></div>' +
         '<div class="stats">' +
@@ -375,6 +410,7 @@ async function detail(root, u, id) {
           )
           .join('') +
         '</div>' +
+        controlReport(u, r) +
         (r.archived ? '<section class="panel archive-method"><h2>实测方法</h2><p>' + esc(r.methodology) +
           '</p><p><a class="text-link" target="_blank" rel="noreferrer" href="' + esc(r.model.cardUrl || r.model.url) + '">' +
           esc(r.model.name) + ' · 模型来源 ↗</a></p>' +
@@ -491,6 +527,7 @@ async function detail(root, u, id) {
             '>下一页</button></div>'
           : '') +
         '</section>';
+      mountControlPairs(root,u,r);
       root.querySelector('[data-filter]').onchange = (e) => {
         filter = e.target.value;
         page = 0;

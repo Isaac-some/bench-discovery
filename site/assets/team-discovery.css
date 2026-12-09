@@ -943,3 +943,25 @@
   .ds-views a { flex:none; }
   .ds-hot-head { gap:5px 8px; }
 }
+
+.ds-harness { padding:clamp(16px, 3vw, 32px); }
+.ds-harness h2 { font-size:1.25rem; }
+.ds-harness h2:not(:first-child), .ds-harness details { margin-top:24px; }
+.ds-harness p { max-width:80ch; line-height:1.65; margin:7px 0 12px; }
+.ds-harness a { text-underline-offset:3px; }
+.ds-harness-table { overflow-x:auto; }
+.ds-harness table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+.ds-harness caption, .ds-harness th, .ds-harness td { text-align:left; padding:9px 10px; }
+.ds-harness thead { background:#f3f4ed; }
+.ds-harness caption { padding-left:0; font-weight:600; }
+.ds-harness th, .ds-harness td { border-bottom:1px solid var(--ds-line); }
+.ds-harness td small { display:block; color:#62675e; }
+.ds-harness-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:20px; }
+.ds-harness-cards article { border-top:1px solid var(--ds-line); padding-top:12px; }
+.ds-harness-cards h3 { margin:0; }
+.ds-harness-cards small { color:#62675e; }
+.ds-harness summary { cursor:pointer; font-weight:600; }
+@media (max-width:600px) {
+  .ds-harness th, .ds-harness td { padding:7px 4px; font-size:.8rem; }
+  .ds-harness td small { font-size:.68rem; }
+}
