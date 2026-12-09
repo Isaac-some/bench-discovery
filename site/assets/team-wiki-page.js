@@ -13,10 +13,11 @@ const library = {
   reference: "历史与待复评线索",
   analysis: "专题分析",
   distilled: "问询沉淀",
+  measurement: "团队实测",
 };
 const groups = [
   ["资源分类", ["model", "mcp", "skill", "tool", "api", "paper"]],
-  ["设计与评测", ["architecture", "rule", "loop", "benchmark"]],
+  ["设计与评测", ["measurement", "architecture", "rule", "loop", "benchmark"]],
   ["资料与存档", ["distilled", "source", "reference"]],
 ];
 const format = new Intl.NumberFormat("zh-CN");
@@ -33,6 +34,12 @@ function webUrl(value) {
     : null;
 }
 function openLink(url, esc) {
+  if (typeof url === 'string' && /^#\/tasks\/lift\?project=[\w-]+$/.test(url))
+    return '<a class="wk-original" href="' + esc(url) + '">打开逐题对照 →</a>';
+  if (typeof url === 'string' && /^#\/discover\?view=harnesses&sports=[a-z0-9-]+$/.test(url))
+    return '<a class="wk-original" href="' + esc(url) + '">查看实测结果 →</a>';
+  if (typeof url === 'string' && /^#\/(tasks|datasets)\/[\w-]+$/.test(url))
+    return '<a class="wk-original" href="' + esc(url) + '">查看' + (url.startsWith('#/tasks/') ? '运行记录' : '题面与素材') + ' →</a>';
   const safe = webUrl(url);
   return safe
     ? '<a class="wk-original" href="' +
@@ -232,6 +239,11 @@ function article(page, params, esc) {
   );
   const chunk = (arr) => arr.slice((index - 1) * size, index * size);
   const read = page.readingSummary && page.readingSummary !== page.summary;
+  const setup = page.externalSetup;
+  const setupLabels = {harness:"执行框架",model:"模型",tool:"工具",step:"流程步骤",parameter:"参数",
+    prompt:"提示词",environment:"运行环境",input:"输入处理",budget:"执行限制"};
+  const settings = setup ? [...Object.entries(setupLabels).filter(([k]) => setup[k]).map(([k,label]) => [label,setup[k]]),
+    ...Object.entries(setup.settings || {})] : [];
   const cite = (c) => {
     const finding = findings.get(c.id);
     return (
@@ -286,6 +298,10 @@ function article(page, params, esc) {
     (page.version ? "<span>版本 " + esc(page.version) + "</span>" : "") +
     (page.status ? "<span>" + esc(page.status) + "</span>" : "") +
     "</div></header>" +
+    (page.taskId ? '<p><a class="secondary" href="#/tasks/' + esc(encodeURIComponent(page.taskId)) + '">返回任务查看逐题结果</a></p>' : "") +
+    (page.composition ? "<section><h2>方案组成</h2><p>" + esc(page.composition) + "</p></section>" : "") +
+    (settings.length ? '<details><summary>查看运行配置</summary><dl>' +
+      settings.map(([k,v]) => '<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('') + '</dl></details>' : '') +
     (page.conflicts?.length
       ? "<section><h2>待核实的分歧</h2><ul>" +
         page.conflicts.map((x) => "<li>" + esc(x.reason) + "</li>").join("") +

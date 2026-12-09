@@ -1,4 +1,3 @@
-import { archivedPilotComposition } from './team-pilot-solutions.js';
 import { wikiRoute } from './team-wiki-page.js';
 
 export const esc = (value) =>
@@ -118,6 +117,11 @@ function publicEvidence(e) {
     '</li>'
   );
 }
+function taskLink(run) {
+  const id = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(run.taskId) ? run.taskId.slice(0, 8) : run.taskId;
+  const label = run.taskName || '评测任务 ' + id;
+  return '<a href="#/tasks/' + encodeURIComponent(run.taskId) + '" data-task="' + esc(run.taskId) + '">' + esc(label) + '</a>';
+}
 function measurementGroup(g) {
   return (
     '<li><strong>' +
@@ -128,11 +132,7 @@ function measurementGroup(g) {
     (g.runs || [])
       .map(
         (r) =>
-          '<li><a href="#/tasks/' +
-          encodeURIComponent(r.taskId) +
-          '" data-task="' +
-          esc(r.taskId) +
-          '">评测任务</a> · ' +
+          '<li>' + taskLink(r) + ' · ' +
           esc(r.passed) +
           ' / ' +
           esc(r.total ?? r.evaluated) +
@@ -362,18 +362,17 @@ function projectHeading(match) {
 function projectHtml(match) {
   const heading = esc(projectHeading(match));
   const details = match.candidates.map(c => {
-    const configs = [...new Set(c.axes.flatMap(a => a.runs.map(r =>
-      r.composition || archivedPilotComposition(c.name, c.version, r.taskId))).filter(Boolean))];
+    const configs = [...new Set(c.axes.flatMap(a => a.runs.map(r => r.composition)).filter(Boolean))];
     const composition = configs.length
       ? '<p><strong>方案组成与输入</strong></p>' + configs.map(v => '<p>' + esc(v) + '</p>').join('')
       : '<p>尚未记录本版本的方案组成，可查看下方逐题证据。</p>';
     const criteria = c.conditions.map(h => h.condition + ' · ' + ({met:'已核实',conflict:'冲突',unknown:'待核实'})[h.status] + (h.evidence ? ' · ' + h.evidence : ''));
     const bounds = (low, high) => low == null ? '未加权' : low === high ? low.toFixed(1) : low.toFixed(1) + ' 至 ' + high.toFixed(1);
     const rows = c.axes.map(a => {
-      const runs = a.runs.map(r => '<a href="#/tasks/' + encodeURIComponent(r.taskId) + '" data-task="' + esc(r.taskId) + '">' +
-        esc(r.passed + '/' + r.total + ' 通过，已判 ' + r.evaluated + ' 题') + '</a>').join('、');
+      const runs = a.runs.map(r => taskLink(r) + ' · ' +
+        esc(r.evaluated ? r.passed + '/' + r.evaluated + ' 项已判通过' + (r.evaluated < r.total ? '，另有 ' + (r.total - r.evaluated) + ' 项待判' : '') : r.total + ' 项尚无判定')).join('、');
       return '<li><strong>' + esc(a.label + ' · ' + a.scene) + '</strong><p>' + esc('权重 ' + a.weight + (a.targetPercent == null ? '' : (a.priority === 'ordinary' ? ' · 达标封顶 ' : ' · 重点目标 ') + a.targetPercent + '%') + (a.minPercent == null ? '' : ' · 最低 ' + a.minPercent + '%')) +
-        ' · ' + esc((a.runs.length ? '观测范围 ' : '未知，可能范围 ') + bounds(a.low, a.high) + '%') + ' · ' + (runs || '缺少实测') + '</p>' + (a.gap ? '<small>' + esc(a.gap) + '</small>' : '') + '</li>';
+        ' · ' + esc((a.runs.some(r => r.evaluated) ? '观测范围 ' : '未知，可能范围 ') + bounds(a.low, a.high) + '%') + ' · ' + (runs || '缺少实测') + '</p>' + (a.gap ? '<small>' + esc(a.gap) + '</small>' : '') + '</li>';
     }).join('');
     return disclosure(c.name + ' · ' + c.version + (c.excluded ? ' · 硬条件冲突' : ''),
       composition + '<p>加权贡献范围 ' + esc(bounds(c.lower, c.upper)) + '</p><ul>' + rows + lines(criteria) + '</ul>' + (c.nextTest ? '<p>' + esc(c.nextTest) + '</p>' : ''));

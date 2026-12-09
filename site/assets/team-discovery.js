@@ -1,3 +1,5 @@
+import { readSportsEvidence, sportsPanel } from './team-flash-sports.js';
+import { readHarnessResults } from './team-harness-results.js';
 import { harnesses, harnessPanel, matchesHarness } from './team-harnesses.js';
 import { wikiRoute } from './team-wiki-page.js';
 const kinds = {
@@ -722,7 +724,12 @@ export async function mountDiscovery(root, { ui, params }) {
     page: view === 'catalog' ? options.page : 1,
     limit: 16,
   });
-  const result = await api(endpoint + '?' + query);
+  const sportsId = view === 'harnesses' ? params.get('sports') : null;
+  const [result, evaluation, sports] = await Promise.all([
+    api(endpoint + '?' + query),
+    view === 'harnesses' && !sportsId ? readHarnessResults().catch(() => null) : null,
+    sportsId ? readSportsEvidence().catch(() => null) : null,
+  ]);
   const home =
     !Object.keys(facetValues).length &&
     view === 'catalog' &&
@@ -779,7 +786,7 @@ export async function mountDiscovery(root, { ui, params }) {
       )
       .join('') +
     '</nav>' +
-    (view === 'harnesses' ? harnessPanel(options.q, esc) : view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
+    (view === 'harnesses' ? sportsPanel(sportsId, sports, esc, options.q) + (sportsId ? '' : harnessPanel(options.q, esc, evaluation)) : view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
       ? boardPanel(result, detail, options, esc, true)
       : view === 'sites' ? sitePanel(result, esc, true)
       : view === 'audit'

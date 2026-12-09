@@ -6,32 +6,6 @@ const number = (n) => Number(n).toLocaleString('zh-CN');
 const when = (t) =>
   new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(t));
 const href = (id) => '#/datasets/' + encodeURIComponent(id);
-const publicPacks = [
-  {
-    key: 'gsm8k-smoke',
-    title: 'GSM8K · 快速验证',
-    detail: '3 道数学题，适合验证模型调用和数值评分。',
-    label: '3 道题',
-  },
-  {
-    key: 'gsm8k',
-    title: 'GSM8K · 完整测试集',
-    detail: '完整测试拆分，每道题带官方数值答案。',
-    label: '1,319 道题',
-  },
-  {
-    key: 'perception-test',
-    title: 'Perception Test · 视频理解',
-    detail: '判断视频中电器的状态，附原视频和官方选项答案。导入时下载约 13 MB。',
-    label: '1 段视频',
-  },
-];
-
-const orderPack = {
-  key: 'order-demo', title: '订单数值核对', label: '4 道题',
-  detail: '核对金额、折扣、库存和订单数量，可用内置算术方案离线完成评测。',
-};
-
 function loadStyles() {
   if (!document.querySelector('link[data-team-dataset-style]')) {
     const link = document.createElement('link');
@@ -42,36 +16,27 @@ function loadStyles() {
   }
 }
 
-export async function mountDatasets(container, { id, ui }) {
+export async function mountDatasets(container, { id, ui, search }) {
   loadStyles();
   const root = document.createElement('section');
   root.className = 'ds-page';
   container.replaceChildren(root);
   root.innerHTML = '<p class="muted" role="status">正在读取评测集…</p>';
   try {
-    if (ui.localOcr && id === 'public-ocr-screenshots') {
-      const { mountOCR } = await ui.localOcr();
-      return await mountOCR(root, ui);
+    if (id?.startsWith('public-harness-')) {
+      const { mountHarnessDataset } = await import('./harness-evidence-view.js');
+      return await mountHarnessDataset(root, ui, await ui.api('/api/team/harness-evaluation'), id);
     }
-    if (id) {
-      const dataset = await ui.api(endpoint + '/' + encodeURIComponent(id));
-      if (ui.publicDemo && dataset.kind === 'ocr-benchmark') {
-        const { mountOCR } = await import('./demo-ocr.js');
-        return await mountOCR(root, ui);
-      }
-      const runs = dataset.archived ? await ui.api('/api/team/runs') : [];
-      showDetail(root, dataset, ui, runs.filter(r => r.archived && r.datasetId === id));
-    } else {
-      const [records, ocr] = await Promise.all([
-        ui.api(endpoint), ui.localOcr ? ui.localOcr().then(m => m.ocrDataset()) : null,
-      ]);
-      showList(root, ocr ? [ocr, ...records] : records, ui);
+    if (id) showDetail(root, await ui.api(endpoint + '/' + encodeURIComponent(id)), ui);
+    else {
+      showList(root, await ui.api(endpoint), ui);
+      if (root.isConnected && search?.get('upload') === '1') uploadDialog(root, ui, search.get('from') === 'lift');
     }
   } catch (error) {
     root.innerHTML =
       '<section class="panel ds-box"><h2>无法读取评测集</h2><p class="error"></p><button class="secondary" type="button">重试</button></section>';
     root.querySelector('p').textContent = error.message;
-    root.querySelector('button').onclick = () => mountDatasets(container, { id, ui });
+    root.querySelector('button').onclick = () => mountDatasets(container, { id, ui, search });
   }
 }
 
@@ -79,103 +44,40 @@ function showList(root, datasets, ui) {
   const { esc } = ui;
   const published = datasets.filter(d => d.archived);
   const personal = datasets.filter(d => !d.archived);
-  root.innerHTML = `<header class="page-head"><div><h1>评测集</h1><p class="muted">管理样本、标准答案和评测所需的素材。</p></div>
+  let tab = published.length ? 'archive' : 'mine';
+  root.innerHTML = `<header class="page-head"><div><h1>评测集</h1><p class="muted">查看原片题面、素材和实测记录，或导入自己的评测集。</p></div>
     <div class="actions">${ui.publicDemo ? '<button class="secondary" type="button" data-compose>手工录题</button>' : ''}<button class="primary" type="button" data-upload>${ui.publicDemo ? '导入评测集' : '上传评测集'}</button></div></header>
     <section class="panel ds-library"><div class="toolbar ds-tabs"><div role="group" aria-label="评测集来源">
-      ${ui.publicDemo ? `<button type="button" data-tab="archive">公开评测集 <span>${published.length}</span></button>` : ''}
-      <button type="button" data-tab="mine">${ui.publicDemo ? '我的评测集' : '全部评测集'} <span>${ui.publicDemo ? personal.length : datasets.length}</span></button>
-      <button type="button" data-tab="public">${ui.publicDemo ? '更多题包' : '公开样例'}</button></div>
-      <input class="ds-dataset-search" type="search" aria-label="搜索评测集" placeholder="搜索评测集名称"></div>
-      <div data-content></div></section>`;
+      <button type="button" data-tab="archive">原片评测集 <span>${published.length}</span></button>
+      <button type="button" data-tab="mine">${ui.publicDemo ? '我的评测集' : '团队导入'} <span>${personal.length}</span></button></div>
+      <input class="ds-dataset-search" type="search" aria-label="搜索评测集" placeholder="搜索评测集名称"></div><div data-content></div></section>`;
   const content = root.querySelector('[data-content]');
   const search = root.querySelector('input[type=search]');
-  let tab = ui.publicDemo ? 'archive' : 'mine';
   function render() {
-    root
-      .querySelectorAll('[data-tab]')
-      .forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
-    search.hidden = tab === 'public';
-    if (tab === 'public') {
-      content.innerHTML =
-        '<div class="ds-public">' +
-        (ui.publicDemo ? [orderPack,...publicPacks] : publicPacks)
-          .map(
-            (pack) =>
-              `<article><div><span class="pill">${pack.label}</span><h2>${pack.title}</h2><p class="muted">${pack.detail}</p></div>
-        <button class="secondary" type="button" data-pack="${pack.key}">导入样例</button></article>`,
-          )
-          .join('') +
-        '</div><p class="ds-notice" role="status"></p>';
-      return;
+    for (const button of root.querySelectorAll('[data-tab]')) {
+      button.classList.toggle('active', button.dataset.tab === tab);
+      button.setAttribute('aria-pressed', String(button.dataset.tab === tab));
     }
-    const collection = tab === 'archive' ? published : ui.publicDemo ? personal : datasets;
-    const term = search.value.trim().toLowerCase();
-    const filtered = collection.filter(d => [d.name, d.description, d.source?.title]
-      .some(value => value?.toLowerCase().includes(term)));
-    if (!filtered.length) {
-      content.innerHTML = collection.length
-        ? '<div class="empty"><h2>没有匹配的评测集</h2><p>可以缩短搜索词再试一次。</p></div>'
-        : '<div class="empty ds-welcome"><h2>添加第一份评测集</h2><p>' +
-          (ui.publicDemo ? '导入自己的题目，或选择订单数值样例开始评测。题目只保存在当前浏览器。' : '上传自己的题目，或用 3 道公开数学题跑通一次评测。') +
-          '</p><button class="secondary" type="button" data-browse>浏览公开样例</button></div>';
-      return;
+    const query = search.value.trim().toLowerCase();
+    const rows = (tab === 'archive' ? published : personal).filter(d =>
+      [d.name,d.description,d.caseId,d.source?.title].filter(Boolean).join(' ').toLowerCase().includes(query));
+    if (!rows.length) {
+      content.innerHTML = '<div class="empty"><p>' + (query ? '没有匹配的评测集。' : tab === 'mine' ? '导入题目后即可发布评测任务。' : '尚未发布正式题面。') + '</p></div>';
+    } else if (tab === 'archive') {
+      content.innerHTML = '<div class="archive-library">' + rows.map(d => `<article>
+        <p class="archive-meta">${esc(d.caseId)} · ${esc(d.category)}</p>
+        <h2><a href="${href(d.id)}">${esc(d.name)}</a></h2><p>${esc(d.description)}</p>
+        <footer><span>${esc(d.source.license)}</span><a class="text-link" href="${href(d.id)}">查看题目 →</a></footer></article>`).join('') + '</div>';
+    } else {
+      content.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>可发布</th><th>版本</th><th>导入时间</th></tr></thead><tbody>' +
+        rows.map(d => `<tr><td><a class="ds-name" href="${href(d.id)}">${esc(d.name)}</a></td><td>${number(d.sampleCount)}</td><td>${number(d.readyCount)} / ${number(d.sampleCount)}</td><td><code>${esc(d.version)}</code></td><td>${esc(when(d.createdAt))}</td></tr>`).join('') + '</tbody></table></div>';
     }
-    if (tab === 'archive') {
-      content.innerHTML = '<div class="archive-library">' + filtered.map(d => `
-        <article><p class="archive-meta">${esc(d.source.title)}</p>
-          <h2><a href="${href(d.id)}">${esc(d.name)}</a></h2>
-          <p>${esc(d.description)}</p>
-          <footer><span>${number(d.sampleCount)} 道样本 · ${esc(d.kind === 'ocr-benchmark' ? '工作流实测' : d.source.license)}</span>
-            <a class="text-link" href="${href(d.id)}">查看题目 →</a></footer></article>`).join('') + '</div>';
-      return;
-    }
-    content.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>可发布</th><th>版本</th><th>${ui.publicDemo ? '导入时间' : '记录时间'}</th></tr></thead>
-      <tbody>${filtered
-        .map(
-          (
-            d,
-          ) => `<tr><td><a class="ds-name" href="${href(d.id)}">${esc(d.name)}</a></td><td>${number(d.sampleCount)}</td>
-      <td>${d.archived ? '<span class="ds-status">公开实测归档</span>' : '<span class="ds-status ' + (d.readyCount ? 'ds-good' : '') + '">' + number(d.readyCount) + ' / ' + number(d.sampleCount) + '</span>'}</td>
-      <td><code>${esc(d.version)}</code></td><td>${esc(when(d.createdAt))}</td></tr>`,
-        )
-        .join('')}</tbody></table></div>`;
   }
-  render();
+  for (const button of root.querySelectorAll('[data-tab]')) button.onclick = () => { tab=button.dataset.tab; search.value=''; render(); };
   search.oninput = render;
   if (ui.publicDemo) root.querySelector('[data-compose]').onclick = () => composeDialog(root,ui);
-  root.querySelector('[data-upload]').onclick = () => uploadDialog(root, ui);
-  root.addEventListener('click', async (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.hasAttribute('data-tab') || button.hasAttribute('data-browse')) {
-      tab = button.dataset.tab || (ui.publicDemo ? 'archive' : 'public');
-      search.value = '';
-      render();
-      return;
-    }
-    if (button.dataset.pack) {
-      const notice = content.querySelector('.ds-notice');
-      root.querySelectorAll('[data-pack],[data-tab],[data-upload]').forEach((b) => (b.disabled = true));
-      notice.textContent =
-        button.dataset.pack === 'perception-test'
-          ? '正在下载并校验公开视频，请稍候…'
-          : '正在导入题目和参考答案…';
-      try {
-        const d = await ui.api(endpoint + '/public', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: button.dataset.pack }),
-        });
-        if (root.isConnected) ui.go('/datasets/' + encodeURIComponent(d.id));
-      } catch (err) {
-        notice.textContent = err.message;
-      } finally {
-        root
-          .querySelectorAll('[data-pack],[data-tab],[data-upload]')
-          .forEach((b) => (b.disabled = false));
-      }
-    }
-  });
+  root.querySelector('[data-upload]').onclick = () => uploadDialog(root,ui);
+  render();
 }
 
 const manifestFormats = [
@@ -216,7 +118,7 @@ const manifestFormats = [
   },
 ];
 
-function uploadDialog(root, ui) {
+function uploadDialog(root, ui, returnToLift = false) {
   const dialog = document.createElement('dialog');
   dialog.className = 'ds-dialog';
   dialog.setAttribute('aria-labelledby', 'ds-upload-heading');
@@ -282,7 +184,7 @@ function uploadDialog(root, ui) {
         body: f,
       });
       dialog.close();
-      if (root.isConnected) ui.go('/datasets/' + encodeURIComponent(d.id));
+      if (root.isConnected) ui.go(returnToLift && d.readyCount > 0 ? '/tasks/lift?' + new URLSearchParams({dataset:d.id}) : '/datasets/' + encodeURIComponent(d.id));
     } catch (err) {
       status.textContent = err.message;
       form.setAttribute('aria-busy', 'false');
@@ -291,7 +193,7 @@ function uploadDialog(root, ui) {
   };
 }
 
-function showDetail(root, dataset, ui, runs) {
+function showDetail(root, dataset, ui) {
   const { esc } = ui,
     rows = dataset.samples;
   let release = () => {};
@@ -314,9 +216,6 @@ function showDetail(root, dataset, ui, runs) {
       <div><dt>题目整理</dt><dd>${esc(dataset.source.changes)}</dd></div></dl>
       ${sourceNotices(dataset.source, esc)}
       </section>` : dataset.source ? `<p class="ds-source">来源 · <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a> · ${dataset.source.licenseUrl ? `<a href="${esc(dataset.source.licenseUrl)}" target="_blank" rel="noreferrer">${esc(dataset.source.license)}</a>` : esc(dataset.source.license)}</p>` : ''}
-    ${runs.length ? `<section class="panel archive-comparison"><header><h2>同题模型对照</h2><span>本次 ${number(rows.length)} 道公开样本</span></header>
-      <div>${runs.map(run => `<a href="#/tasks/${encodeURIComponent(run.id)}"><span>${esc(run.model.name)}</span>
-      <strong>${Number(run.score.toFixed(1))}%</strong><small>${run.passed} / ${run.scored} 题答对</small><span class="text-link">逐题结果 →</span></a>`).join('')}</div></section>` : ''}
     <section class="panel ds-library"><div class="toolbar ds-sample-tools"><h2>样本核对</h2><select aria-label="筛选样本状态">
       <option value="all">全部状态</option><option value="ready">可发布评测</option><option value="pending">金标待复核</option><option value="missing">素材缺失或不可读</option></select>
       <input class="ds-dataset-search" type="search" aria-label="搜索样本" placeholder="搜索题号、问题或类别"></div>

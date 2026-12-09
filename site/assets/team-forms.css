@@ -44,6 +44,26 @@ dialog select:not([multiple]):not([size]) {
 [data-task] [hidden] {
   display: none !important;
 }
+.run-components {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--line, #d5dacf);
+  border-radius: 10px;
+}
+.run-components legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.run-components textarea[readonly] {
+  background: #f4f6ef;
+}
+.run-prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .control-form {
   max-width: 880px;
 }
@@ -108,4 +128,41 @@ dialog select:not([multiple]):not([size]) {
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
+}
+
+.lift-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .38fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+}
+.lift-workspace .control-form { max-width: none; }
+.lift-directory-wrap { display: grid; gap: 24px; }
+.lift-directory {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  min-width: 0;
+}
+.lift-directory h2 { margin: 0 0 14px; font-size: 16px; }
+.lift-directory h2 small { color: var(--muted); font-weight: 450; }
+.lift-project-list { max-height: 45vh; overflow: auto; }
+.lift-workspace .lift-extra { border-top: 1px solid var(--line); padding-top: 10px; }
+.lift-extra summary { width: fit-content; cursor: pointer; }
+.lift-extra[open] summary { margin-bottom: 14px; }
+.lift-empty p { margin: 0 0 8px; }
+.lift-empty .text-link { margin-left: 12px; }
+@media (max-width: 950px) {
+  .lift-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lift-bar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+[data-group][aria-pressed="true"] {
+  background: var(--ink, #232b24);
+  color: white;
 }

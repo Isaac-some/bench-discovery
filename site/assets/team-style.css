@@ -755,6 +755,18 @@ summary {
   .page-head .actions {
     justify-content: flex-end;
   }
+  .task-result-head {
+    flex-direction: column;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+  .task-result-head .actions {
+    justify-content: flex-start;
+  }
+  .task-result-head .actions .secondary {
+    min-height: 44px;
+    white-space: nowrap;
+  }
   .stats {
     grid-template-columns: 1fr 1fr;
     margin-bottom: 16px;
@@ -850,3 +862,5 @@ summary {
   margin: 12px 0; padding: 14px 16px; border-left: 3px solid #819576; background: #f5f7f1;
 }
 .ocr-decision pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.evidence-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 34rem; overflow: auto; }

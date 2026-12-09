@@ -1,75 +1,112 @@
-import { frontier } from './team-harness-results.js';
+import { conditionsFor } from './team-harness-results.js';
 
-const publication = 'https://github.com/frontier-harness-eval/eval/blob/';
-export const firstStudy = publication + frontier.v1 + '/results/eval-data.json';
-export const secondStudy = publication + frontier.v11 + '/README.md';
 export const harnesses = [
-  {id:'codex', name:'Codex CLI', names:['Codex CLI'], url:'https://github.com/openai/codex',
+  {id:'codex', measuredAs:'Codex CLI', name:'Codex CLI', names:['Codex CLI'], url:'https://github.com/openai/codex',
     doc:'https://developers.openai.com/codex/noninteractive/', license:'Apache-2.0',
     feature:'可用 codex exec 批量运行，读取逐步事件和结构化输出。',
-    control:'固定沙箱、审批和工作区配置，保留运行事件。可用作已有视频试验的参照。'},
-  {id:'claude-code', name:'Claude Code', names:['Claude Code'], url:'https://github.com/anthropics/claude-code',
+    control:'固定沙箱、审批和工作区配置，保留运行事件。'},
+  {id:'claude-code', measuredAs:'Claude Code', name:'Claude Code', names:['Claude Code'], url:'https://github.com/anthropics/claude-code',
     doc:'https://code.claude.com/docs/en/headless', license:'厂商 CLI',
     feature:'支持非交互运行、工具许可清单和结构化输出。',
-    control:'记下工具许可与实际模型。先验证当前模型网关支持相应的协议、读图和工具调用。'},
-  {id:'dsh', name:'DeepSeek Harness（DSH）', names:['DSH Minimal','DSH Creator','DSH Standard','DSH Code','DSH PTC'],
+    control:'记录实际模型、工具权限与读图方式。'},
+  {id:'dsh', measuredAs:'DeepSeek Harness', name:'DeepSeek Harness（DSH）', names:['DSH','DeepSeek Harness'],
     url:'https://github.com/deepseek-ai/deepseek-harness', license:'MIT',
     feature:'通过插件组合工具和运行行为。同一版本可产生多种有效配置。',
-    control:'首轮选 Minimal 并记录插件清单。Creator、Standard、Code 和旧版 PTC 分别保留。'},
-  {id:'hermes', name:'Hermes Agent', names:['Hermes Agent'], url:'https://github.com/NousResearch/hermes-agent', license:'MIT',
+    control:'比较时记录启用的插件与工具权限。'},
+  {id:'hermes', measuredAs:'Hermes', name:'Hermes Agent', names:['Hermes Agent'], url:'https://github.com/NousResearch/hermes-agent', license:'MIT',
     feature:'带持久记忆和可积累的技能，可以把上次任务的经验带到下一次。',
     control:'横评时每题从干净环境启动。测跨项目复用时，另开一组，只改变可读取的历史。'},
+  {id:'opencode', measuredAs:'OpenCode', name:'OpenCode', names:['OpenCode v2','OpenCode v1'], url:'https://github.com/anomalyco/opencode', license:'MIT',
+    feature:'支持多个模型供应方，内置执行和规划两种工作模式。',
+    control:'适合考察更换模型供应方后的可移植性。记录主版本与 build / plan 模式。'},
   {id:'pi', name:'Pi', names:['Pi'], url:'https://github.com/earendil-works/pi', license:'MIT',
     feature:'精简的编码循环，可以通过扩展改变工具和交互。',
     control:'适合用作轻量框架对照。记录扩展列表及模型通信协议。'},
-  {id:'opencode', name:'OpenCode', names:['OpenCode v2','OpenCode v1'], url:'https://github.com/anomalyco/opencode', license:'MIT',
-    feature:'支持多个模型供应方，内置执行和规划两种工作模式。',
-    control:'适合考察更换模型供应方后的可移植性。记录主版本与 build / plan 模式。'},
   {id:'mini-swe-agent', name:'mini-SWE-agent', names:['mini-SWE-agent'], url:'https://github.com/SWE-agent/mini-swe-agent', license:'MIT',
     feature:'通过 Bash 执行动作，逐步累积一条线性的执行记录。',
     control:'适合做最简命令行基线，检查复杂框架额外完成了哪些题。'},
 ];
 
-export const findingsFor = h => h.names.map(name => frontier.results.find(r => r.name === name));
 export function matchesHarness(h, query) {
   const text = [h.name, h.id, ...h.names, h.feature, h.control, h.license, 'Agent 运行框架 Harness'].join(' ').toLowerCase();
   return query.trim().toLowerCase().split(/\s+/).every(word => text.includes(word));
 }
 
-function external(url, label) {
-  return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
+const score = value => Number.isFinite(value) ? value.toFixed(2) : '—';
+const seconds = value => Number.isFinite(value) ? Number(value.toFixed(3)) + ' 秒' : '—';
+const statusLabel = {
+  qualified: '合格', delivered: '已交付', objective_pass: '客观检查通过，待盲评', partial: '部分交付', no_delivery: '未交付',
+};
+const armLabel = { A: 'A · 基础组', B: 'B · 工具组' };
+
+function storyboardDelivery(run) {
+  const evidence = run.storyboardEvidence;
+  if (!evidence || run.status === 'no_delivery') return '';
+  const files = [];
+  if (evidence.moviePresent) files.push('已交 MP4');
+  if (Number.isInteger(evidence.rootJpegs)) files.push(evidence.rootJpegs + ' 个 JPG 文件');
+  if (evidence.manifestPresent === false) files.push('缺少镜头清单');
+  return files.join('，');
 }
-function tableRow(row, esc) {
-  const a = row.first, b = row.second;
-  return '<tr><th scope="row">' + esc(row.name) + '</th><td>' +
-    (a ? a.passed.length + '/30<small>v' + esc(a.version) + '</small>' : '—') + '</td><td>' +
-    (b ? b.passRate.toFixed(1) + '%<small>v' + esc(b.version) + '</small>' : '—') + '</td><td>' +
-    (b ? '$' + b.costPerPassUsd : '—') + '</td></tr>';
-}
-function taskComparison(configs, esc) {
-  const measured = configs.filter(c => c.first);
+
+function dimensionScores(run, dimensions, esc) {
+  const measured = Object.entries(run.dimensions || {}).filter(([, points]) => Number.isFinite(points));
   if (!measured.length) return '';
-  return '<details><summary>按题目查通过的配置（v1 · 30 题）</summary><div class="ds-harness-table"><table><thead><tr><th>题目标识</th><th>在当前筛选中通过的配置</th></tr></thead><tbody>' +
-    frontier.taskIds.map(id => {
-      const passed = measured.filter(c => c.first.passed.includes(id)).map(c => esc(c.name));
-      return '<tr><th scope="row">' + esc(id) + '</th><td>' + (passed.join('、') || '无') + '</td></tr>';
-    }).join('') + '</tbody></table></div></details>';
+  const values = measured.map(([id, points]) => {
+    const rubric = dimensions.find(d => d.id === id);
+    return esc(rubric?.label || id) + ' ' + score(points) + (rubric ? ' / ' + esc(rubric.max) : '');
+  });
+  return '<details><summary>各项得分</summary><small>' + values.join('<br>') + '</small></details>';
 }
-export function harnessPanel(query, esc) {
+
+function comparisonTable(dataset, condition, frameworks, dimensions, esc) {
+  const caption = [dataset.name, condition.model, armLabel[condition.arm] || condition.arm, '限时 ' + seconds(condition.deadlineSeconds)];
+  const rows = frameworks.flatMap(h => {
+    const runs = condition.runs.filter(run => run.harness === h.measuredAs);
+    const name = '<th scope="row">' + esc(h.name) + '</th>';
+    if (!runs.length) return ['<tr>' + name + '<td colspan="4">此条件下未运行</td></tr>'];
+    return runs.map(run => {
+      const note = [storyboardDelivery(run), run.confirmedModel === false ? '模型回执未完全确认' : '', run.interruption].filter(Boolean);
+      return '<tr>' + name + '<td>' + esc(statusLabel[run.status] || run.status) +
+        (note.length ? '<small>' + note.map(esc).join('<br>') + '</small>' : '') + '</td><td>' + score(run.score) +
+        dimensionScores(run, dimensions, esc) + '</td><td>' + seconds(run.elapsedSeconds) +
+        (Number.isFinite(run.firstArtifactSeconds) ? '<small>首个文件 ' + seconds(run.firstArtifactSeconds) + '</small>' : '') +
+        (Number.isFinite(run.firstQualifiedSeconds) ? '<small>首次合格 ' + seconds(run.firstQualifiedSeconds) + '</small>' : '') +
+        '</td><td><a href="#/tasks/' + encodeURIComponent(run.id) + '">查看原任务</a></td></tr>';
+    });
+  });
+  return '<div class="ds-harness-table"><table><caption>' + caption.map(esc).join(' · ') +
+    '</caption><thead><tr><th scope="col">框架</th><th scope="col">交付情况</th><th scope="col">得分 / 100</th>' +
+    '<th scope="col">耗时</th><th scope="col">任务记录</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+}
+
+function comparison(frameworks, data, esc) {
+  if (!data) return '<p role="status">原片实测记录暂时无法读取，请刷新重试。</p>';
+  const names = new Set(frameworks.map(h => h.measuredAs));
+  const runs = data.runs.filter(run => names.has(run.harness));
+  const scored = runs.filter(run => Number.isFinite(run.score));
+  const intro = '<p>共 ' + runs.length + ' 次独立运行，' + scored.length + ' 次取得数值成绩。同一张表固定题目、模型、工具条件和限时，重复运行逐次列出。分数栏的横线表示尚无可比较的成绩。</p>';
+  const sections = data.datasets.map(dataset => {
+    const conditions = conditionsFor(dataset, runs);
+    return '<section><h3><a href="#/datasets/' + encodeURIComponent(dataset.id) + '">' + esc(dataset.name) + '</a></h3>' +
+      (conditions.length ? conditions.map(c => comparisonTable(dataset, c, frameworks, data.dimensions, esc)).join('') :
+        '<p>所选框架在此题还没有公开运行。</p>') + '</section>';
+  });
+  return intro + sections.join('');
+}
+
+function projectCards(list, esc) {
+  return '<div class="ds-harness-cards">' + list.map(h => '<article><h3>' + esc(h.name) + '</h3><small>' + esc(h.license) +
+    '</small><p>' + esc(h.feature) + '</p><p>' + esc(h.control) + '</p><a href="' + esc(h.doc || h.url) +
+    '" target="_blank" rel="noopener noreferrer">项目文档 ↗</a></article>').join('') + '</div>';
+}
+
+export function harnessPanel(query, esc, data) {
   const matches = harnesses.filter(h => matchesHarness(h, query));
-  const configs = matches.flatMap(findingsFor);
-  const mkCards = list => list.map(h => '<article><h3>' + esc(h.name) + '</h3><small>' + esc(h.license) +
-    '</small><p>' + esc(h.feature) + '</p><p>' + esc(h.control) + '</p>' +
-    external(h.doc || h.url, '项目文档') + '</article>').join('');
-  const core = matches.filter(h => harnesses.indexOf(h) < 4);
-  const others = matches.filter(h => harnesses.indexOf(h) >= 4);
-  return '<section class="ds-panel ds-harness"><h2>Agent 运行框架</h2><p>比较同一模型交给不同 Harness 执行时的表现。这里保留外部评测的题集、配置、版本和原始出处。</p>' +
-    (configs.length ? '<div class="ds-harness-table"><table><caption>终端与软件工程任务 · 外部实测</caption><thead><tr><th>运行配置</th><th>v1 · Kimi K3<br>通过题数</th><th>v1.1 · 五款模型<br>通过率</th><th>v1.1 · 每次通过<br>折算成本（美元）</th></tr></thead><tbody>' +
-      configs.map(row => tableRow(row, esc)).join('') + '</tbody></table></div>' +
-      '<p>v1 固定 30 题，取每题首次有效尝试。v1.1 每种配置共 1,240 次计分尝试（62 题 × 5 款模型 × 4 次），按报告的 Token 和标价折算成本。横杠表示该版无对应成绩。</p>' +
-      '<p>' + external(firstStudy, 'v1 逐题结果') + ' · ' + external(secondStudy, 'v1.1 完整报告') + '</p>' + taskComparison(configs, esc) :
-      '<p>没有匹配的运行框架。<a href="#/discover?view=harnesses">查看全部框架</a></p>') +
-    (core.length ? '<h2>本轮关注的框架</h2><div class="ds-harness-cards">' + mkCards(core) + '</div>' : '') +
-    (others.length ? '<h2>其他可复测的开源框架</h2><p>以下项目均有公开实现、可定位的发行版本和第三方同题成绩。</p><div class="ds-harness-cards">' + mkCards(others) + '</div>' : '') +
-    (configs.length ? '<details><summary>怎么安排第一次业务对照</summary><p>先在一个带人物框的视频运动题上验证四种配置都能读图、调用同一工具并交回同一格式。随后固定题包、模型版本、外部工具、任务提示、预算和评分，在干净工作区逐题对照。各框架自带的系统提示与编排策略随框架登记。</p><p>同时看每题交付、耗时、工具调用与成本；连接失败保留错误，单列执行覆盖率。运动、OCR 等业务能力须由相应题包补测。</p><a href="#/tasks">打开评测任务</a></details>' : '') + '</section>';
+  const measured = matches.filter(h => h.measuredAs);
+  const other = matches.filter(h => !h.measuredAs);
+  return '<section class="ds-panel ds-harness"><h2>原片实测</h2>' +
+    (measured.length ? comparison(measured, data, esc) : '<p>没有匹配的实测框架。<a href="#/discover?view=harnesses">查看全部框架</a></p>') +
+    (measured.length ? '<h2>本轮框架与官方文档</h2>' + projectCards(measured, esc) : '') +
+    (other.length ? '<h2>其他开源框架</h2>' + projectCards(other, esc) : '') + '</section>';
 }

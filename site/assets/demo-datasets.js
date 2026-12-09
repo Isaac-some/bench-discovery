@@ -1,5 +1,4 @@
 // Imports stay in this browser. Public packs load only their fixed, publisher-attributed resources.
-import { perceptionVideo, perceptionQuestion, perceptionSource } from './team-perception-example.js';
 import { normalizeSamples, attachmentCountsFor } from './team-dataset-format.js';
 import { capabilityById } from './capability-dictionary.mjs';
 import { zipDirectory, zipMember } from './requirement-document.js';
@@ -8,20 +7,6 @@ const MiB = 1024 * 1024;
 const manifestLimit = 24 * MiB;
 const unpackLimit = 384 * MiB;
 const utf8 = new TextDecoder('utf-8', { fatal: true });
-const orderRows = [
-  ['合计金额', '单价 12 元，数量 4 件。计算合计金额。', 48],
-  ['折扣金额', '原价 120 元，按八折结算。应付多少元？', 96],
-  ['库存余量', '仓库有 75 件商品，发出 18 件后还剩几件？', 57],
-  ['订单数量', '第一批有 16 份订单，第二批有 23 份，一共有多少份？', 39],
-].map(([id, input, expected]) => ({
-  id,
-  input,
-  expected,
-  rule: 'numeric',
-  category: '订单数值核对',
-  capabilityId: 'constraint-deduction',
-}));
-
 function csvRows(text) {
   const rows = [];
   let header,
@@ -218,7 +203,7 @@ function summary(d) {
   const { samples, ...record } = d;
   return {...record,attachmentCounts:attachmentCountsFor(samples)};
 }
-async function persist(store, id, name, version, parsed, source) {
+async function persist(store, id, name, version, parsed) {
   const samples = normalizeSamples(parsed, capabilityById);
   const d = {
     id,
@@ -230,7 +215,6 @@ async function persist(store, id, name, version, parsed, source) {
     goldCount: samples.filter((s) => s.goldStatus === 'confirmed').length,
     readyCount: samples.filter((s) => s.ready).length,
     samples,
-    ...(source ? { source } : {}),
   };
   const writes = (parsed.assets || []).map((asset) => ['assets', asset]);
   writes.push(['datasets', d]);
@@ -238,63 +222,9 @@ async function persist(store, id, name, version, parsed, source) {
   return summary(d);
 }
 
-async function importPack(store, key) {
-  if (!['order-demo', 'gsm8k-smoke', 'gsm8k', 'perception-test'].includes(key)) throw Error('找不到该内置题集。');
-  const id = key === 'order-demo' ? 'demo-order-v1' : 'demo-' + key + '-v1';
-  const saved = await store.get('datasets', id);
-  if (saved) return summary(saved);
-  if (key === 'perception-test') {
-    let bytes;
-    try {
-      const response = await fetch(perceptionVideo.browserUrl, {
-        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: AbortSignal.timeout(90000),
-      });
-      if (!response.ok) throw Error('HTTP ' + response.status);
-      bytes = await response.arrayBuffer();
-    } catch {
-      throw Error('未能从 DeepMind 公开数据仓库下载视频，请检查网络后重试。');
-    }
-    if (bytes.byteLength !== perceptionVideo.size || await sha(bytes) !== perceptionVideo.sha256)
-      throw Error('视频文件与已核验的原始样本不符，请重新导入。');
-    const mime = 'video/mp4', assetId = id + '-video';
-    return persist(store, id, 'Perception Test · 视频样例', perceptionVideo.sha256.slice(0, 12), {
-      rows: [perceptionQuestion],
-      media: [[{ id: assetId, name: perceptionVideo.filename, mime, readable: true }]],
-      assets: [{ id: assetId, blob: new Blob([bytes], { type: mime }) }],
-    }, perceptionSource);
-  }
-  if (key === 'order-demo')
-    return persist(store, id, '订单数值核对', 'v1', { rows: orderRows, media: orderRows.map(() => []) });
-  const response = await fetch(new URL('./open-datasets/gsm8k-test.jsonl', import.meta.url));
-  if (!response.ok) throw Error('GSM8K 题集未能加载，请重试。');
-  const lines = (await response.text()).trim().split(/\r?\n/);
-  const rows = (key === 'gsm8k-smoke' ? lines.slice(0, 3) : lines).map((line, i) => {
-    const { question, answer } = JSON.parse(line);
-    const expected = answer.match(/####\s*([^\n]+)\s*$/)?.[1].trim();
-    return {
-      id: 'gsm8k-' + (i + 1),
-      input: question,
-      expected,
-      category: '数学',
-      rule: 'numeric',
-      answerFormat: '只给出最终数值。',
-      capabilityId: 'constraint-deduction',
-    };
-  });
-  return persist(
-    store,
-    id,
-    key === 'gsm8k-smoke' ? 'GSM8K · 前 3 题' : 'GSM8K · 完整测试集',
-    'v1',
-    { rows, media: rows.map(() => []) },
-    { title: 'OpenAI · GSM8K (test)', url: 'https://github.com/openai/grade-school-math', license: 'MIT' },
-  );
-}
-
 export async function demoDatasets(url, options, store) {
   const [, id, action, assetKey] = url.pathname.slice('/api/team/'.length).split('/');
   const method = options?.method || 'GET';
-  if (method === 'POST' && id === 'public') return importPack(store, JSON.parse(options.body).key);
   if (method === 'GET' && !id)
     return (await store.list('datasets')).map(summary).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   if (method === 'GET' && id) {

@@ -436,7 +436,7 @@ export async function demoRuns(url, options = {}, store) {
     const runs = await Promise.all(
       (await store.list('runs')).map(async (r) => publicSummary(await readableRun(r, store))),
     );
-    return runs.sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+    return runs.sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   }
   const run = await readableRun(await store.get('runs', id), store);
   if (options.method === 'POST' && action === 'cancel' && run.status === 'running') {

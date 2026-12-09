@@ -156,8 +156,10 @@ export function executionSettings(model, harness) {
   try {
     const endpoint = targetUrl(model.baseUrl, model.protocol, model.modelId);
     const input = videoInputConfig(model.videoInput);
-    return JSON.stringify([1, harness, model.protocol, endpoint.href, model.modelId,
-      [...new Set(model.inputs)].sort(), input.mode, input.count ?? null]);
+    const settings = [1, harness, model.protocol, endpoint.href, model.modelId,
+      [...new Set(model.inputs)].sort(), input.mode, input.count ?? null];
+    if (model.prompt) settings.push(model.prompt);
+    return JSON.stringify(settings);
   } catch {
     return null;
   }

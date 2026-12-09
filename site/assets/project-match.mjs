@@ -314,7 +314,7 @@ export async function matchProjectObservations(profile, groups, getDataset) {
   let status;
   if (!eligible.length) status = 'none';
   else if (!totalWeight) status = 'unranked';
-  else if (!eligible.some((c) => c.axes.some((a) => a.runs.length))) status = 'insufficient';
+  else if (!eligible.some((c) => c.axes.some((a) => a.runs.some((r) => r.evaluated > 0)))) status = 'insufficient';
   else if (leaders.length > 1) status = incomplete ? 'insufficient' : 'tied';
   else if (
     leaders[0].pending ||

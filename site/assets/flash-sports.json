@@ -1,0 +1,200 @@
+{
+  "bundleUrl": "https://github.com/Isaac-some/bench-discovery/releases/download/formal-video-inputs-20261209/sports-flash-evidence.zip",
+  "schemaVersion": 1,
+  "model": "deepseek-v4.1-flash",
+  "wiki": {
+    "id": "sports-flash-evidence",
+    "title": "体育裁剪与看图复核 · DeepSeek Flash",
+    "body": "Claude Code 和 OpenCode 使用同一 deepseek-v4.1-flash 处理体育视频的人审裁剪清单。原题中，两者都给对两段的时间范围和裁剪区域，但均漏掉两条审核行 ID。只澄清这一字段后，两者的清单都通过，测试台执行裁剪得到 44 帧和 59 帧的成片，每帧解码像素都与原片对应裁剪一致。独立看图复核的六个样例中，模型直连 6/6，两个框架均为 5/6，均将上缘截掉头部的 E 误放行。七次运行、十笔请求共 30,659 token，网关实耗 0.045535196 美元。样例来自公开运动片源和构造的审核记录。"
+  },
+  "cost": {
+    "requests": 10,
+    "totalTokens": 30659,
+    "outputTokens": 14098,
+    "actualCostUsd": "0.045535196"
+  },
+  "runs": [
+    {
+      "id": "sports-claude-timecodes-6548e9f7",
+      "harness": "Claude Code",
+      "model": "deepseek-v4.1-flash",
+      "task": "timecodes",
+      "seconds": 20.78,
+      "knownTokens": 4515,
+      "receiptIds": [
+        476
+      ],
+      "grade": {
+        "oneSourceGroup": true,
+        "exactTwoClips": true,
+        "absoluteRanges": 2,
+        "exactSourceCrops": 2,
+        "traceableReviewIds": 0,
+        "exclusionGroups": 4,
+        "eligible": false
+      },
+      "files": []
+    },
+    {
+      "id": "sports-claude-timecodes-v2-943a02ef",
+      "harness": "Claude Code",
+      "model": "deepseek-v4.1-flash",
+      "task": "timecodes-v2",
+      "seconds": 10.38,
+      "knownTokens": 2876,
+      "receiptIds": [
+        483
+      ],
+      "grade": {
+        "oneSourceGroup": true,
+        "exactTwoClips": true,
+        "absoluteRanges": 2,
+        "exactSourceCrops": 2,
+        "traceableReviewIds": 2,
+        "exclusionGroups": 4,
+        "eligible": true
+      },
+      "files": [
+        {
+          "clip": 1,
+          "frames": 44,
+          "width": 1280,
+          "height": 864,
+          "decodedSha256": "2d990993c5dd2c43fa18a5c264f01ee4183077da372dc47c2ff8589db8cc56ec",
+          "matchedFrames": 44
+        },
+        {
+          "clip": 2,
+          "frames": 59,
+          "width": 1920,
+          "height": 1080,
+          "decodedSha256": "5a3a35586dba7c1e52480021f65448926631b442fc1aeb5a20a2b9e6765760aa",
+          "matchedFrames": 59
+        }
+      ]
+    },
+    {
+      "id": "sports-claude-vision-d7f3931a",
+      "harness": "Claude Code",
+      "model": "deepseek-v4.1-flash",
+      "task": "vision",
+      "seconds": 23.623,
+      "knownTokens": 4180,
+      "receiptIds": [
+        478
+      ],
+      "grade": {
+        "correct": 5,
+        "total": 6,
+        "falsePass": [
+          "E"
+        ],
+        "falseReview": [],
+        "missing": []
+      },
+      "files": []
+    },
+    {
+      "id": "sports-direct-vision-a2ab99d7",
+      "harness": "模型直连",
+      "model": "deepseek-v4.1-flash",
+      "task": "vision",
+      "seconds": 5.338,
+      "knownTokens": 1036,
+      "receiptIds": [
+        477
+      ],
+      "grade": {
+        "correct": 6,
+        "total": 6,
+        "falsePass": [],
+        "falseReview": [],
+        "missing": []
+      },
+      "files": []
+    },
+    {
+      "id": "sports-opencode-timecodes-70a6dcd8",
+      "harness": "OpenCode",
+      "model": "deepseek-v4.1-flash",
+      "task": "timecodes",
+      "seconds": 15.104,
+      "knownTokens": 6862,
+      "receiptIds": [
+        479,
+        480
+      ],
+      "grade": {
+        "oneSourceGroup": true,
+        "exactTwoClips": true,
+        "absoluteRanges": 2,
+        "exactSourceCrops": 2,
+        "traceableReviewIds": 0,
+        "exclusionGroups": 4,
+        "eligible": false
+      },
+      "files": []
+    },
+    {
+      "id": "sports-opencode-timecodes-v2-d66e2f0a",
+      "harness": "OpenCode",
+      "model": "deepseek-v4.1-flash",
+      "task": "timecodes-v2",
+      "seconds": 8.87,
+      "knownTokens": 5693,
+      "receiptIds": [
+        484,
+        485
+      ],
+      "grade": {
+        "oneSourceGroup": true,
+        "exactTwoClips": true,
+        "absoluteRanges": 2,
+        "exactSourceCrops": 2,
+        "traceableReviewIds": 2,
+        "exclusionGroups": 4,
+        "eligible": true
+      },
+      "files": [
+        {
+          "clip": 1,
+          "frames": 44,
+          "width": 1280,
+          "height": 864,
+          "decodedSha256": "2d990993c5dd2c43fa18a5c264f01ee4183077da372dc47c2ff8589db8cc56ec",
+          "matchedFrames": 44
+        },
+        {
+          "clip": 2,
+          "frames": 59,
+          "width": 1920,
+          "height": 1080,
+          "decodedSha256": "5a3a35586dba7c1e52480021f65448926631b442fc1aeb5a20a2b9e6765760aa",
+          "matchedFrames": 59
+        }
+      ]
+    },
+    {
+      "id": "sports-opencode-vision-8c864996",
+      "harness": "OpenCode",
+      "model": "deepseek-v4.1-flash",
+      "task": "vision",
+      "seconds": 19.11,
+      "knownTokens": 5497,
+      "receiptIds": [
+        481,
+        482
+      ],
+      "grade": {
+        "correct": 5,
+        "total": 6,
+        "falsePass": [
+          "E"
+        ],
+        "falseReview": [],
+        "missing": []
+      },
+      "files": []
+    }
+  ]
+}

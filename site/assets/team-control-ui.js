@@ -12,7 +12,7 @@ const fields = {
 };
 const label = (key) =>
   fields[key]?.[0] ||
-  (key === 'videoInput' ? '视频输入策略' : key.startsWith('settings.') ? '参数 · ' + key.slice(9) : key);
+  (key === 'runner' ? '执行框架' : key === 'videoInput' ? '视频输入策略' : key.startsWith('settings.') ? '参数 · ' + key.slice(9) : key);
 const baselineLink = (id) => '#/tasks/' + encodeURIComponent(id);
 export function usableBaseline(run) {
   return (
@@ -23,13 +23,17 @@ export function usableBaseline(run) {
     (run.source === 'direct' || (run.source === 'external' && run.model?.externalSetup))
   );
 }
-function variables(run) {
+function variables(run, openCode) {
   if (run.source === 'external')
     return [...Object.keys(fields), ...Object.keys(run.model.externalSetup.settings || {}).map((k) => 'settings.' + k)];
-  return run.model?.videoInput ? ['model', 'videoInput'] : ['model'];
+  const options = Object.hasOwn(run.model?.controlSettings || {}, 'prompt') ? ['prompt', 'model'] : ['model'];
+  if (openCode && ['团队执行器 v1','OpenCode 1.19.6'].includes(run.model?.controlSettings?.runner)) options.push('runner');
+  if (run.model?.videoInput) options.push('videoInput');
+  return options;
 }
 export async function chooseControl(root, u, search) {
-  const [allRuns, plans] = await Promise.all([u.api('/api/team/runs'), u.api('/api/team/runs/control-plans')]);
+  const [allRuns, plans, models] = await Promise.all([u.api('/api/team/runs'), u.api('/api/team/runs/control-plans'),u.publicDemo?[]:u.api('/api/team/models')]);
+  const sets = models.some(m => m.openCode && m.enabled) ? await u.api('/api/team/datasets') : [];
   const runs = allRuns.filter(usableBaseline);
   let current = runs.find((r) => r.id === search.get('baseline'));
   const pick = (value, text) => '<option value="' + u.esc(value) + '">' + u.esc(text) + '</option>';
@@ -41,8 +45,9 @@ export async function chooseControl(root, u, search) {
         runs.map((r) => pick(r.id, r.name + ' · ' + r.model.name)).join('') +
         '</select></label><div data-next></div>'
       : '<p class="subtle">当前没有带完整配置快照的已完成基线。</p>') +
-    '<div class="row wrap"><a class="text-link" href="#/tasks/external?setup=1">登记外部 Agent 基线</a>' +
-    '<a class="text-link" href="#/tasks/new">运行模型基线</a></div></section>' +
+    '<div class="row wrap"><a class="text-link" href="#/tasks/new">' +
+    (u.publicDemo ? '运行模型基线' : '组装并运行新的基线 A') + '</a>' +
+    '<a class="text-link" href="#/tasks/external?setup=1">登记已在外部运行的基线</a></div></section>' +
     (plans.length
       ? '<section class="panel pad stack"><h2>已登记的变体</h2>' +
         plans
@@ -84,7 +89,8 @@ export async function chooseControl(root, u, search) {
       ' · ' +
       u.esc(current.scored) +
       ' 道已判题</p></div><label class="field">本轮只改变<select name="variable">' +
-      variables(current)
+      variables(current,models.some(m=>m.id===current.modelId&&m.enabled&&m.openCode) &&
+        current.datasets.every(d => sets.some(s => s.id===d.id && s.version===d.version && !Object.keys(s.attachmentCounts || {}).length)))
         .map((k) => pick(k, label(k)))
         .join('') +
       '</select></label>' +
@@ -97,8 +103,10 @@ export async function chooseControl(root, u, search) {
   select.onchange = options;
   options();
 }
-export function checkVariant(run, variable, external, datasets) {
-  if (!usableBaseline(run) || !variables(run).includes(variable) || external !== (run.source === 'external'))
+export function checkVariant(run, variable, external, datasets, openCode=false) {
+  if (variable === 'runner' && run.datasets.some(d => datasets.some(s => s.id===d.id && Object.keys(s.attachmentCounts || {}).length)))
+    throw Error('执行框架对照仅适用于无附件的文本题集。');
+  if (!usableBaseline(run) || !variables(run,openCode).includes(variable) || external !== (run.source === 'external'))
     throw Error('该任务不能用来派生此次对照，请从评测任务中重新选择基线。');
   if (run.datasets.some((d) => !datasets.some((s) => s.id === d.id && s.version === d.version)))
     throw Error('基线使用的评测集版本已不可用，请用当前版本重新运行基线。');
@@ -247,6 +255,7 @@ export function bindPlan(form, u, baseline, variable, plan, external) {
   };
 }
 function displaySetting(key, value) {
+  if (key === 'prompt' && !value) return '只使用题面';
   if (value == null) return key === 'videoInput' ? '本题包无视频' : '未记录';
   if (key === 'videoInput') return value.mode === 'frames' ? '均匀抽取 ' + value.count + ' 帧' : '原视频直传';
   if (Array.isArray(value)) return value.join('、');
@@ -341,7 +350,7 @@ export function mountControlPairs(root, u, run) {
     rows = run.control?.pairs || [];
   if (!target || !rows.length) return;
   const datasets = new Map(run.datasets.map((d) => [d.id, d.name]));
-  const samples = new Map(run.items.map((item) => [JSON.stringify([item.datasetId, item.sampleId]), item.input]));
+  const samples = new Map(run.items.map((item) => [JSON.stringify([item.datasetId, item.sampleId]), item]));
   let count = 10;
   const score = (x) => (x == null ? '未判分' : x + ' 分');
   function draw() {
@@ -352,14 +361,18 @@ export function mountControlPairs(root, u, run) {
       rows
         .slice(0, count)
         .map(
-          (r) =>
-            '<article><small>' +
+          (r) => {
+            const sample = samples.get(JSON.stringify([r.datasetId, r.sampleId]));
+            const expected = sample?.expected;
+            return '<article><small>' +
             u.esc(datasets.get(r.datasetId) || r.datasetId) +
             ' · ' +
             u.esc(r.sampleId) +
             '</small><p class="control-question">' +
-            u.esc(samples.get(JSON.stringify([r.datasetId, r.sampleId])) || '查看原任务中的附件') +
-            '</p><div class="control-grid">' +
+            u.esc(sample?.input || '查看原任务中的附件') + '</p>' +
+            (expected != null ? '<p>标准答案 <strong>' + u.esc(Array.isArray(expected) ? expected.join(' → ') : expected) + '</strong></p>' : '') +
+            (sample?.rule === 'numeric' ? '<p class="subtle">数值匹配要求整份回答只有一个数值，且等于标准答案。附带文字说明的回答得 0 分。</p>' : '') +
+            '<div class="control-grid">' +
             [
               ['A', r.baselineScore, r.baselineOutput],
               ['B', r.variantScore, r.variantOutput],
@@ -375,7 +388,8 @@ export function mountControlPairs(root, u, run) {
                   '</pre></div>',
               )
               .join('') +
-            '</div></article>',
+            '</div></article>';
+          },
         )
         .join('') +
       '</div>' +

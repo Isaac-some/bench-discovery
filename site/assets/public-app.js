@@ -3,6 +3,7 @@ import { mountDiscovery } from './team-discovery.js';
 import { mountWikiPage } from './team-wiki-page.js';
 import { publicRead } from './public-read.js';
 import { demoStore } from './demo-store.js';
+import { readFormalEvaluation } from './demo-archive.js';
 
 const main = document.querySelector('#main');
 const navigation = {
@@ -23,8 +24,18 @@ async function api(path, options = {}) {
   if (url.origin !== location.origin || !url.pathname.startsWith('/api/team/'))
     throw Error('工作区接口不存在');
   const section = url.pathname.split('/')[3];
-  if (['discovery', 'wiki'].includes(section) && (!options.method || options.method === 'GET'))
+  if (url.pathname === '/api/team/harness-evaluation' && (!options.method || options.method === 'GET'))
+    return readFormalEvaluation();
+  if (section === 'wiki' && (!options.method || options.method === 'GET')) {
+    const { projectWiki } = await import('./team-lift-wiki.js');
+    return projectWiki(url, () => publicRead(path), () => demoStore.list('liftProjects'), id => demoStore.get('liftProjects',id));
+  }
+  if (section === 'discovery' && (!options.method || options.method === 'GET'))
     return publicRead(path);
+  if (section === 'lift') {
+    const { demoLift } = await import('./demo-lift.js');
+    return demoLift(url, options, demoStore);
+  }
   if (section === 'datasets') {
     const { demoDatasets } = await import('./demo-datasets.js');
     return demoDatasets(url, options, demoStore);
@@ -51,17 +62,6 @@ document.querySelector('.dock').innerHTML = [
       '<a href="#/' + route + '" title="' + label + '" aria-label="' + label + '">' + ui.icon(icon) + '</a>',
   )
   .join('');
-
-async function startExample() {
-  const create = (path, body) => api('/api/team/' + path, { method: 'POST', body: JSON.stringify(body) });
-  const set = await create('datasets/public', { key: 'order-demo' });
-  return create('runs', {
-    name: '订单数值核对 · 本地实测',
-    datasetIds: [set.id],
-    modelId: 'builtin:arithmetic',
-    requestId: crypto.randomUUID(),
-  });
-}
 
 let cleanup;
 let generation = 0;
@@ -101,21 +101,17 @@ async function render() {
         return await mountWikiPage(root, { ui, params });
       case 'dashboard': {
         const { mountDashboard } = await import('./team-dashboard.js');
-        return await mountDashboard(root, ui, startExample);
+        return await mountDashboard(root, ui);
       }
       case 'datasets': {
         const { mountDatasets } = await import('./team-dataset-ui.js');
-        return await mountDatasets(root, { id, ui });
+        return await mountDatasets(root, { id, ui, search:params });
       }
       case 'models': {
         const { mountModels } = await import('./team-models.js');
         return await mountModels(root, { id, ui });
       }
       case 'tasks': {
-        if (id && decodeURIComponent(id).startsWith('pilot:')) {
-          const { mountPilotAnswers } = await import('./demo-project.js');
-          return await mountPilotAnswers(root, decodeURIComponent(id));
-        }
         const { mountTasks } = await import('./team-tasks.js');
         const stop = await mountTasks(root, { id, ui, search: params });
         if (version === generation) cleanup = stop;

@@ -31,8 +31,26 @@ export function externalControls(input) {
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const rowKey = row => JSON.stringify([row.datasetId,row.sampleId]);
 const hasScore = row => ['passed','failed'].includes(row.status) && [0,100].includes(row.score) && typeof row.output === 'string';
+export function directPrompt(value) {
+  if (value == null) return '';
+  if (typeof value !== 'string' || value.trim().length > 2000)
+    throw Error('运行提示词须为不超过 2000 字的文本。');
+  return value.trim();
+}
+export function directInput(prompt, question, answerFormat) {
+  return [prompt,question,answerFormat].filter(Boolean).join('\n\n');
+}
+function promptEvidenceMatches(run) {
+  const prompt = run.model.prompt ?? '';
+  return prompt === (run.model.controlSettings?.prompt ?? '') &&
+    run.items.every(row => row.sentInput === directInput(prompt,row.input,row.answerFormat));
+}
 function settingsOf(run) {
-  if (run.source !== 'external') return run.model.controlSettings;
+  if (run.source !== 'external') {
+    const recorded = run.model.controlSettings;
+    if (recorded?.runner === '团队执行器 v1') return {...recorded,prompt:recorded.prompt ?? ''};
+    return recorded;
+  }
   const setup = run.model.externalSetup;
   if (!setup) return null;
   return Object.fromEntries([
@@ -46,7 +64,8 @@ function checkBaseline(run) {
 }
 function canVary(run,key) {
   if (run.source === 'external') return Object.hasOwn(settingsOf(run),key);
-  return run.source === 'direct' && (key === 'model' || (key === 'videoInput' && run.model.videoInput));
+  return run.source === 'direct' && (key === 'model' || (key === 'runner' && ['团队执行器 v1','OpenCode 1.19.6'].includes(run.model.controlSettings?.runner)) || (key === 'videoInput' && run.model.videoInput) ||
+    (key === 'prompt' && ['团队执行器 v1','OpenCode 1.19.6'].includes(run.model.controlSettings?.runner)));
 }
 export function prepareExternalPlan(baseline, variable, value) {
   checkBaseline(baseline);
@@ -59,8 +78,12 @@ export function prepareExternalPlan(baseline, variable, value) {
   return {baselineRunId:baseline.id,variable,value:next,externalSetup};
 }
 function questions(run) {
+  // Compare the actual question and answer instructions separately from the separately frozen prefix.
+  const prefix = run.source === 'direct' && run.model.prompt ? run.model.prompt+'\n\n' : '';
   return run.items.map(row=>[
-    row.datasetId,row.sampleId,row.input,row.answerFormat ?? '',row.sentInput ?? null,row.expected,row.rule,
+    row.datasetId,row.sampleId,row.input,row.answerFormat ?? '',
+    prefix && row.sentInput?.startsWith(prefix) ? row.sentInput.slice(prefix.length) : row.sentInput ?? null,
+    row.expected,row.rule,
     row.capabilityId ?? null,row.dictionaryVersion ?? null,
     (row.attachments || []).map(a=>[a.id,a.mime]),
   ]);
@@ -80,6 +103,12 @@ export function checkControlPlan(base, variant, request, registered) {
   if (request?.baselineRunId !== base.id || typeof variable !== 'string' ||
       base.source !== variant.source || !canVary(base,variable) || !settingsOf(variant))
     throw Error('执行方式和可变项须对应基线，外部任务须填写结构化运行配置。');
+  if (base.source === 'direct' && variable === 'prompt' && base.model.id !== variant.model.id)
+    throw Error('只改提示词的实验必须保持同一模型配置。');
+  if (base.source === 'direct' && variable === 'runner' && (base.model.id!==variant.model.id || !promptEvidenceMatches(base) || !promptEvidenceMatches(variant)))
+    throw Error('执行框架对照须保持相同注册模型、任务提示词和实际题面。');
+  if (base.source === 'direct' && variable === 'prompt' && (!promptEvidenceMatches(base) || !promptEvidenceMatches(variant)))
+    throw Error('实际发送文本无法与冻结的提示词、题面和答题格式对应。');
   if (base.source === 'external' && (!registered || !request.planId || registered.id !== request.planId ||
       registered.baselineRunId !== base.id || registered.variable !== variable ||
       !same(externalControls(variant.model.externalSetup),registered.externalSetup)))
@@ -118,10 +147,16 @@ export function compareControlRun(base, run) {
   }
   if (['running','queued'].includes(run.status)) { result.status='pending'; return result; }
   if (run.source === 'direct') {
+    if (variable === 'prompt' && (!promptEvidenceMatches(base) || !promptEvidenceMatches(run)))
+      result.missing.push('实际发送文本与提示词实验快照不符');
     const observed = side => [...new Set(side.items.map(row => row.reportedModel).filter(Boolean))];
     const baseline = observed(base), variant = observed(run);
     result.reportedModels = {baseline, variant};
     result.modelCoverageIncomplete = [...base.items,...run.items].some(row => hasScore(row) && !row.reportedModel);
+    if (variable === 'prompt' && result.modelCoverageIncomplete)
+      result.missing.push('模型回报缺失，无法核实提示词实验两侧使用了同一模型');
+    if (variable === 'runner' && result.modelCoverageIncomplete)
+      result.missing.push('模型回报缺失，无法核实执行框架实验两侧使用了同一模型');
     if (baseline.length > 1 || variant.length > 1) {
       result.missing.push('同一组内服务回报了多个模型，无法归因到一个固定配置');
     } else if (baseline.length && variant.length) {

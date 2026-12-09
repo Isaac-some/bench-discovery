@@ -1,54 +1,15 @@
+import { formalRunRows } from './harness-observations.mjs';
 import { requirementComposer, axisFields, candidateChoice, updateSelectedCounts } from './team-project-input.js';
-import { pilotComposition, pilotMethods } from './team-pilot-solutions.js';
-// Public pilot measurements and visitor runs retain their own dataset and version boundaries.
 import { capabilityById, capabilityDictionary, categoryCapabilities } from './capability-dictionary.mjs';
 import { projectProfile, matchProjectObservations } from './project-match.mjs';
 import { recordedBrowserVersion } from './team-model-protocols.js';
 import { extractProjectDraft } from './team-profile-draft.js';
 import { readRequirementDocument } from './requirement-document.js';
 import { esc } from './team-report-reader.js';
+import { readHarnessResults } from './team-harness-results.js';
 
-const pilotNames = {
-  holdout: '办公室人脸 · OTB FaceOcc2',
-  holdout2: '商场行人 · CAVIAR',
-  calibration: '受控双层平移 · 合成校准',
-};
-const axisNames = { camera: '视窗相对背景的水平移动', subject: '主体相对背景的水平移动' };
-const capabilityIds = { camera: 'camera-motion-recognition', subject: 'action-recognition' };
 const axisKey = (a) =>
   JSON.stringify([a.capabilityId, a.datasetId, a.datasetVersion, a.scene, a.ruleId, a.ruleVersion]);
-
-async function pilot(split) {
-  if (!Object.hasOwn(pilotNames, split)) throw Error('找不到该次试验。');
-  const response = await fetch(new URL('motion-' + split + '.json', import.meta.url));
-  if (!response.ok) throw Error('未能读取公开试点原答。');
-  return response.json();
-}
-
-async function pilotRows(split) {
-  const data = await pilot(split);
-  return Object.keys(data.rows[0].outputs).flatMap((name) =>
-    Object.entries(axisNames).map(([axis, label]) => ({
-      capabilityId: capabilityIds[axis],
-      label,
-      scene: '首帧框·水平位移',
-      ruleId: 'exact',
-      ruleVersion: '1',
-      datasetId: 'pilot-' + split,
-      datasetVersion: data.packSha256,
-      datasetName: pilotNames[split],
-      modelName: name,
-      modelVersion: '1.0',
-      composition: pilotComposition(name, '1.0'),
-      uri: 'pilot-solution:' + name,
-      taskId: 'pilot:' + split + ':' + name,
-      sampleIds: data.rows.map((q) => q.id),
-      total: data.rows.length,
-      evaluated: data.rows.length,
-      passed: data.rows.filter((q) => q.outputs[name][axis] === q.expected[axis]).length,
-    })),
-  );
-}
 
 async function runRows(task, datasets) {
   if (!['completed', 'partial', 'failed', 'cancelled'].includes(task.status) || !task.model) return [];
@@ -107,24 +68,24 @@ async function runRows(task, datasets) {
 }
 
 async function observations(store) {
-  const [pilots, runs, datasets] = await Promise.all([
-    Promise.all(Object.keys(pilotNames).map(pilotRows)),
+  const [formal, runs, datasets] = await Promise.all([
+    readHarnessResults(),
     store.list('runs'),
     store.list('datasets'),
   ]);
   const sets = new Map(datasets.map((d) => [d.id, d]));
-  const local = await Promise.all(runs.map(r=>runRows(r, sets)));
-  return [...pilots.flat(), ...local.flat()];
+  const local = await Promise.all(runs.filter(r => !r.archived).map(r => runRows(r, sets)));
+  return [...formalRunRows(formal), ...local.flat()];
 }
 
-export async function projectChoices(store) {
+export async function projectEvidenceChoices(store) {
   const rows = await observations(store);
   const choices = new Map();
   for (const r of rows) {
-    const key = JSON.stringify([r.datasetId, r.datasetVersion]);
+    const key = JSON.stringify([r.datasetId, r.datasetVersion, r.groupCondition || '']);
     if (!choices.has(key))
       choices.set(key, {
-        name: r.datasetName,
+        name: [r.datasetName, r.groupCondition].filter(Boolean).join(' · '),
         version: r.datasetVersion,
         axes: new Map(),
         candidates: new Map(),
@@ -186,56 +147,12 @@ export async function createProject(body, store) {
   return report;
 }
 
-export async function mountPilotAnswers(root, id) {
-  const [, split, name] = id.split(':');
-  const data = await pilot(split);
-  if (!Object.hasOwn(data.rows[0].outputs, name)) throw Error('该试点没有这个方案。');
-  const table = data.rows
-    .map((r) => {
-      const actual = r.outputs[name];
-      return (
-        '<tr><td>' +
-        esc(r.id) +
-        '</td>' +
-        ['camera', 'subject']
-          .map(
-            (a) =>
-              '<td>' +
-              esc(r.expected[a]) +
-              ' / ' +
-              esc(actual[a]) +
-              (actual[a] === r.expected[a] ? ' ✓' : ' ×') +
-              '</td>',
-          )
-          .join('') +
-        '</tr>'
-      );
-    })
-    .join('');
-  root.innerHTML =
-    '<section class="panel pad stack"><header><a href="#/inquiry">← 问询台</a><h1>' +
-    esc(name) +
-    ' · ' +
-    esc(pilotNames[split]) +
-    '</h1><p>同一片段分别核对视窗移动和主体移动。每格依次为参考答案与该方案原答。</p></header><table><thead><tr><th>题号</th><th>视窗移动</th><th>主体移动</th></tr></thead><tbody>' +
-    table +
-    '</tbody></table><a href="' +
-    esc(new URL('motion-' + split + '.json', import.meta.url).href) +
-    '">完整逐题记录和帧哈希</a>' +
-    (split === 'holdout2'
-      ? '<p>片源与标注来自 EC Funded CAVIAR project / IST 2001 37540。<a href="https://homepages.inf.ed.ac.uk/rbf/CAVIARDATA1/">CAVIAR 原始资料</a></p>'
-      : split === 'holdout'
-        ? '<p><a href="https://github.com/opencv/opencv_extra/tree/0727b96905fadb9a4dc586d0b31124738c0956fa/testdata/cv/tracking/faceocc2">OTB FaceOcc2 原始资料</a></p>'
-        : '') +
-    '</section>';
-}
-
 export async function mountProjectForm(container, ui) {
   const config = await ui.api('/api/team/inquiries/config');
   const { datasets: choices, capabilities } = config.projectOptions;
   const composer = requirementComposer({
     name: 'needs', label: '任务和验收条件', action: '从需求提取条件',
-    placeholder: '描述要交付的结果，以及你会怎样验收。例如：识别视频中的镜头和主体运动，分别计算正确率。',
+    placeholder: '描述要交付的结果，以及你会怎样验收。例如，识别主体动作，记录哪些帧跟对了目标。',
   });
   const sourceOptions = choices.map((group, index) => {
     const sameName = choices.some((other, i) => index !== i && other.name === group.name);
@@ -245,12 +162,11 @@ export async function mountProjectForm(container, ui) {
   container.innerHTML = `<form class="panel pi-form">
     <header class="pi-heading"><h2>按项目比较方案</h2></header>
     <div class="pi-layout"><div class="pi-writing">
-      <label class="field pi-title">项目名称<input name="title" value="视频运动方向标注" maxlength="200" required></label>
+      <label class="field pi-title">项目名称<input name="title" placeholder="填写项目名称" maxlength="200" required></label>
       ${composer}<p class="pi-status" aria-live="polite" data-draft-status></p>
     </div><aside class="pi-evidence"><h3>比较依据</h3>
-      <label class="field">复用哪组实测<select name="source">${sourceOptions}</select></label>
+      <label class="field">复用哪组实测<select name="source" required><option value="">选择实测题组</option>${sourceOptions}</select></label>
       <small data-version></small>
-      <label class="pi-preset"><input type="checkbox" name="preset" checked> 采用水平运动试点的门槛与权重</label>
     </aside></div>
     <details class="pi-review"><summary><strong>核对评分条件</strong><span data-counts></span></summary>
       <fieldset><legend>能力要求</legend><div data-axes></div></fieldset>
@@ -259,7 +175,7 @@ export async function mountProjectForm(container, ui) {
     </details>
     <footer class="pi-footer"><span role="status" aria-live="polite"></span><button type="submit" class="primary">生成项目推荐 <span aria-hidden="true">→</span></button></footer></form>`;
   const form = container.querySelector('form');
-  const source = () => choices[Number(form.elements.source.value)];
+  const source = () => form.elements.source.value ? choices[Number(form.elements.source.value)] : null;
   let materialFile,
     loadedFile,
     draft = null,
@@ -306,9 +222,12 @@ export async function mountProjectForm(container, ui) {
     }
     displayedSource = form.elements.source.value;
     const g = source();
-    const isPilot = g.axes[0].datasetId.startsWith('pilot-');
-    form.elements.preset.disabled = !isPilot;
-    const preset = form.elements.preset.checked && isPilot && !draft;
+    form.querySelector('[type=submit]').disabled = !g;
+    form.querySelector('.pi-review').hidden = !g;
+    if (!g) {
+      form.querySelector('[data-version]').textContent = choices.length ? '' : '还没有可复用的实测任务。';
+      return;
+    }
     const unmeasured = (draft?.axes || []).filter(
       (a) => !g.axes.some((x) => x.capabilityId === a.capabilityId),
     );
@@ -325,11 +244,10 @@ export async function mountProjectForm(container, ui) {
     form.querySelector('[data-axes]').innerHTML = axes
       .map((a, i) => {
         const proposed = draft?.axes.find((x) => x.capabilityId === a.capabilityId);
-        const motion = preset && a.scene !== '待补测';
         return axisFields({index: i, key: axisKey(a), name: a.label, context: [a.scene, a.ruleId].join(' · '),
           checked: !draft?.axes.length || Boolean(proposed),
-          weight: proposed?.weight ?? (motion ? (i === 0 ? 60 : 40) : ''),
-          gate: proposed?.minPercent ?? (motion ? (i === 0 ? 75 : 65) : ''),
+          weight: proposed?.weight,
+          gate: proposed?.minPercent,
           target: proposed?.targetPercent});
       })
       .join('');
@@ -344,7 +262,7 @@ export async function mountProjectForm(container, ui) {
       )
       .join('');
     form.querySelector('[data-candidates]').innerHTML = g.candidates.map((c, i) =>
-      candidateChoice(c, i, true, c.uri.startsWith('pilot-solution:') ? pilotMethods[c.name] : '')
+      candidateChoice(c, i, true)
     ).join('');
     form.querySelector('[data-version]').textContent = '实测版本 ' + g.version.slice(0, 12);
     for (const control of controls()) {
@@ -362,7 +280,6 @@ export async function mountProjectForm(container, ui) {
   const dirty = () => {
     extract.disabled = !form.elements.needs.value.trim() && !form.elements.document.files.length;
     hasChanges = true;
-    if (form.elements.preset.checked) { form.elements.preset.checked=false; draft=null; change(); }
     draftStatus.textContent = '需求已更新，提取条件后可逐项核对。';
   };
   form.elements.needs.oninput = dirty;
@@ -407,16 +324,6 @@ export async function mountProjectForm(container, ui) {
     applyDraft().catch((error) => {
       draftStatus.textContent = error.message;
     });
-  form.elements.preset.onchange=()=>{
-    if (form.elements.preset.checked) {
-      // An explicit template selection can fill blanks; extracted source conflicts stay unknown.
-      if (form.elements.needs.value.trim() || form.elements.document.files.length) {
-        form.elements.preset.checked=false;
-        draftStatus.textContent='当前是自定义需求，请在下方确认各项权重与门槛。';
-      } else draft=null;
-    }
-    change();
-  };
   form.elements.source.onchange = () => { change(); form.querySelector('.pi-review').open = true; };
   change();
   form.onsubmit = async (e) => {

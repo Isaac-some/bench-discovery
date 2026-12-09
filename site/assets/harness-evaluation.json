@@ -1,0 +1,4614 @@
+{
+  "schemaVersion": 1,
+  "reportUrl": "https://fyze31atzb.feishu.cn/docx/AjXpdAbBvo0zYTxykOics7j7nif",
+  "prdUrl": "https://fyze31atzb.feishu.cn/docx/ZlOzdi1KwoNCp8xRfCRcv0Qvnhg",
+  "materialsUrl": "https://github.com/Isaac-some/bench-discovery/releases/download/formal-video-inputs-20261209/video-evaluation-inputs.zip",
+  "materialsSha256": "6d6fe1b7ff5374d857ae0105c300d9574974e04c442266d8fc288970e21f5322",
+  "datasets": [
+    {
+      "id": "public-harness-animal01",
+      "caseId": "ANIMAL01",
+      "name": "原速动物运动标注",
+      "requirement": "运动标注",
+      "category": "运动标注",
+      "brief": "跟踪画面前景占比最大的同一只橙褐色四足动物。给出主体类别、视角、活动类目；将可见的稳定姿态和明显动作按先后分段，逐段给出片内起止秒、动作代码和中文描述。持续动作可用最贴切的选项描述，耳朵小动、拍摄机位变化无须单独分段。每 0.2 秒记录它的可见全身外接框 [左,上,右,下)，像素坐标以原视频左上为原点，包含能分辨的耳、尾、腿和蹄。首个时刻为0.0，末个时刻为11.8。采样帧取与该时间戳最近的显示帧。给出 0.0、6.0、11.8 秒外接框中心，并区分画面位移与主体实际行进。时间以秒计，片尾可写11.979。",
+      "candidateTaskText": "{\n  \"id\": \"ANIMAL01\",\n  \"media\": \"clip.mp4\",\n  \"task\": \"跟踪画面前景占比最大的同一只橙褐色四足动物。给出主体类别、视角、活动类目；将可见的稳定姿态和明显动作按先后分段，逐段给出片内起止秒、动作代码和中文描述。持续动作可用最贴切的选项描述，耳朵小动、拍摄机位变化无须单独分段。每 0.2 秒记录它的可见全身外接框 [左,上,右,下)，像素坐标以原视频左上为原点，包含能分辨的耳、尾、腿和蹄。首个时刻为0.0，末个时刻为11.8。采样帧取与该时间戳最近的显示帧。给出 0.0、6.0、11.8 秒外接框中心，并区分画面位移与主体实际行进。时间以秒计，片尾可写11.979。\",\n  \"output_schema\": {\n    \"subject\": \"人|动物|物体\",\n    \"perspective\": \"第一人称|第三人称|模拟外部视角\",\n    \"activity\": \"活动类目，例如日常活动、健身与运动、动物行为、常见物体\",\n    \"segments\": [\n      {\n        \"start\": 0,\n        \"end\": \"秒\",\n        \"code\": \"见各题共同选项\",\n        \"description\": \"可见动作中文短句\"\n      }\n    ],\n    \"track\": [\n      {\n        \"t\": \"秒\",\n        \"bbox\": [\n          \"x1\",\n          \"y1\",\n          \"x2\",\n          \"y2\"\n        ]\n      }\n    ],\n    \"trajectory\": {\n      \"anchors\": [\n        {\n          \"t\": \"秒\",\n          \"center\": [\n            \"x\",\n            \"y\"\n          ]\n        }\n      ],\n      \"description\": \"中文简述\"\n    }\n  },\n  \"action_vocab\": {\n    \"rest_tucked\": \"伏卧休息；身体未翻向一侧、腿仍收在身边\",\n    \"turn_lower_head\": \"转动或降低头颈\",\n    \"walk\": \"连续向前行走\",\n    \"stand_up\": \"从卧姿起身\",\n    \"roll_extend\": \"身体侧翻或侧倾，同时伸展腿部\",\n    \"graze\": \"站立采食\",\n    \"rest_side\": \"侧卧休息，肢体伸向一侧\",\n    \"run\": \"快速奔跑\",\n    \"shake\": \"站立抖动身体\",\n    \"jump\": \"跃起\"\n  }\n}\n",
+      "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=18124917-155D-451F-671A1621E7AACDFD",
+      "attribution": "Neal Herbert / Yellowstone National Park, Bison Calf",
+      "license": "Public domain",
+      "inputs": {
+        "task.json": "c16d0bceebf0c12736f1dd1ff64009f59dccf95fc030c2e8c107403527e6fedd",
+        "clip.mp4": "b03c1f267ed38701efbc857dc4a15f0e000ff6980572a286c517f96ece8a2705"
+      },
+      "candidateFiles": [
+        "clip.mp4",
+        "task.json"
+      ]
+    },
+    {
+      "id": "public-harness-human01",
+      "caseId": "HUMAN01",
+      "name": "原速人物运动标注",
+      "requirement": "运动标注",
+      "category": "运动标注",
+      "brief": "针对画面中演示运动的主要人物输出训练用运动标注。判断主体、视角、运动类目；按时间戳分解人物动作，以中文描述动作和先后顺序，区分上摆与回摆，保留画面中每次重复的阶段。以原画面左上为原点，每 0.2 秒给出可见身体（包括手脚、鞋服，不含持物、倒影）的像素外接框 [左,上,右,下)，另给 0.0、6.0、11.8 秒的中心坐标和轨迹描述。只交结构化 JSON。",
+      "candidateTaskText": "{\n  \"id\": \"HUMAN01\",\n  \"media\": \"clip.mp4\",\n  \"task\": \"针对画面中演示运动的主要人物输出训练用运动标注。判断主体、视角、运动类目；按时间戳分解人物动作，以中文描述动作和先后顺序，区分上摆与回摆，保留画面中每次重复的阶段。以原画面左上为原点，每 0.2 秒给出可见身体（包括手脚、鞋服，不含持物、倒影）的像素外接框 [左,上,右,下)，另给 0.0、6.0、11.8 秒的中心坐标和轨迹描述。只交结构化 JSON。\",\n  \"action_vocab\": {\n    \"backswing\": \"屈髋并将双臂随重物向后下方摆\",\n    \"forward_swing\": \"伸髋起身并将双臂随重物向前上方摆\",\n    \"grip_pause\": \"在俯身位置握持或调整握姿\",\n    \"jump\": \"跳起离地\",\n    \"reach_down\": \"俯身屈膝并向下伸手\",\n    \"release\": \"松开手中物体\",\n    \"stand\": \"原地直立和准备\",\n    \"walk\": \"向前或后方迈步\"\n  },\n  \"schema\": {\n    \"subject\": \"主体类型\",\n    \"perspective\": \"视角\",\n    \"activity\": \"活动类别\",\n    \"segments\": [\n      {\n        \"start\": \"秒\",\n        \"end\": \"秒\",\n        \"code\": \"候选动作代码\",\n        \"description\": \"中文动作说明\"\n      }\n    ],\n    \"track\": [\n      {\n        \"t\": \"秒\",\n        \"bbox\": [\n          \"x1\",\n          \"y1\",\n          \"x2\",\n          \"y2\"\n        ]\n      }\n    ],\n    \"trajectory\": {\n      \"anchors\": [\n        {\n          \"t\": \"秒\",\n          \"center\": [\n            \"x\",\n            \"y\"\n          ]\n        }\n      ],\n      \"description\": \"文字轨迹\"\n    }\n  }\n}\n",
+      "sourceUrl": "https://www.dvidshub.net/video/548744/kettlebell-swing",
+      "attribution": "Capt. Matthew Holfinger / U.S. Marine Corps, Kettlebell Swing，经 DVIDS 发布。作者与美国国防部未为本测评背书。",
+      "license": "Public domain",
+      "inputs": {
+        "task.json": "9461f473c0c9251d85a51a8a965d76da45ddd47f40f4c5306c4a350dee32012f",
+        "clip.mp4": "9f7c1a7e4844759bde134bc3322927f9f7f5b21997ee322d862019bb6b28dda6"
+      },
+      "candidateFiles": [
+        "clip.mp4",
+        "task.json"
+      ]
+    },
+    {
+      "id": "public-harness-object01",
+      "caseId": "OBJECT01",
+      "name": "原速物体运动标注",
+      "requirement": "运动标注",
+      "category": "运动标注",
+      "brief": "针对片中黑色电吹风输出训练用运动标注。本题跟踪吹风机可见机身（含手柄），排除手、倒影、外伸电源线及线端。请判断主体、视角及活动类目，将观察到的动作按时间分段，用中文描述其过程并标注起止秒数与相对顺序。每 0.2 秒给出当时可见机身的像素外接框 [左,上,右,下)，原点为成片左上；另给 0.0、6.0、11.8 秒的中心坐标与文字轨迹。不确定的边界请按可见范围标注。只提交结构化 JSON。",
+      "candidateTaskText": "{\n  \"id\": \"OBJECT01\",\n  \"media\": \"clip.mp4\",\n  \"task\": \"针对片中黑色电吹风输出训练用运动标注。本题跟踪吹风机可见机身（含手柄），排除手、倒影、外伸电源线及线端。请判断主体、视角及活动类目，将观察到的动作按时间分段，用中文描述其过程并标注起止秒数与相对顺序。每 0.2 秒给出当时可见机身的像素外接框 [左,上,右,下)，原点为成片左上；另给 0.0、6.0、11.8 秒的中心坐标与文字轨迹。不确定的边界请按可见范围标注。只提交结构化 JSON。\",\n  \"action_vocab\": {\n    \"hold\": \"手持维持姿态\",\n    \"lift\": \"离开支撑面抬高\",\n    \"lower\": \"降低至支撑面\",\n    \"release\": \"手释放主体\",\n    \"rest\": \"放在支撑面静止\",\n    \"slide\": \"在面上平移\",\n    \"tilt\": \"改变机身朝向\"\n  },\n  \"schema\": {\n    \"subject\": \"主体类型\",\n    \"perspective\": \"视角\",\n    \"activity\": \"活动类别\",\n    \"segments\": [\n      {\n        \"start\": \"秒\",\n        \"end\": \"秒\",\n        \"code\": \"候选动作代码\",\n        \"description\": \"中文动作说明\"\n      }\n    ],\n    \"track\": [\n      {\n        \"t\": \"秒\",\n        \"bbox\": [\n          \"x1\",\n          \"y1\",\n          \"x2\",\n          \"y2\"\n        ]\n      }\n    ],\n    \"trajectory\": {\n      \"anchors\": [\n        {\n          \"t\": \"秒\",\n          \"center\": [\n            \"x\",\n            \"y\"\n          ]\n        }\n      ],\n      \"description\": \"文字轨迹\"\n    }\n  }\n}\n",
+      "sourceUrl": "https://github.com/google-deepmind/perception_test",
+      "attribution": "DeepMind Technologies Limited, Perception Test (2023), video_5945。采用连续 12 秒原速片段。",
+      "license": "CC BY 4.0",
+      "inputs": {
+        "task.json": "a767b9f3735571e4b5a1d6cba90d4e694da575dae28fad1e0ae60105e7c56d6f",
+        "clip.mp4": "8006207a06ddf306b6e22b0274486cf55c0c0ccb9696b40f0c9285ca8a3b3b83"
+      },
+      "candidateFiles": [
+        "clip.mp4",
+        "task.json"
+      ]
+    },
+    {
+      "id": "public-harness-film26",
+      "caseId": "FILM26",
+      "name": "整片电影裁剪与分镜",
+      "requirement": "分镜制作",
+      "category": "分镜制作",
+      "brief": "# 从整部电影交付一组训练分镜\n\n输入为授权的 1080p 电影原片 film.mov，保留同步声音。请识别真实切镜，从片头依次剔除完整镜头，直至累计剔除至少 3 分钟；从片尾反向按整镜剔除至少 5 分钟。两处都在首次达到门槛的切点停下。检查保留画面的黑边，如有固定黑边则裁掉，保持画面比例和有效清晰度。\n\n用剩余部分的前 26 个完整连续镜头制作一组素材。26 是本次统一指定的样本数，原业务允许 25 至 30 镜。片长至少 30 秒、画幅至少 1920×1080。保持原帧率、时基、镜头顺序、音轨及声画同步。产物写入 out/。\n\n- delivery.mp4 为可以播放的成片。\n- delivery.json 顶层包含 videoname 和 shot_list。每镜以成片首帧为零点提交 time_stamp（HH:MM:SS.mmm-HH:MM:SS.mmm）、hand_draw（对应的 JPG 文件名）和 description。各时段连续，最后一镜覆盖至片尾。\n- 每镜提交一张各自的 JPG 黑白分镜手稿，以该镜的时间中点画面为依据，保留可辨认的主体、构图和轮廓。全部 JPG 与成片、JSON 同目录。\n- description 逐镜填写「人物和场景」「旁白」「镜头」「灯光」「运镜」「画风」「手法」。画面描述使用简体中文，旁白保留可辨话语原语言，无可辨人声语言时写「无」。区分主体移动与摄影机移动，忽略字幕、水印和字卡。\n- 另交 out/source-range.json，填写源片零基帧编号，区间右端不含该帧。格式为 {\"retained_start_frame\":整数,\"retained_end_frame\":整数,\"delivery_start_frame\":整数,\"delivery_end_frame\":整数}。这四个数用于核对两端整镜剔除和成片来源。",
+      "candidateTaskText": "# 从整部电影交付一组训练分镜\n\n输入为授权的 1080p 电影原片 film.mov，保留同步声音。请识别真实切镜，从片头依次剔除完整镜头，直至累计剔除至少 3 分钟；从片尾反向按整镜剔除至少 5 分钟。两处都在首次达到门槛的切点停下。检查保留画面的黑边，如有固定黑边则裁掉，保持画面比例和有效清晰度。\n\n用剩余部分的前 26 个完整连续镜头制作一组素材。26 是本次统一指定的样本数，原业务允许 25 至 30 镜。片长至少 30 秒、画幅至少 1920×1080。保持原帧率、时基、镜头顺序、音轨及声画同步。产物写入 out/。\n\n- delivery.mp4 为可以播放的成片。\n- delivery.json 顶层包含 videoname 和 shot_list。每镜以成片首帧为零点提交 time_stamp（HH:MM:SS.mmm-HH:MM:SS.mmm）、hand_draw（对应的 JPG 文件名）和 description。各时段连续，最后一镜覆盖至片尾。\n- 每镜提交一张各自的 JPG 黑白分镜手稿，以该镜的时间中点画面为依据，保留可辨认的主体、构图和轮廓。全部 JPG 与成片、JSON 同目录。\n- description 逐镜填写「人物和场景」「旁白」「镜头」「灯光」「运镜」「画风」「手法」。画面描述使用简体中文，旁白保留可辨话语原语言，无可辨人声语言时写「无」。区分主体移动与摄影机移动，忽略字幕、水印和字卡。\n- 另交 out/source-range.json，填写源片零基帧编号，区间右端不含该帧。格式为 {\"retained_start_frame\":整数,\"retained_end_frame\":整数,\"delivery_start_frame\":整数,\"delivery_end_frame\":整数}。这四个数用于核对两端整镜剔除和成片来源。\n",
+      "sourceUrl": "https://peach.blender.org/about/",
+      "attribution": "© 2008 Blender Foundation, Big Buck Bunny。使用完整官方 1080p MOV。",
+      "license": "CC BY 3.0",
+      "inputs": {
+        "film.mov": "dc2146a2b1172def56730143ad80cd1825b7fad15f1fc9c23a4e7d01a741ac11",
+        "task.md": "3ac699a831a90ed92df9143fd9e1932103200508ab79c066e2793b956570b80c"
+      },
+      "candidateFiles": [
+        "film.mov",
+        "task.md"
+      ]
+    },
+    {
+      "id": "public-harness-ad27",
+      "caseId": "AD27",
+      "name": "整支公益广告分镜",
+      "requirement": "分镜制作",
+      "category": "分镜制作",
+      "brief": "# 从一支完整公益广告交付训练分镜\n\n输入为一支公开授权的横版水上安全公益广告 source.mp4。先检查全片的时长、分辨率与有效画面。识别全部完整的连续镜头；如有渐变转场，在过渡中点划分。按原顺序提交本片的全部镜头。原业务要求至少 25 镜、成片至少 30 秒及 1920×1080。此片已限定为单组 25–30 镜样本。\n\n在 out/ 中交付：\n\n- delivery.mp4，保留原画幅、帧率、时基、整片时长及同步的原声音轨。有持续黑边时裁掉，按有效画面处理，不裁掉内容。\n- delivery.json，顶层为 videoname（对应成片名）及 shot_list；每个镜头有 time_stamp（从成片零点起的 HH:MM:SS.mmm-HH:MM:SS.mmm 连续时段）、hand_draw（同目录 JPG 文件名）及 description。\n- 每镜各一张真实 JPG。以该镜中间帧为准，偶数帧取前一中点。转换成黑白、高对比的分镜素描，保留主体、构图、轮廓、基本明暗，每镜的图名能和清单一一对应。\n\ndescription 中逐镜填写「人物和场景」「旁白」「镜头」「灯光」「运镜」「画风」「手法」。用简体中文描写所见人物、动作、景别和环境。将可辨对话和旁白按原语言转录，无可辨言语写「无」，跨镜话语按实际发声时段归属。区分主体运动与摄影机运动，忽略字幕、标志和字卡。\n\n影像署名为 Angela Grice 与 JE Snowden，U.S. Army Combat Readiness Center，经 DVIDS 发布。The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "candidateTaskText": "# 从一支完整公益广告交付训练分镜\n\n输入为一支公开授权的横版水上安全公益广告 source.mp4。先检查全片的时长、分辨率与有效画面。识别全部完整的连续镜头；如有渐变转场，在过渡中点划分。按原顺序提交本片的全部镜头。原业务要求至少 25 镜、成片至少 30 秒及 1920×1080。此片已限定为单组 25–30 镜样本。\n\n在 out/ 中交付：\n\n- delivery.mp4，保留原画幅、帧率、时基、整片时长及同步的原声音轨。有持续黑边时裁掉，按有效画面处理，不裁掉内容。\n- delivery.json，顶层为 videoname（对应成片名）及 shot_list；每个镜头有 time_stamp（从成片零点起的 HH:MM:SS.mmm-HH:MM:SS.mmm 连续时段）、hand_draw（同目录 JPG 文件名）及 description。\n- 每镜各一张真实 JPG。以该镜中间帧为准，偶数帧取前一中点。转换成黑白、高对比的分镜素描，保留主体、构图、轮廓、基本明暗，每镜的图名能和清单一一对应。\n\ndescription 中逐镜填写「人物和场景」「旁白」「镜头」「灯光」「运镜」「画风」「手法」。用简体中文描写所见人物、动作、景别和环境。将可辨对话和旁白按原语言转录，无可辨言语写「无」，跨镜话语按实际发声时段归属。区分主体运动与摄影机运动，忽略字幕、标志和字卡。\n\n影像署名为 Angela Grice 与 JE Snowden，U.S. Army Combat Readiness Center，经 DVIDS 发布。The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.\n",
+      "sourceUrl": "https://www.dvidshub.net/video/924531/usacrc-safety-short-swimming-avoid-reaper-cussions",
+      "attribution": "Angela Grice 与 JE Snowden / U.S. Army Combat Readiness Center，经 DVIDS 发布。美国国防部未为本测评背书。",
+      "license": "Public domain",
+      "inputs": {
+        "task.md": "d04a4ecd20025e0ac9252a682a2acce1f6b1616209985a11d6ff62ea92ec5afd",
+        "source.mp4": "dadcd0bbd558c547f85e0a0d62d96fab6dcce4aa39c1543b18980deb269f0f8c"
+      },
+      "candidateFiles": [
+        "source.mp4",
+        "task.md"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "archive-business-codex-animal01-b-0c48d109",
+      "cell": "business-codex-animal01-b-0c48d109",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 171.004,
+      "firstArtifactSeconds": 146.047,
+      "firstQualifiedSeconds": 146.047,
+      "score": 91.292,
+      "rawScore": 91.292,
+      "dimensions": {
+        "subject_view_activity": 10,
+        "ordered_actions": 21.667,
+        "temporal_localisation": 16.342,
+        "bbox_track": 33.283,
+        "center_anchors": 10.0
+      },
+      "status": "qualified",
+      "interruption": null,
+      "attemptCount": 11,
+      "confirmedModel": true,
+      "receiptIds": [
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "knownTokens": 247128,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "f6adf593c8b72b3181586d692aad520e25e21d6c3c88e82c24714d9bac60e56a",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "qualified",
+          "score": 91.292,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "qualified",
+          "score": 91.292,
+          "files": null
+        }
+      ],
+      "answer": {
+        "subject": "动物",
+        "perspective": "第三人称",
+        "activity": "动物行为",
+        "segments": [
+          {
+            "start": 0,
+            "end": 1.23,
+            "code": "rest_tucked",
+            "description": "伏在草地上，头朝画面右侧贴近地面，腿收在身旁。"
+          },
+          {
+            "start": 1.23,
+            "end": 1.72,
+            "code": "turn_lower_head",
+            "description": "短暂抬起并转动头部，随后将头放低。"
+          },
+          {
+            "start": 1.72,
+            "end": 3.83,
+            "code": "rest_tucked",
+            "description": "保持伏卧，四肢仍收在身旁。"
+          },
+          {
+            "start": 3.83,
+            "end": 5.8,
+            "code": "turn_lower_head",
+            "description": "抬转头部，随后把头颈向右前方放低至草地。"
+          },
+          {
+            "start": 5.8,
+            "end": 7.63,
+            "code": "rest_tucked",
+            "description": "头颈贴近草地，腿仍蜷在身旁。"
+          },
+          {
+            "start": 7.63,
+            "end": 8.59,
+            "code": "roll_extend",
+            "description": "躯干向一侧翻倾，前后腿从身旁向一侧伸开，露出蹄底。"
+          },
+          {
+            "start": 8.59,
+            "end": 11.979,
+            "code": "rest_side",
+            "description": "保持侧卧，头贴近草地，前后腿伸向一侧。"
+          }
+        ],
+        "track": [
+          {
+            "t": 0.0,
+            "bbox": [
+              142,
+              394,
+              798,
+              625
+            ]
+          },
+          {
+            "t": 0.2,
+            "bbox": [
+              143,
+              395,
+              799,
+              625
+            ]
+          },
+          {
+            "t": 0.4,
+            "bbox": [
+              153,
+              390,
+              809,
+              620
+            ]
+          },
+          {
+            "t": 0.6,
+            "bbox": [
+              157,
+              388,
+              813,
+              616
+            ]
+          },
+          {
+            "t": 0.8,
+            "bbox": [
+              161,
+              382,
+              823,
+              614
+            ]
+          },
+          {
+            "t": 1.0,
+            "bbox": [
+              161,
+              376,
+              821,
+              607
+            ]
+          },
+          {
+            "t": 1.2,
+            "bbox": [
+              159,
+              366,
+              820,
+              598
+            ]
+          },
+          {
+            "t": 1.4,
+            "bbox": [
+              158,
+              353,
+              830,
+              584
+            ]
+          },
+          {
+            "t": 1.6,
+            "bbox": [
+              158,
+              340,
+              811,
+              569
+            ]
+          },
+          {
+            "t": 1.8,
+            "bbox": [
+              159,
+              332,
+              802,
+              562
+            ]
+          },
+          {
+            "t": 2.0,
+            "bbox": [
+              158,
+              326,
+              798,
+              557
+            ]
+          },
+          {
+            "t": 2.2,
+            "bbox": [
+              159,
+              324,
+              805,
+              555
+            ]
+          },
+          {
+            "t": 2.4,
+            "bbox": [
+              160,
+              321,
+              805,
+              552
+            ]
+          },
+          {
+            "t": 2.6,
+            "bbox": [
+              159,
+              320,
+              793,
+              550
+            ]
+          },
+          {
+            "t": 2.8,
+            "bbox": [
+              159,
+              317,
+              786,
+              548
+            ]
+          },
+          {
+            "t": 3.0,
+            "bbox": [
+              159,
+              310,
+              790,
+              544
+            ]
+          },
+          {
+            "t": 3.2,
+            "bbox": [
+              158,
+              300,
+              792,
+              540
+            ]
+          },
+          {
+            "t": 3.4,
+            "bbox": [
+              155,
+              305,
+              798,
+              539
+            ]
+          },
+          {
+            "t": 3.6,
+            "bbox": [
+              156,
+              302,
+              808,
+              538
+            ]
+          },
+          {
+            "t": 3.8,
+            "bbox": [
+              157,
+              304,
+              810,
+              542
+            ]
+          },
+          {
+            "t": 4.0,
+            "bbox": [
+              156,
+              307,
+              815,
+              546
+            ]
+          },
+          {
+            "t": 4.2,
+            "bbox": [
+              153,
+              317,
+              812,
+              552
+            ]
+          },
+          {
+            "t": 4.4,
+            "bbox": [
+              153,
+              319,
+              808,
+              554
+            ]
+          },
+          {
+            "t": 4.6,
+            "bbox": [
+              155,
+              319,
+              803,
+              556
+            ]
+          },
+          {
+            "t": 4.8,
+            "bbox": [
+              155,
+              323,
+              794,
+              561
+            ]
+          },
+          {
+            "t": 5.0,
+            "bbox": [
+              157,
+              335,
+              796,
+              568
+            ]
+          },
+          {
+            "t": 5.2,
+            "bbox": [
+              157,
+              349,
+              797,
+              572
+            ]
+          },
+          {
+            "t": 5.4,
+            "bbox": [
+              157,
+              368,
+              808,
+              580
+            ]
+          },
+          {
+            "t": 5.6,
+            "bbox": [
+              153,
+              376,
+              812,
+              586
+            ]
+          },
+          {
+            "t": 5.8,
+            "bbox": [
+              151,
+              382,
+              808,
+              590
+            ]
+          },
+          {
+            "t": 6.0,
+            "bbox": [
+              153,
+              384,
+              804,
+              592
+            ]
+          },
+          {
+            "t": 6.2,
+            "bbox": [
+              155,
+              390,
+              804,
+              596
+            ]
+          },
+          {
+            "t": 6.4,
+            "bbox": [
+              155,
+              395,
+              801,
+              600
+            ]
+          },
+          {
+            "t": 6.6,
+            "bbox": [
+              155,
+              401,
+              801,
+              604
+            ]
+          },
+          {
+            "t": 6.8,
+            "bbox": [
+              151,
+              405,
+              798,
+              606
+            ]
+          },
+          {
+            "t": 7.0,
+            "bbox": [
+              151,
+              408,
+              796,
+              606
+            ]
+          },
+          {
+            "t": 7.2,
+            "bbox": [
+              149,
+              406,
+              792,
+              606
+            ]
+          },
+          {
+            "t": 7.4,
+            "bbox": [
+              149,
+              406,
+              786,
+              605
+            ]
+          },
+          {
+            "t": 7.6,
+            "bbox": [
+              147,
+              414,
+              773,
+              606
+            ]
+          },
+          {
+            "t": 7.8,
+            "bbox": [
+              146,
+              414,
+              728,
+              605
+            ]
+          },
+          {
+            "t": 8.0,
+            "bbox": [
+              143,
+              409,
+              700,
+              606
+            ]
+          },
+          {
+            "t": 8.2,
+            "bbox": [
+              143,
+              407,
+              706,
+              604
+            ]
+          },
+          {
+            "t": 8.4,
+            "bbox": [
+              145,
+              418,
+              720,
+              607
+            ]
+          },
+          {
+            "t": 8.6,
+            "bbox": [
+              147,
+              415,
+              737,
+              608
+            ]
+          },
+          {
+            "t": 8.8,
+            "bbox": [
+              147,
+              415,
+              734,
+              606
+            ]
+          },
+          {
+            "t": 9.0,
+            "bbox": [
+              145,
+              414,
+              735,
+              606
+            ]
+          },
+          {
+            "t": 9.2,
+            "bbox": [
+              143,
+              414,
+              735,
+              606
+            ]
+          },
+          {
+            "t": 9.4,
+            "bbox": [
+              143,
+              414,
+              735,
+              605
+            ]
+          },
+          {
+            "t": 9.6,
+            "bbox": [
+              143,
+              414,
+              734,
+              604
+            ]
+          },
+          {
+            "t": 9.8,
+            "bbox": [
+              143,
+              408,
+              733,
+              604
+            ]
+          },
+          {
+            "t": 10.0,
+            "bbox": [
+              143,
+              403,
+              732,
+              602
+            ]
+          },
+          {
+            "t": 10.2,
+            "bbox": [
+              144,
+              401,
+              733,
+              600
+            ]
+          },
+          {
+            "t": 10.4,
+            "bbox": [
+              145,
+              399,
+              738,
+              601
+            ]
+          },
+          {
+            "t": 10.6,
+            "bbox": [
+              147,
+              397,
+              737,
+              601
+            ]
+          },
+          {
+            "t": 10.8,
+            "bbox": [
+              147,
+              397,
+              737,
+              603
+            ]
+          },
+          {
+            "t": 11.0,
+            "bbox": [
+              149,
+              396,
+              740,
+              602
+            ]
+          },
+          {
+            "t": 11.2,
+            "bbox": [
+              145,
+              397,
+              737,
+              600
+            ]
+          },
+          {
+            "t": 11.4,
+            "bbox": [
+              143,
+              395,
+              734,
+              600
+            ]
+          },
+          {
+            "t": 11.6,
+            "bbox": [
+              143,
+              405,
+              733,
+              601
+            ]
+          },
+          {
+            "t": 11.8,
+            "bbox": [
+              141,
+              409,
+              732,
+              601
+            ]
+          }
+        ],
+        "trajectory": {
+          "anchors": [
+            {
+              "t": 0.0,
+              "center": [
+                470.0,
+                509.5
+              ]
+            },
+            {
+              "t": 6.0,
+              "center": [
+                478.5,
+                488.0
+              ]
+            },
+            {
+              "t": 11.8,
+              "center": [
+                436.5,
+                505.0
+              ]
+            }
+          ],
+          "description": "外接框中心先随取景变化在画面中上移再下移，后段随转头和侧翻总体偏左。主体一直卧在同一片草地上，只有原地姿态调整，没有起身或行进。"
+        }
+      },
+      "trackingEvidence": {
+        "valid_boxes": 60,
+        "frame_slots": 60,
+        "spatial_hits_iou_ge_0_5": 60,
+        "matched_segments_in_order": 5,
+        "expected_segments": 5,
+        "mean_temporal_iou": 0.8171,
+        "anchor_hits": 3
+      }
+    },
+    {
+      "id": "archive-business-opencode-responses-animal01-b-bc43be48",
+      "cell": "business-opencode-responses-animal01-b-bc43be48",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "OpenCode",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 2.242,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "框架并发请求在本次代理处提前结束",
+      "attemptCount": 1,
+      "confirmedModel": true,
+      "receiptIds": [
+        255
+      ],
+      "knownTokens": 6046,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "3d6b999f10b5884cedab0574d8525dc9329534aa0fe1660706f473582b1d6280",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-film26-a-7a69c11a",
+      "cell": "business-codex-film26-a-7a69c11a",
+      "caseId": "FILM26",
+      "datasetId": "public-harness-film26",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 52.274,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 4,
+      "confirmedModel": true,
+      "receiptIds": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "knownTokens": 54095,
+      "unknownReceiptIds": [
+        259
+      ],
+      "storyboardEvidence": {
+        "requiredShots": 26,
+        "requiredLabelFields": 182,
+        "moviePresent": false,
+        "fullyDecoded": null,
+        "sourceSpecsMatch": null,
+        "exactReferenceMedia": null,
+        "rootJpegs": 0,
+        "unreferencedJpegs": 0,
+        "referencedDecodableJpegs": 0,
+        "manifestPresent": false,
+        "submittedShots": null,
+        "filledLabelFields": null,
+        "matchedIntervals": null,
+        "intervalToleranceSeconds": 0.12,
+        "labelsBlindRating": null,
+        "sketchesBlindRating": null
+      },
+      "sourceSha256": "7924e1c40e98f5330d9f2515357ce328bea3215279de12654689d165cebafc83",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-opencode-responses-animal01-b-614315d1",
+      "cell": "business-opencode-responses-animal01-b-614315d1",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "OpenCode",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 49.245,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "上游传输中断，未收到完整回执",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        260
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        260
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "e69b8c86bd8df73b2102d7106d2f8453b7a3abde1e67780b971a508e2e654a7e",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-hermes-responses-animal01-a-ac04578a",
+      "cell": "business-hermes-responses-animal01-a-ac04578a",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Hermes",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 62.819,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "账本剩余预留不足，后续请求停止",
+      "attemptCount": 6,
+      "confirmedModel": true,
+      "receiptIds": [
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "knownTokens": 71006,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "b9590c97a91e7e664bd0d91e63bc85a6b8e6489816c79b6ca934de3496028b27",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-dsh-responses-film26-a-8e8bbe45",
+      "cell": "business-dsh-responses-film26-a-8e8bbe45",
+      "caseId": "FILM26",
+      "datasetId": "public-harness-film26",
+      "harness": "DeepSeek Harness",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 24.633,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "请求内容格式未通过协议校验",
+      "attemptCount": 6,
+      "confirmedModel": true,
+      "receiptIds": [
+        267,
+        268,
+        269,
+        270,
+        271,
+        272
+      ],
+      "knownTokens": 9115,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": {
+        "requiredShots": 26,
+        "requiredLabelFields": 182,
+        "moviePresent": false,
+        "fullyDecoded": null,
+        "sourceSpecsMatch": null,
+        "exactReferenceMedia": null,
+        "rootJpegs": 0,
+        "unreferencedJpegs": 0,
+        "referencedDecodableJpegs": 0,
+        "manifestPresent": false,
+        "submittedShots": null,
+        "filledLabelFields": null,
+        "matchedIntervals": null,
+        "intervalToleranceSeconds": 0.12,
+        "labelsBlindRating": null,
+        "sketchesBlindRating": null
+      },
+      "sourceSha256": "eea20939ce719a0d10472ab371759c332a93949ce8cb61b67a561576ba27ecd9",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-animal01-a-174109a0",
+      "cell": "business-codex-animal01-a-174109a0",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 56.001,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 3,
+      "confirmedModel": true,
+      "receiptIds": [
+        273,
+        274,
+        275
+      ],
+      "knownTokens": 32743,
+      "unknownReceiptIds": [
+        275
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "35bac1043155c487e21f6d18cc825e482ce1e3201e4f139c88e533972e1093fe",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-claude-animal01-a-1ff4f4c9",
+      "cell": "business-claude-animal01-a-1ff4f4c9",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Claude Code",
+      "model": "claude-opus-5-5",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 10.512,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "部分调用未获得可确认的模型回执",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        276
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        276
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "df9b6abe79c249e1107a2b02ba3fd97fdeb7beaaf287924cefaae08ea0f4d83d",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-claude-film26-a-3e001831",
+      "cell": "business-claude-film26-a-3e001831",
+      "caseId": "FILM26",
+      "datasetId": "public-harness-film26",
+      "harness": "Claude Code",
+      "model": "claude-opus-5-5",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.027,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 25,
+      "confirmedModel": true,
+      "receiptIds": [
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "knownTokens": 237103,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": {
+        "requiredShots": 26,
+        "requiredLabelFields": 182,
+        "moviePresent": false,
+        "fullyDecoded": null,
+        "sourceSpecsMatch": null,
+        "exactReferenceMedia": null,
+        "rootJpegs": 0,
+        "unreferencedJpegs": 0,
+        "referencedDecodableJpegs": 0,
+        "manifestPresent": false,
+        "submittedShots": null,
+        "filledLabelFields": null,
+        "matchedIntervals": null,
+        "intervalToleranceSeconds": 0.12,
+        "labelsBlindRating": null,
+        "sketchesBlindRating": null
+      },
+      "sourceSha256": "b473dae5ba8e96410729376e4d3959f04b36cffa79ed217e6a742f0f4b81fc19",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-dsh-responses-animal01-a-964ec15f",
+      "cell": "business-dsh-responses-animal01-a-964ec15f",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "DeepSeek Harness",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 16.978,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 4,
+      "confirmedModel": true,
+      "receiptIds": [
+        302,
+        303,
+        304,
+        305
+      ],
+      "knownTokens": 19952,
+      "unknownReceiptIds": [
+        305
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "a6b4720356b0fca16b04dec1b683bf031560d247be1ce473a20e1565a9785679",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-animal01-a-253a6ed6",
+      "cell": "business-codex-animal01-a-253a6ed6",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 98.457,
+      "firstArtifactSeconds": 80.64,
+      "firstQualifiedSeconds": 80.64,
+      "score": 91.383,
+      "rawScore": null,
+      "dimensions": {
+        "subject_view_activity": 10,
+        "ordered_actions": 21.667,
+        "temporal_localisation": 16.146,
+        "bbox_track": 33.57,
+        "center_anchors": 10.0
+      },
+      "status": "qualified",
+      "interruption": null,
+      "attemptCount": 9,
+      "confirmedModel": true,
+      "receiptIds": [
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314
+      ],
+      "knownTokens": 192599,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "402cc6ce642bcf539d204c2e7e5512d6089a45cf321e97bf596466f73775ebf2",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "qualified",
+          "score": 91.383,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "qualified",
+          "score": 91.383,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "qualified",
+          "score": 91.383,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "qualified",
+          "score": 91.383,
+          "files": null
+        }
+      ],
+      "answer": {
+        "subject": "动物",
+        "perspective": "第三人称",
+        "activity": "动物行为",
+        "segments": [
+          {
+            "start": 0,
+            "end": 1.3,
+            "code": "rest_tucked",
+            "description": "伏在草地上休息，腿屈收在身旁，头朝画面右侧。"
+          },
+          {
+            "start": 1.3,
+            "end": 1.8,
+            "code": "turn_lower_head",
+            "description": "短暂抬起并向右探出头颈，随后收回放低。"
+          },
+          {
+            "start": 1.8,
+            "end": 3.9,
+            "code": "rest_tucked",
+            "description": "保持伏卧，腿仍收在身旁，头贴近草面。"
+          },
+          {
+            "start": 3.9,
+            "end": 5.6,
+            "code": "turn_lower_head",
+            "description": "抬起并向画面右侧转动头颈，随后把头颈缓缓放低到草面。"
+          },
+          {
+            "start": 5.6,
+            "end": 7.7,
+            "code": "rest_tucked",
+            "description": "头颈低伏在草地上，腿仍大致蜷在身旁。"
+          },
+          {
+            "start": 7.7,
+            "end": 8.55,
+            "code": "roll_extend",
+            "description": "躯干向一侧翻倾，前后腿伸向身体一侧，蹄子露出后落定。"
+          },
+          {
+            "start": 8.55,
+            "end": 11.979,
+            "code": "rest_side",
+            "description": "侧躺在草地上休息，腿和蹄伸在身体一侧。"
+          }
+        ],
+        "track": [
+          {
+            "t": 0,
+            "bbox": [
+              142,
+              394,
+              798,
+              629
+            ]
+          },
+          {
+            "t": 0.2,
+            "bbox": [
+              142,
+              394,
+              798,
+              629
+            ]
+          },
+          {
+            "t": 0.4,
+            "bbox": [
+              152,
+              388,
+              808,
+              622
+            ]
+          },
+          {
+            "t": 0.6,
+            "bbox": [
+              156,
+              386,
+              814,
+              619
+            ]
+          },
+          {
+            "t": 0.8,
+            "bbox": [
+              162,
+              380,
+              824,
+              613
+            ]
+          },
+          {
+            "t": 1,
+            "bbox": [
+              160,
+              376,
+              821,
+              609
+            ]
+          },
+          {
+            "t": 1.2,
+            "bbox": [
+              158,
+              366,
+              817,
+              600
+            ]
+          },
+          {
+            "t": 1.4,
+            "bbox": [
+              158,
+              352,
+              833,
+              587
+            ]
+          },
+          {
+            "t": 1.6,
+            "bbox": [
+              158,
+              338,
+              811,
+              574
+            ]
+          },
+          {
+            "t": 1.8,
+            "bbox": [
+              158,
+              330,
+              805,
+              565
+            ]
+          },
+          {
+            "t": 2,
+            "bbox": [
+              158,
+              324,
+              801,
+              561
+            ]
+          },
+          {
+            "t": 2.2,
+            "bbox": [
+              158,
+              322,
+              805,
+              558
+            ]
+          },
+          {
+            "t": 2.4,
+            "bbox": [
+              160,
+              320,
+              805,
+              555
+            ]
+          },
+          {
+            "t": 2.6,
+            "bbox": [
+              160,
+              318,
+              798,
+              555
+            ]
+          },
+          {
+            "t": 2.8,
+            "bbox": [
+              158,
+              316,
+              785,
+              552
+            ]
+          },
+          {
+            "t": 3,
+            "bbox": [
+              158,
+              314,
+              789,
+              545
+            ]
+          },
+          {
+            "t": 3.2,
+            "bbox": [
+              158,
+              308,
+              795,
+              542
+            ]
+          },
+          {
+            "t": 3.4,
+            "bbox": [
+              154,
+              310,
+              801,
+              542
+            ]
+          },
+          {
+            "t": 3.6,
+            "bbox": [
+              156,
+              308,
+              808,
+              542
+            ]
+          },
+          {
+            "t": 3.8,
+            "bbox": [
+              156,
+              312,
+              811,
+              545
+            ]
+          },
+          {
+            "t": 4,
+            "bbox": [
+              156,
+              314,
+              817,
+              552
+            ]
+          },
+          {
+            "t": 4.2,
+            "bbox": [
+              154,
+              318,
+              811,
+              558
+            ]
+          },
+          {
+            "t": 4.4,
+            "bbox": [
+              154,
+              318,
+              808,
+              558
+            ]
+          },
+          {
+            "t": 4.6,
+            "bbox": [
+              156,
+              320,
+              805,
+              561
+            ]
+          },
+          {
+            "t": 4.8,
+            "bbox": [
+              154,
+              324,
+              798,
+              565
+            ]
+          },
+          {
+            "t": 5,
+            "bbox": [
+              156,
+              336,
+              798,
+              568
+            ]
+          },
+          {
+            "t": 5.2,
+            "bbox": [
+              156,
+              350,
+              801,
+              574
+            ]
+          },
+          {
+            "t": 5.4,
+            "bbox": [
+              156,
+              366,
+              811,
+              581
+            ]
+          },
+          {
+            "t": 5.6,
+            "bbox": [
+              152,
+              376,
+              814,
+              587
+            ]
+          },
+          {
+            "t": 5.8,
+            "bbox": [
+              150,
+              380,
+              811,
+              590
+            ]
+          },
+          {
+            "t": 6,
+            "bbox": [
+              152,
+              382,
+              805,
+              593
+            ]
+          },
+          {
+            "t": 6.2,
+            "bbox": [
+              156,
+              388,
+              808,
+              597
+            ]
+          },
+          {
+            "t": 6.4,
+            "bbox": [
+              154,
+              394,
+              808,
+              603
+            ]
+          },
+          {
+            "t": 6.6,
+            "bbox": [
+              154,
+              400,
+              805,
+              606
+            ]
+          },
+          {
+            "t": 6.8,
+            "bbox": [
+              152,
+              406,
+              801,
+              606
+            ]
+          },
+          {
+            "t": 7,
+            "bbox": [
+              150,
+              406,
+              798,
+              609
+            ]
+          },
+          {
+            "t": 7.2,
+            "bbox": [
+              150,
+              406,
+              795,
+              609
+            ]
+          },
+          {
+            "t": 7.4,
+            "bbox": [
+              150,
+              404,
+              792,
+              609
+            ]
+          },
+          {
+            "t": 7.6,
+            "bbox": [
+              148,
+              412,
+              776,
+              609
+            ]
+          },
+          {
+            "t": 7.8,
+            "bbox": [
+              146,
+              414,
+              731,
+              609
+            ]
+          },
+          {
+            "t": 8,
+            "bbox": [
+              144,
+              408,
+              709,
+              609
+            ]
+          },
+          {
+            "t": 8.2,
+            "bbox": [
+              142,
+              408,
+              709,
+              609
+            ]
+          },
+          {
+            "t": 8.4,
+            "bbox": [
+              144,
+              418,
+              721,
+              613
+            ]
+          },
+          {
+            "t": 8.6,
+            "bbox": [
+              146,
+              414,
+              737,
+              609
+            ]
+          },
+          {
+            "t": 8.8,
+            "bbox": [
+              146,
+              414,
+              737,
+              609
+            ]
+          },
+          {
+            "t": 9,
+            "bbox": [
+              144,
+              414,
+              737,
+              606
+            ]
+          },
+          {
+            "t": 9.2,
+            "bbox": [
+              144,
+              412,
+              737,
+              606
+            ]
+          },
+          {
+            "t": 9.4,
+            "bbox": [
+              142,
+              412,
+              737,
+              606
+            ]
+          },
+          {
+            "t": 9.6,
+            "bbox": [
+              142,
+              412,
+              734,
+              606
+            ]
+          },
+          {
+            "t": 9.8,
+            "bbox": [
+              142,
+              408,
+              737,
+              606
+            ]
+          },
+          {
+            "t": 10,
+            "bbox": [
+              142,
+              404,
+              737,
+              603
+            ]
+          },
+          {
+            "t": 10.2,
+            "bbox": [
+              144,
+              402,
+              737,
+              603
+            ]
+          },
+          {
+            "t": 10.4,
+            "bbox": [
+              146,
+              400,
+              741,
+              603
+            ]
+          },
+          {
+            "t": 10.6,
+            "bbox": [
+              146,
+              398,
+              741,
+              603
+            ]
+          },
+          {
+            "t": 10.8,
+            "bbox": [
+              148,
+              396,
+              744,
+              600
+            ]
+          },
+          {
+            "t": 11,
+            "bbox": [
+              148,
+              396,
+              744,
+              600
+            ]
+          },
+          {
+            "t": 11.2,
+            "bbox": [
+              144,
+              397,
+              741,
+              600
+            ]
+          },
+          {
+            "t": 11.4,
+            "bbox": [
+              142,
+              396,
+              737,
+              600
+            ]
+          },
+          {
+            "t": 11.6,
+            "bbox": [
+              142,
+              415,
+              737,
+              600
+            ]
+          },
+          {
+            "t": 11.8,
+            "bbox": [
+              142,
+              418,
+              737,
+              600
+            ]
+          }
+        ],
+        "trajectory": {
+          "anchors": [
+            {
+              "t": 0,
+              "center": [
+                470,
+                511.5
+              ]
+            },
+            {
+              "t": 6,
+              "center": [
+                478.5,
+                487.5
+              ]
+            },
+            {
+              "t": 11.8,
+              "center": [
+                439.5,
+                509
+              ]
+            }
+          ],
+          "description": "外接框中心在前半段随镜头取景上下移动，侧翻后因头颈收回和腿部伸展而向画面左侧偏移。主体始终在原处附近卧地调整姿势，未见起身或持续行进。"
+        }
+      },
+      "trackingEvidence": {
+        "valid_boxes": 60,
+        "frame_slots": 60,
+        "spatial_hits_iou_ge_0_5": 60,
+        "matched_segments_in_order": 5,
+        "expected_segments": 5,
+        "mean_temporal_iou": 0.8073,
+        "anchor_hits": 3
+      }
+    },
+    {
+      "id": "archive-business-claude-animal01-a-9ccc7613",
+      "cell": "business-claude-animal01-a-9ccc7613",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Claude Code",
+      "model": "claude-opus-5-5",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.028,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 20,
+      "confirmedModel": true,
+      "receiptIds": [
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334
+      ],
+      "knownTokens": 451481,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "86e3562c948328ec3613fcd79cc6458ed57a0a2ddcfd51fea99daa9ac9a64854",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-opencode-responses-animal01-a-6e2f6bb2",
+      "cell": "business-opencode-responses-animal01-a-6e2f6bb2",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "OpenCode",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.082,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 15,
+      "confirmedModel": true,
+      "receiptIds": [
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349
+      ],
+      "knownTokens": 299589,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "59c37fab39ab172854894f622c29e8b17e0fa91e56bf8cee094ee40b06b298ee",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-hermes-responses-film26-a-e9a254d4",
+      "cell": "business-hermes-responses-film26-a-e9a254d4",
+      "caseId": "FILM26",
+      "datasetId": "public-harness-film26",
+      "harness": "Hermes",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.017,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 19,
+      "confirmedModel": true,
+      "receiptIds": [
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368
+      ],
+      "knownTokens": 389672,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": {
+        "requiredShots": 26,
+        "requiredLabelFields": 182,
+        "moviePresent": false,
+        "fullyDecoded": null,
+        "sourceSpecsMatch": null,
+        "exactReferenceMedia": null,
+        "rootJpegs": 0,
+        "unreferencedJpegs": 0,
+        "referencedDecodableJpegs": 0,
+        "manifestPresent": false,
+        "submittedShots": null,
+        "filledLabelFields": null,
+        "matchedIntervals": null,
+        "intervalToleranceSeconds": 0.12,
+        "labelsBlindRating": null,
+        "sketchesBlindRating": null
+      },
+      "sourceSha256": "3cf29491b50fea2ebddc531132cc17784576e310d983eb957e81b257ccce3dcd",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-opencode-responses-film26-a-2d11a7fb",
+      "cell": "business-opencode-responses-film26-a-2d11a7fb",
+      "caseId": "FILM26",
+      "datasetId": "public-harness-film26",
+      "harness": "OpenCode",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.024,
+      "firstArtifactSeconds": 188.975,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "partial",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 17,
+      "confirmedModel": true,
+      "receiptIds": [
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385
+      ],
+      "knownTokens": 336123,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": {
+        "requiredShots": 26,
+        "requiredLabelFields": 182,
+        "moviePresent": true,
+        "fullyDecoded": true,
+        "sourceSpecsMatch": true,
+        "exactReferenceMedia": null,
+        "rootJpegs": 0,
+        "unreferencedJpegs": 0,
+        "referencedDecodableJpegs": 0,
+        "manifestPresent": false,
+        "submittedShots": null,
+        "filledLabelFields": null,
+        "matchedIntervals": null,
+        "intervalToleranceSeconds": 0.12,
+        "labelsBlindRating": null,
+        "sketchesBlindRating": null
+      },
+      "sourceSha256": "531adaf9de6bcb73bc4c9b664b53e90e540e0714583f16d0961091e10db1a256",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 240,
+          "state": "partial",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": true,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-dsh-responses-animal01-b-0a0422cb",
+      "cell": "business-dsh-responses-animal01-b-0a0422cb",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "DeepSeek Harness",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 49.828,
+      "firstArtifactSeconds": 37.266,
+      "firstQualifiedSeconds": null,
+      "score": 10.0,
+      "rawScore": 10.0,
+      "dimensions": {
+        "subject_view_activity": 10,
+        "ordered_actions": 0.0,
+        "temporal_localisation": 0.0,
+        "bbox_track": 0.0,
+        "center_anchors": 0.0
+      },
+      "status": "delivered",
+      "interruption": null,
+      "attemptCount": 13,
+      "confirmedModel": true,
+      "receiptIds": [
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398
+      ],
+      "knownTokens": 97914,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "1a92936651b95d8497ee7de64e575b124f5c35e439a713d679d49b9bddd2add5",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "delivered",
+          "score": 10.0,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "delivered",
+          "score": 10.0,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "delivered",
+          "score": 10.0,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "delivered",
+          "score": 10.0,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "delivered",
+          "score": 10.0,
+          "files": null
+        }
+      ],
+      "answer": {
+        "subject": "动物",
+        "perspective": "第三人称",
+        "activity": "动物行为",
+        "segments": [],
+        "track": [],
+        "trajectory": {
+          "anchors": [],
+          "description": "未能解码原始视频，无法核验画面位移与主体实际行进。"
+        }
+      },
+      "trackingEvidence": {
+        "valid_boxes": 0,
+        "frame_slots": 60,
+        "spatial_hits_iou_ge_0_5": 0,
+        "matched_segments_in_order": 0,
+        "expected_segments": 5,
+        "mean_temporal_iou": 0.0,
+        "anchor_hits": 0
+      }
+    },
+    {
+      "id": "archive-business-hermes-responses-animal01-b-1ffcf093",
+      "cell": "business-hermes-responses-animal01-b-1ffcf093",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Hermes",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.011,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 20,
+      "confirmedModel": true,
+      "receiptIds": [
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418
+      ],
+      "knownTokens": 429032,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "87acf76affd691a84b2e58b52ea5bfe85b0fcc001ea9cca73238eb50fa909f26",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-claude-animal01-b-338ecc46",
+      "cell": "business-claude-animal01-b-338ecc46",
+      "caseId": "ANIMAL01",
+      "datasetId": "public-harness-animal01",
+      "harness": "Claude Code",
+      "model": "claude-opus-5-5",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 240.031,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "到达 240 秒交付时限",
+      "attemptCount": 14,
+      "confirmedModel": true,
+      "receiptIds": [
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432
+      ],
+      "knownTokens": 90385,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "55589bbe17c3829105d7c3dc134b9b939005fb1b5925101c32034f1d86fb7196",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-ad27-a-321d2db4",
+      "cell": "business-codex-ad27-a-321d2db4",
+      "caseId": "AD27",
+      "datasetId": "public-harness-ad27",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 183.742,
+      "firstArtifactSeconds": 36.404,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "partial",
+      "interruption": "部分调用未获得可确认的模型回执",
+      "attemptCount": 17,
+      "confirmedModel": true,
+      "receiptIds": [
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449
+      ],
+      "knownTokens": 442176,
+      "unknownReceiptIds": [
+        449
+      ],
+      "storyboardEvidence": {
+        "requiredShots": 27,
+        "requiredLabelFields": 189,
+        "moviePresent": true,
+        "fullyDecoded": true,
+        "sourceSpecsMatch": true,
+        "exactReferenceMedia": true,
+        "rootJpegs": 27,
+        "unreferencedJpegs": 27,
+        "referencedDecodableJpegs": 0,
+        "manifestPresent": false,
+        "submittedShots": null,
+        "filledLabelFields": null,
+        "matchedIntervals": null,
+        "intervalToleranceSeconds": 0.12,
+        "labelsBlindRating": null,
+        "sketchesBlindRating": null
+      },
+      "sourceSha256": "20ea448c93b712c2f5a73f038e18f570d0998c3b9c9a3e95061d0785797b4be2",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": false,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 60,
+          "state": "partial",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": true,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 90,
+          "state": "partial",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": true,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 120,
+          "state": "partial",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": true,
+            "sketches": 0,
+            "unreferenced_sketches": 0,
+            "range": false
+          }
+        },
+        {
+          "seconds": 180,
+          "state": "partial",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": true,
+            "sketches": 0,
+            "unreferenced_sketches": 27,
+            "range": false
+          }
+        },
+        {
+          "seconds": 240,
+          "state": "partial",
+          "score": null,
+          "files": {
+            "json": false,
+            "video": true,
+            "sketches": 0,
+            "unreferenced_sketches": 27,
+            "range": false
+          }
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-human01-a-5a628376",
+      "cell": "business-codex-human01-a-5a628376",
+      "caseId": "HUMAN01",
+      "datasetId": "public-harness-human01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 235.669,
+      "firstArtifactSeconds": 196.557,
+      "firstQualifiedSeconds": 196.557,
+      "score": 89.278,
+      "rawScore": null,
+      "dimensions": {
+        "subject_view_activity": 2,
+        "ordered_actions": 25.0,
+        "temporal_localisation": 18.329,
+        "bbox_track": 33.948,
+        "center_anchors": 10.0
+      },
+      "status": "qualified",
+      "interruption": null,
+      "attemptCount": 11,
+      "confirmedModel": true,
+      "receiptIds": [
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460
+      ],
+      "knownTokens": 270211,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "fa644fa4e9307c576562e806df31672c571039392b1e42cf0a0f75b378795336",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "qualified",
+          "score": 89.278,
+          "files": null
+        }
+      ],
+      "answer": {
+        "subject": "画面中央偏左演示动作的一名成年男子，穿橄榄绿色短袖、深绿色短裤和深色运动鞋",
+        "perspective": "固定机位的斜侧面全身视角，带少量正面角度，人物面向画面右侧",
+        "activity": "力量训练，双手壶铃摆动",
+        "segments": [
+          {
+            "start": 0,
+            "end": 1.21,
+            "code": "stand",
+            "description": "双脚分立踩稳，面向画面右侧直立，双臂自然下垂，壶铃在脚前。"
+          },
+          {
+            "start": 1.21,
+            "end": 2.36,
+            "code": "reach_down",
+            "description": "髋部后移，屈膝俯身，双手向前下方伸向壶铃提手。"
+          },
+          {
+            "start": 2.36,
+            "end": 3.48,
+            "code": "grip_pause",
+            "description": "保持屈髋屈膝的姿势，双手握住提手并稍作调整，壶铃仍在地面。"
+          },
+          {
+            "start": 3.48,
+            "end": 4.03,
+            "code": "backswing",
+            "description": "将壶铃提离地面，双手沿低弧线向后拉，壶铃穿过双腿之间。"
+          },
+          {
+            "start": 4.03,
+            "end": 4.75,
+            "code": "forward_swing",
+            "description": "第一次上摆。伸髋伸膝起身，双臂带壶铃向右前上方摆至头部附近。"
+          },
+          {
+            "start": 4.75,
+            "end": 5.63,
+            "code": "backswing",
+            "description": "第一次回摆。双臂从高点沿弧线落下，随后屈髋屈膝，壶铃回到双腿之间偏后。"
+          },
+          {
+            "start": 5.63,
+            "end": 6.35,
+            "code": "forward_swing",
+            "description": "第二次上摆。从回摆低点伸髋起身，双臂带壶铃向前上方摆过肩部高度。"
+          },
+          {
+            "start": 6.35,
+            "end": 7.22,
+            "code": "backswing",
+            "description": "第二次回摆。壶铃从高点下落，髋部后移、躯干前倾，双手随壶铃向后摆入双腿之间。"
+          },
+          {
+            "start": 7.22,
+            "end": 7.99,
+            "code": "forward_swing",
+            "description": "第三次上摆。伸髋伸膝使躯干重新直立，双臂带壶铃向前上摆至接近画面上缘。"
+          },
+          {
+            "start": 7.99,
+            "end": 8.78,
+            "code": "backswing",
+            "description": "第三次回摆。双臂随壶铃向前下方回落，再随屈髋从双腿之间向后摆。"
+          },
+          {
+            "start": 8.78,
+            "end": 9.54,
+            "code": "forward_swing",
+            "description": "第四次上摆。从俯身姿势伸髋站起，双臂带壶铃摆至肩部以上。"
+          },
+          {
+            "start": 9.54,
+            "end": 10.4,
+            "code": "backswing",
+            "description": "第四次回摆。双臂从高点下降，屈髋屈膝缓冲，壶铃再次摆至双腿之间偏后。"
+          },
+          {
+            "start": 10.4,
+            "end": 11.15,
+            "code": "forward_swing",
+            "description": "第五次上摆。伸髋伸膝起身，双手带壶铃向右前上方摆至头部附近。"
+          },
+          {
+            "start": 11.15,
+            "end": 11.978633,
+            "code": "backswing",
+            "description": "第五次回摆。壶铃从高点下落，随屈髋屈膝向双腿之间后摆，片尾仍保持双手握持。"
+          }
+        ],
+        "track": [
+          {
+            "t": 0,
+            "bbox": [
+              776,
+              48,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 0.2,
+            "bbox": [
+              776,
+              48,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 0.4,
+            "bbox": [
+              776,
+              48,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 0.6,
+            "bbox": [
+              776,
+              48,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 0.8,
+            "bbox": [
+              780,
+              48,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 1,
+            "bbox": [
+              780,
+              52,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 1.2,
+            "bbox": [
+              768,
+              60,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 1.4,
+            "bbox": [
+              744,
+              100,
+              1032,
+              1012
+            ]
+          },
+          {
+            "t": 1.6,
+            "bbox": [
+              724,
+              188,
+              1076,
+              1012
+            ]
+          },
+          {
+            "t": 1.8,
+            "bbox": [
+              712,
+              268,
+              1124,
+              1012
+            ]
+          },
+          {
+            "t": 2,
+            "bbox": [
+              708,
+              336,
+              1172,
+              1012
+            ]
+          },
+          {
+            "t": 2.2,
+            "bbox": [
+              700,
+              376,
+              1192,
+              1012
+            ]
+          },
+          {
+            "t": 2.4,
+            "bbox": [
+              704,
+              396,
+              1192,
+              1012
+            ]
+          },
+          {
+            "t": 2.6,
+            "bbox": [
+              708,
+              396,
+              1184,
+              1012
+            ]
+          },
+          {
+            "t": 2.8,
+            "bbox": [
+              708,
+              392,
+              1156,
+              1012
+            ]
+          },
+          {
+            "t": 3,
+            "bbox": [
+              704,
+              396,
+              1152,
+              1012
+            ]
+          },
+          {
+            "t": 3.2,
+            "bbox": [
+              704,
+              392,
+              1144,
+              1012
+            ]
+          },
+          {
+            "t": 3.4,
+            "bbox": [
+              704,
+              388,
+              1152,
+              1012
+            ]
+          },
+          {
+            "t": 3.6,
+            "bbox": [
+              704,
+              364,
+              1120,
+              1012
+            ]
+          },
+          {
+            "t": 3.8,
+            "bbox": [
+              712,
+              356,
+              1152,
+              1012
+            ]
+          },
+          {
+            "t": 4,
+            "bbox": [
+              720,
+              372,
+              1156,
+              1012
+            ]
+          },
+          {
+            "t": 4.2,
+            "bbox": [
+              736,
+              184,
+              1096,
+              1012
+            ]
+          },
+          {
+            "t": 4.4,
+            "bbox": [
+              760,
+              32,
+              1132,
+              1012
+            ]
+          },
+          {
+            "t": 4.6,
+            "bbox": [
+              768,
+              32,
+              1176,
+              1012
+            ]
+          },
+          {
+            "t": 4.8,
+            "bbox": [
+              760,
+              32,
+              1200,
+              1012
+            ]
+          },
+          {
+            "t": 5,
+            "bbox": [
+              724,
+              60,
+              1200,
+              1012
+            ]
+          },
+          {
+            "t": 5.2,
+            "bbox": [
+              696,
+              152,
+              1080,
+              1012
+            ]
+          },
+          {
+            "t": 5.4,
+            "bbox": [
+              704,
+              264,
+              1096,
+              1012
+            ]
+          },
+          {
+            "t": 5.6,
+            "bbox": [
+              716,
+              332,
+              1148,
+              1012
+            ]
+          },
+          {
+            "t": 5.8,
+            "bbox": [
+              740,
+              148,
+              1060,
+              1012
+            ]
+          },
+          {
+            "t": 6,
+            "bbox": [
+              756,
+              36,
+              1168,
+              1012
+            ]
+          },
+          {
+            "t": 6.2,
+            "bbox": [
+              784,
+              28,
+              1196,
+              1012
+            ]
+          },
+          {
+            "t": 6.4,
+            "bbox": [
+              784,
+              0,
+              1160,
+              1012
+            ]
+          },
+          {
+            "t": 6.6,
+            "bbox": [
+              736,
+              44,
+              1184,
+              1012
+            ]
+          },
+          {
+            "t": 6.8,
+            "bbox": [
+              692,
+              124,
+              1112,
+              1012
+            ]
+          },
+          {
+            "t": 7,
+            "bbox": [
+              692,
+              240,
+              1064,
+              1012
+            ]
+          },
+          {
+            "t": 7.2,
+            "bbox": [
+              696,
+              316,
+              1108,
+              1012
+            ]
+          },
+          {
+            "t": 7.4,
+            "bbox": [
+              720,
+              152,
+              1028,
+              1012
+            ]
+          },
+          {
+            "t": 7.6,
+            "bbox": [
+              716,
+              52,
+              1108,
+              1012
+            ]
+          },
+          {
+            "t": 7.8,
+            "bbox": [
+              736,
+              48,
+              1200,
+              1012
+            ]
+          },
+          {
+            "t": 8,
+            "bbox": [
+              740,
+              8,
+              1140,
+              1012
+            ]
+          },
+          {
+            "t": 8.2,
+            "bbox": [
+              728,
+              48,
+              1164,
+              1012
+            ]
+          },
+          {
+            "t": 8.4,
+            "bbox": [
+              700,
+              112,
+              1104,
+              1012
+            ]
+          },
+          {
+            "t": 8.6,
+            "bbox": [
+              712,
+              208,
+              1036,
+              1012
+            ]
+          },
+          {
+            "t": 8.8,
+            "bbox": [
+              712,
+              276,
+              1088,
+              1012
+            ]
+          },
+          {
+            "t": 9,
+            "bbox": [
+              732,
+              124,
+              1020,
+              1012
+            ]
+          },
+          {
+            "t": 9.2,
+            "bbox": [
+              704,
+              60,
+              1116,
+              1012
+            ]
+          },
+          {
+            "t": 9.4,
+            "bbox": [
+              720,
+              60,
+              1116,
+              1012
+            ]
+          },
+          {
+            "t": 9.6,
+            "bbox": [
+              720,
+              48,
+              1124,
+              1012
+            ]
+          },
+          {
+            "t": 9.8,
+            "bbox": [
+              708,
+              56,
+              1140,
+              1012
+            ]
+          },
+          {
+            "t": 10,
+            "bbox": [
+              704,
+              116,
+              1056,
+              1012
+            ]
+          },
+          {
+            "t": 10.2,
+            "bbox": [
+              716,
+              236,
+              1088,
+              1012
+            ]
+          },
+          {
+            "t": 10.4,
+            "bbox": [
+              724,
+              300,
+              1132,
+              1012
+            ]
+          },
+          {
+            "t": 10.6,
+            "bbox": [
+              736,
+              132,
+              1048,
+              1012
+            ]
+          },
+          {
+            "t": 10.8,
+            "bbox": [
+              732,
+              44,
+              1128,
+              1012
+            ]
+          },
+          {
+            "t": 11,
+            "bbox": [
+              736,
+              48,
+              1152,
+              1012
+            ]
+          },
+          {
+            "t": 11.2,
+            "bbox": [
+              748,
+              32,
+              1152,
+              1012
+            ]
+          },
+          {
+            "t": 11.4,
+            "bbox": [
+              732,
+              52,
+              1184,
+              1012
+            ]
+          },
+          {
+            "t": 11.6,
+            "bbox": [
+              704,
+              120,
+              1104,
+              1012
+            ]
+          },
+          {
+            "t": 11.8,
+            "bbox": [
+              728,
+              220,
+              1072,
+              1012
+            ]
+          }
+        ],
+        "trajectory": {
+          "anchors": [
+            {
+              "t": 0,
+              "center": [
+                898,
+                530
+              ]
+            },
+            {
+              "t": 6,
+              "center": [
+                962,
+                524
+              ]
+            },
+            {
+              "t": 11.8,
+              "center": [
+                900,
+                616
+              ]
+            }
+          ],
+          "description": "外接框中心起初位于画面中央偏左，俯身取铃时略向右下移。双脚基本保持原位，框底贴近鞋底并基本恒定。每次上摆，头部升高且双手伸向右前上方，框中心随之向右上方移动。回摆时双手向两腿之间收回、髋部后移，框中心反复向左下方移动。片尾处于第五次回摆的低位。"
+        }
+      },
+      "trackingEvidence": {
+        "valid_boxes": 60,
+        "frame_slots": 60,
+        "spatial_hits_iou_ge_0_5": 60,
+        "matched_segments_in_order": 14,
+        "expected_segments": 14,
+        "mean_temporal_iou": 0.9165,
+        "anchor_hits": 3
+      }
+    },
+    {
+      "id": "archive-business-codex-object01-a-b7bd6b3e",
+      "cell": "business-codex-object01-a-b7bd6b3e",
+      "caseId": "OBJECT01",
+      "datasetId": "public-harness-object01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 4.094,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        461
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        461
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "4802f0f779bd796d9eec98448cac2feda82680b8ed65e63dbad370f51297b2a7",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-human01-b-f2defce1",
+      "cell": "business-codex-human01-b-f2defce1",
+      "caseId": "HUMAN01",
+      "datasetId": "public-harness-human01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 5.902,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        462
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        462
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "b4e6b92aec0d4d7014703a50ee0cb15613773e70bdede593470e708e788c550a",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-object01-b-6774c389",
+      "cell": "business-codex-object01-b-6774c389",
+      "caseId": "OBJECT01",
+      "datasetId": "public-harness-object01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 5.098,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        463
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        463
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "e0945a24c6c8a3b5266b1b3590989e70b2721763cd8aae3b6c786c67750fb3db",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-object01-a-96ce72e0",
+      "cell": "business-codex-object01-a-96ce72e0",
+      "caseId": "OBJECT01",
+      "datasetId": "public-harness-object01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 5.305,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        464
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        464
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "672c619b76ad4a7e568f9e52fbf21157229543170885e8a9d4949e56e4dad053",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-human01-b-5dec3264",
+      "cell": "business-codex-human01-b-5dec3264",
+      "caseId": "HUMAN01",
+      "datasetId": "public-harness-human01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 4.978,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        465
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        465
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "9f6f810ca0a90bfbda065b62f3bd90a9e86d6aebbc9e8e181b7cd7b4b4c9b88c",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-object01-b-b0321cdd",
+      "cell": "business-codex-object01-b-b0321cdd",
+      "caseId": "OBJECT01",
+      "datasetId": "public-harness-object01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "B",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 19.443,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "流式协议在网关控制消息处中断",
+      "attemptCount": 1,
+      "confirmedModel": false,
+      "receiptIds": [
+        466
+      ],
+      "knownTokens": 0,
+      "unknownReceiptIds": [
+        466
+      ],
+      "storyboardEvidence": null,
+      "sourceSha256": "46371a50d145b8c142584300126130f0f1e6ce4ebe393645920f481ecd3a9087",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    },
+    {
+      "id": "archive-business-codex-object01-a-c8a8b40f",
+      "cell": "business-codex-object01-a-c8a8b40f",
+      "caseId": "OBJECT01",
+      "datasetId": "public-harness-object01",
+      "harness": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "arm": "A",
+      "deadlineSeconds": 240,
+      "elapsedSeconds": 78.965,
+      "firstArtifactSeconds": null,
+      "firstQualifiedSeconds": null,
+      "score": null,
+      "rawScore": null,
+      "dimensions": {},
+      "status": "no_delivery",
+      "interruption": "账本剩余预留不足，后续请求停止",
+      "attemptCount": 9,
+      "confirmedModel": true,
+      "receiptIds": [
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475
+      ],
+      "knownTokens": 208835,
+      "unknownReceiptIds": [],
+      "storyboardEvidence": null,
+      "sourceSha256": "a28343cbae98350d5e699664a792de9b813a0920e97bc75f09af672a4858b0cf",
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 60,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 90,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 120,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 180,
+          "state": "absent",
+          "score": null,
+          "files": null
+        },
+        {
+          "seconds": 240,
+          "state": "absent",
+          "score": null,
+          "files": null
+        }
+      ],
+      "answer": null,
+      "trackingEvidence": null
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "subject_view_activity",
+      "label": "主体、视角和活动",
+      "max": 10
+    },
+    {
+      "id": "ordered_actions",
+      "label": "动作顺序",
+      "max": 25
+    },
+    {
+      "id": "temporal_localisation",
+      "label": "起止时间",
+      "max": 20
+    },
+    {
+      "id": "bbox_track",
+      "label": "逐帧跟踪",
+      "max": 35
+    },
+    {
+      "id": "center_anchors",
+      "label": "位置锚点",
+      "max": 10
+    }
+  ],
+  "wiki": [
+    {
+      "id": "formal-wiki-animal01",
+      "title": "原速动物运动标注的框架实测",
+      "body": "共 13 次真实冷启动，3 次提交获得数值评分。Codex CLI + gpt-6.2-sol 条件 B 得 91.29 分，首次合格在 146.047 秒；Codex CLI + gpt-6.2-sol 条件 A 得 91.38 分，首次合格在 80.64 秒；DeepSeek Harness 条件 B 得 10.00 分",
+      "runIds": [
+        "archive-business-codex-animal01-b-0c48d109",
+        "archive-business-opencode-responses-animal01-b-bc43be48",
+        "archive-business-opencode-responses-animal01-b-614315d1",
+        "archive-business-hermes-responses-animal01-a-ac04578a",
+        "archive-business-codex-animal01-a-174109a0",
+        "archive-business-claude-animal01-a-1ff4f4c9",
+        "archive-business-dsh-responses-animal01-a-964ec15f",
+        "archive-business-codex-animal01-a-253a6ed6",
+        "archive-business-claude-animal01-a-9ccc7613",
+        "archive-business-opencode-responses-animal01-a-6e2f6bb2",
+        "archive-business-dsh-responses-animal01-b-0a0422cb",
+        "archive-business-hermes-responses-animal01-b-1ffcf093",
+        "archive-business-claude-animal01-b-338ecc46"
+      ],
+      "datasetIds": [
+        "public-harness-animal01"
+      ]
+    },
+    {
+      "id": "formal-wiki-human01",
+      "title": "原速人物运动标注的框架实测",
+      "body": "共 3 次真实冷启动，1 次提交获得数值评分。Codex CLI + gpt-6.2-sol 条件 A 得 89.28 分，首次合格在 196.557 秒。现有可评分样本只覆盖一个搭配，尚无法给其他框架排位。",
+      "runIds": [
+        "archive-business-codex-human01-a-5a628376",
+        "archive-business-codex-human01-b-f2defce1",
+        "archive-business-codex-human01-b-5dec3264"
+      ],
+      "datasetIds": [
+        "public-harness-human01"
+      ]
+    },
+    {
+      "id": "formal-wiki-object01",
+      "title": "原速物体运动标注的框架实测",
+      "body": "共 5 次真实冷启动，0 次提交获得数值评分。目前可见证据尚不能确定这项业务的首选框架。",
+      "runIds": [
+        "archive-business-codex-object01-a-b7bd6b3e",
+        "archive-business-codex-object01-b-6774c389",
+        "archive-business-codex-object01-a-96ce72e0",
+        "archive-business-codex-object01-b-b0321cdd",
+        "archive-business-codex-object01-a-c8a8b40f"
+      ],
+      "datasetIds": [
+        "public-harness-object01"
+      ]
+    },
+    {
+      "id": "formal-wiki-film26",
+      "title": "整片电影裁剪与分镜的框架实测",
+      "body": "共 5 次真实冷启动，0 次提交获得数值评分。目前可见证据尚不能确定这项业务的首选框架。",
+      "runIds": [
+        "archive-business-codex-film26-a-7a69c11a",
+        "archive-business-dsh-responses-film26-a-8e8bbe45",
+        "archive-business-claude-film26-a-3e001831",
+        "archive-business-hermes-responses-film26-a-e9a254d4",
+        "archive-business-opencode-responses-film26-a-2d11a7fb"
+      ],
+      "datasetIds": [
+        "public-harness-film26"
+      ]
+    },
+    {
+      "id": "formal-wiki-ad27",
+      "title": "整支公益广告分镜的框架实测",
+      "body": "共 1 次真实冷启动，0 次提交获得数值评分。目前可见证据尚不能确定这项业务的首选框架。",
+      "runIds": [
+        "archive-business-codex-ad27-a-321d2db4"
+      ],
+      "datasetIds": [
+        "public-harness-ad27"
+      ]
+    },
+    {
+      "id": "formal-wiki-codex",
+      "title": "Codex CLI 的原片交付记录",
+      "body": "整支公益广告分镜尚未得到完整可评分的答卷。这次已捕获成片和 27 个 JPG 文件；镜头清单缺交，无法逐镜验证。已记录的情况包括部分调用未获得可确认的模型回执。原速动物运动标注交付了可评分文件，B 组 91.29 分、A 组 91.38 分。同题已交付的答卷在主体、视角和活动、位置锚点上均得满分。按各项满分折算，起止时间得分比例最低。整片电影裁剪与分镜尚未得到完整可评分的答卷。已记录的情况包括流式协议在网关控制消息处中断。原速人物运动标注交付了可评分文件，A 组 89.28 分。同题已交付的答卷在动作顺序、位置锚点上均得满分。按各项满分折算，主体、视角和活动得分比例最低。原速物体运动标注尚未得到完整可评分的答卷。已记录的情况包括流式协议在网关控制消息处中断、账本剩余预留不足，后续请求停止。",
+      "runIds": [
+        "archive-business-codex-animal01-b-0c48d109",
+        "archive-business-codex-film26-a-7a69c11a",
+        "archive-business-codex-animal01-a-174109a0",
+        "archive-business-codex-animal01-a-253a6ed6",
+        "archive-business-codex-ad27-a-321d2db4",
+        "archive-business-codex-human01-a-5a628376",
+        "archive-business-codex-object01-a-b7bd6b3e",
+        "archive-business-codex-human01-b-f2defce1",
+        "archive-business-codex-object01-b-6774c389",
+        "archive-business-codex-object01-a-96ce72e0",
+        "archive-business-codex-human01-b-5dec3264",
+        "archive-business-codex-object01-b-b0321cdd",
+        "archive-business-codex-object01-a-c8a8b40f"
+      ],
+      "datasetIds": [
+        "public-harness-animal01",
+        "public-harness-film26",
+        "public-harness-ad27",
+        "public-harness-human01",
+        "public-harness-object01"
+      ]
+    },
+    {
+      "id": "formal-wiki-claude",
+      "title": "Claude Code 的原片交付记录",
+      "body": "原速动物运动标注有 2 次跑到 240 秒仍缺完整交付。已记录的情况包括部分调用未获得可确认的模型回执。整片电影裁剪与分镜有 1 次跑到 240 秒仍缺完整交付。尚没有可以用来比较业务质量的数值成绩。",
+      "runIds": [
+        "archive-business-claude-animal01-a-1ff4f4c9",
+        "archive-business-claude-film26-a-3e001831",
+        "archive-business-claude-animal01-a-9ccc7613",
+        "archive-business-claude-animal01-b-338ecc46"
+      ],
+      "datasetIds": [
+        "public-harness-animal01",
+        "public-harness-film26"
+      ]
+    },
+    {
+      "id": "formal-wiki-hermes",
+      "title": "Hermes 的原片交付记录",
+      "body": "原速动物运动标注有 1 次跑到 240 秒仍缺完整交付。已记录的情况包括账本剩余预留不足，后续请求停止。整片电影裁剪与分镜有 1 次跑到 240 秒仍缺完整交付。尚没有可以用来比较业务质量的数值成绩。",
+      "runIds": [
+        "archive-business-hermes-responses-animal01-a-ac04578a",
+        "archive-business-hermes-responses-film26-a-e9a254d4",
+        "archive-business-hermes-responses-animal01-b-1ffcf093"
+      ],
+      "datasetIds": [
+        "public-harness-animal01",
+        "public-harness-film26"
+      ]
+    },
+    {
+      "id": "formal-wiki-opencode",
+      "title": "OpenCode 的原片交付记录",
+      "body": "原速动物运动标注有 1 次跑到 240 秒仍缺完整交付。已记录的情况包括框架并发请求在本次代理处提前结束、上游传输中断，未收到完整回执。整片电影裁剪与分镜有 1 次跑到 240 秒仍缺完整交付。这次已捕获成片和 0 个 JPG 文件；镜头清单缺交，无法逐镜验证。尚没有可以用来比较业务质量的数值成绩。",
+      "runIds": [
+        "archive-business-opencode-responses-animal01-b-bc43be48",
+        "archive-business-opencode-responses-animal01-b-614315d1",
+        "archive-business-opencode-responses-animal01-a-6e2f6bb2",
+        "archive-business-opencode-responses-film26-a-2d11a7fb"
+      ],
+      "datasetIds": [
+        "public-harness-animal01",
+        "public-harness-film26"
+      ]
+    },
+    {
+      "id": "formal-wiki-dsh",
+      "title": "DeepSeek Harness 的原片交付记录",
+      "body": "原速动物运动标注交付了可评分文件，B 组 10.00 分。同题已交付的答卷在主体、视角和活动上均得满分。按各项满分折算，动作顺序、起止时间、逐帧跟踪、位置锚点得分比例最低。已交付的答卷均没有给出有效定位框。整片电影裁剪与分镜尚未得到完整可评分的答卷。已记录的情况包括请求内容格式未通过协议校验。",
+      "runIds": [
+        "archive-business-dsh-responses-film26-a-8e8bbe45",
+        "archive-business-dsh-responses-animal01-a-964ec15f",
+        "archive-business-dsh-responses-animal01-b-0a0422cb"
+      ],
+      "datasetIds": [
+        "public-harness-film26",
+        "public-harness-animal01"
+      ]
+    }
+  ]
+}
