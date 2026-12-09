@@ -28,7 +28,20 @@ function sequence(value) {
   return text.split(/\s*(?:→|->|、|,|>)\s*/u).map(normalize);
 }
 
+// Object property order carries no meaning in JSON. Array positions and value types do.
+function sameJson(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(k => Object.hasOwn(b,k) && sameJson(a[k],b[k]));
+}
+
 export function scoreTeamAnswer(rule, expected, output) {
+  if (rule === 'json') {
+    const reference = JSON.parse(expected);
+    try { return sameJson(reference,JSON.parse(output)) ? 100 : 0; }
+    catch { return 0; }
+  }
   if (rule === 'ocr-text') {
     const visibleText = (value) => normalize(value).replace(/\s/gu, '');
     return visibleText(output) === visibleText(expected) ? 100 : 0;

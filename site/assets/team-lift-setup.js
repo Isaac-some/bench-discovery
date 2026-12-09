@@ -190,6 +190,7 @@ async function showProject(root, u, p, runs, search) {
   const dataset = datasets.find(d => d.id === p.datasetId && d.version === p.datasetVersion);
   const registered = allModels.filter(m => m.enabled && !m.builtin && m.modelId === p.model);
   const localArm = dataset && !Object.keys(dataset.attachmentCounts || {}).length && !u.publicDemo && registered.some(m => m.openCode) && /^(?:OpenCode|OpenCode 1\.19\.6)$/i.test(p.harness) && p.session === 'fresh';
+  const memoryTools = p.session === 'persistent' ? await import('./team-lift-memory.js') : null;
   const refs = p.bindings || [];
   const baselineIds = new Set(refs.filter(b => b.role === 'baseline').map(b => b.runId));
   const shared = list.projects.filter(other => other.id !== p.id && other.bindings?.some(b => b.role === 'baseline' && baselineIds.has(b.runId)));
@@ -218,23 +219,58 @@ async function showProject(root, u, p, runs, search) {
     (p.notes ? '<p>' + u.esc(p.notes) + '</p>' : '') +
     '<div class="row wrap"><a class="text-link" href="#/tasks/lift?' + u.esc(new URLSearchParams({from:p.id}).toString()) +
     '">复用配置建立新对照</a><a class="text-link" href="#/tasks/lift">查看所有项目</a></div></section>' +
-    '<section class="panel pad stack"><h2>执行与绑定</h2><div class="control-grid">' + stage('baseline') + stage('variant') + '</div>' +
+    '<section class="panel pad stack"><h2>执行与绑定</h2><div><button type="button" class="secondary" data-input-bundle>下载冻结工单与附件</button>' +
+    '<p class="subtle">裸模型和框架共用一份 ZIP，内含题面、作答格式、原始素材及可回传的空白答卷。</p>' +
+    '<p class="error" data-bundle-error role="alert"></p></div><div class="control-grid">' + stage('baseline') + stage('variant') + '</div>' +
     bindings +
     (shared.length ? '<p>使用同一裸模型任务的对照 · ' + shared.map(other => '<a class="text-link" href="' + u.esc(projectPath(other.id)) + '">' +
       u.esc(other.name) + '</a>').join(' · ') + '</p>' : '') +
-    '<form class="stack" data-bind><div class="control-grid"><label class="field">配对批次<input name="batch" maxlength="64" value="1" required></label>' +
+    '<form class="stack" data-bind data-task><div class="control-grid"><label class="field">配对批次<input name="batch" maxlength="64" value="1" required></label>' +
     '<label class="field">本次绑定<select name="role">' + options(u,Object.entries(roleLabels)) + '</select></label>' +
     '<label class="field">已结束的任务<select name="runId" required>' + runOptions(u,runs,p) + '</select></label></div>' +
+    (memoryTools?.memoryEvidenceFields(p) || '') +
     '<details><summary>登记本次运行实耗（选填）</summary><div class="control-grid">' +
     numberField('costUsd','已结算的总费用（美元）') + '<label class="field">费用来源<input name="costSource" placeholder="账单或回执编号"></label></div></details>' +
     '<div><button class="secondary" type="submit">绑定真实任务</button></div><p class="error" role="alert"></p></form></section>' +
     '<div data-lift-results></div>';
+  const download = root.querySelector('[data-input-bundle]');
+  const downloadError = root.querySelector('[data-bundle-error]');
+  download.onclick = async () => {
+    download.disabled = true;
+    download.textContent = '正在核对并打包…';
+    downloadError.textContent = '';
+    try {
+      const { frozenInputBundle } = await import('./team-lift-bundle.js');
+      const datasetPath = '/api/team/datasets/' + encodeURIComponent(p.datasetId);
+      const full = await u.api(datasetPath);
+      const zip = await frozenInputBundle(p,full,async id => {
+        const path = datasetPath + '/assets/' + encodeURIComponent(id);
+        if (u.publicDemo) return u.api(path);
+        const response = await fetch(path,{redirect:'error'});
+        if (!response.ok) throw Error('附件读取失败。');
+        return response.blob();
+      });
+      if (!root.isConnected) return;
+      const link = document.createElement('a'), url = URL.createObjectURL(zip);
+      link.href = url;
+      link.download = 'BENCH-' + p.datasetId + '-' + p.datasetVersion + '.zip';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+    } catch (err) { downloadError.textContent = err.message; }
+    finally { download.disabled = false; download.textContent = '下载冻结工单与附件'; }
+  };
   const form = root.querySelector('[data-bind]');
   const f = formInputs(form);
+  function showMemoryFields() {
+    const panel = form.querySelector('[data-memory-evidence]');
+    if (panel) panel.hidden = panel.disabled = form.elements.role.value !== 'variant';
+  }
+  form.elements.role.onchange = showMemoryFields;
   function updateRole() {
     const hasBase = refs.some(b => b.batch === f.text('batch') && b.role === 'baseline');
     form.elements.role.querySelector('[value=variant]').disabled = !hasBase;
     form.elements.role.value = hasBase ? 'variant' : 'baseline';
+    showMemoryFields();
   }
   form.elements.batch.oninput = updateRole;
   updateRole();
@@ -243,6 +279,7 @@ async function showProject(root, u, p, runs, search) {
     if ([...form.elements.runId.options].some(o => o.value === requested)) form.elements.runId.value = requested;
     if ([...form.elements.role.options].some(o => !o.disabled && o.value === search.get('role'))) form.elements.role.value = search.get('role');
   }
+  showMemoryFields();
   form.onsubmit = async event => {
     event.preventDefault();
     const button = form.querySelector('button'), error = form.querySelector('[role=alert]');
@@ -252,10 +289,15 @@ async function showProject(root, u, p, runs, search) {
     button.disabled = true;
     error.textContent = '';
     try {
+      const memory = data.role === 'variant' && memoryTools?.readMemoryEvidence(form);
+      if (memory) data.memoryEvidence = memory;
       await u.api(apiPath + '/' + encodeURIComponent(p.id) + '/results',post(data));
       await mountLiftSetup(root, u, new URLSearchParams({project:p.id}));
     } catch (err) { error.textContent = err.message; button.disabled = false; }
   };
   const { mountLiftResults } = await import('./team-lift-results.js');
-  mountLiftResults(root.querySelector('[data-lift-results]'),u,p);
+  const coldProjects = memoryTools ? await Promise.all(shared.filter(other => other.session === 'fresh' && other.model === p.model &&
+    other.harness === p.harness && other.datasetId === p.datasetId && other.datasetVersion === p.datasetVersion)
+    .map(other => u.api(apiPath + '/' + encodeURIComponent(other.id)).catch(() => null))) : [];
+  mountLiftResults(root.querySelector('[data-lift-results]'),u,p,coldProjects.filter(Boolean));
 }

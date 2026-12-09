@@ -570,7 +570,7 @@ async function detail(root, u, id, search) {
                   (r.archived && i.rawOutput !== undefined && i.rawOutput !== i.output
                     ? '<p class="archive-graded">用于判分的答案 <strong>' + esc(i.output || '未提取到答案') + '</strong></p>' : '') +
                   '<small class="muted">' +
-                  esc(({ exact:'文本匹配', choice:'选项匹配', numeric:'数值匹配', sequence:'顺序匹配' })[i.rule] || i.rule) +
+                  esc(({ exact:'文本匹配', choice:'选项匹配', numeric:'数值匹配', sequence:'顺序匹配', json:'结构化 JSON 匹配' })[i.rule] || i.rule) +
                   ' · ' +
                   (i.durationMs == null ? '未记录耗时' : i.durationMs + ' ms') +
                   '</small></div></details>'

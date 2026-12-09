@@ -1,3 +1,4 @@
+import {bindMemoryEvidence} from './team-lift-memory.js';
 // Both team and static workspaces freeze one dataset version and one base model.
 function requireValue(ok, message) {
   if (!ok) throw Error(message);
@@ -55,7 +56,7 @@ function execution(run) {
     return {model:run.harnessModel,harness:run.harness,bare:false,source:'archive'};
   if (run.source==='direct') {
     const runner=run.model?.controlSettings?.runner;
-    return {model:run.model?.modelId,harness:runner || '团队执行器 v1',bare:['团队执行器 v1','浏览器执行器 v1'].includes(runner),source:'direct'};
+    return {model:run.model?.modelId,harness:runner || '',bare:['团队执行器 v1','浏览器执行器 v1'].includes(runner),source:'direct'};
   }
   if (run.source==='external') {
     const setup=run.model?.externalSetup;
@@ -95,7 +96,7 @@ function runUnits(plan,run,identity) {
     return {sampleId:item.sampleId,score,verified,input:item.sentInput??null,rule:item.rule??null,frameKey:JSON.stringify(item.frameDigests || []),tokens:finite(tokens)?tokens:null};
   });
 }
-export function attachLiftRun(project, meta, run) {
+export function attachLiftRun(project, meta, run, memoryControlsSha256=null) {
   requireValue(run && run.id===meta.runId && ['completed','partial','failed','cancelled'].includes(run.status),'请选择已结束的真实任务');
   const role=meta.role,batch=field(meta.batch,'批次',80);
   requireValue(['baseline','variant'].includes(role),'对照条件无效');
@@ -108,6 +109,13 @@ export function attachLiftRun(project, meta, run) {
   const id=execution(run);
   requireValue(id.model===project.model,'运行模型与冻结的确切模型 ID 不符');
   requireValue(role==='baseline'?id.bare:!id.bare && sameRunner(id.harness,project.harness),'运行框架与该条件不符');
+  const setup=run.model?.externalSetup;
+  const declaredInput=id.source==='external' ? {prompt:setup.prompt,input:setup.input} : null;
+  if (base?.declaredInput && declaredInput)
+    requireValue(base.declaredInput.prompt===declaredInput.prompt && base.declaredInput.input===declaredInput.input,
+      '两次外部回传登记的任务提示词或输入处理不同');
+  if (base && run.controlPlan?.baselineRunId)
+    requireValue(run.controlPlan.baselineRunId===base.runId,'该变体登记的基线任务与本批次基线不同');
   const units=runUnits(project,run,id);
   requireValue(units.length===project.sampleIds.length && new Set(units.map(u=>u.sampleId)).size===units.length &&
     units.every(u=>project.sampleIds.includes(u.sampleId)),'运行未覆盖同一组题目');
@@ -121,19 +129,32 @@ export function attachLiftRun(project, meta, run) {
   const cost=meta.costUsd??null;
   requireValue(cost===null || finite(cost)&&cost>=0,'费用须为非负美元数');
   const source=cost===null ? null : field(meta.costSource,'费用依据',400);
-  const elapsed=run.elapsedSeconds!=null ? run.elapsedSeconds*1000 : run.durationMs;
+  // Imported outputs have no elapsed measurement; SQLite's per-run total coalesces missing item timings to zero.
+  const timedItems=run.items?.length && run.items.every(item=>finite(item.durationMs));
+  const elapsed=finite(run.elapsedSeconds) ? run.elapsedSeconds*1000 :
+    id.source==='external' && !timedItems ? null : run.durationMs;
   const session=role==='baseline'?'fresh':project.session;
   const claimed=run.model?.externalSetup?.settings?.session;
   if(claimed) requireValue(claimed===session,'回传的会话条件与冻结约定不符');
   if(id.source==='direct' || id.source==='archive')
     requireValue(session==='fresh','该运行采用独立冷启动，无法作为持久会话证据');
-  const binding={role,batch,runId:run.id,model:id.model,harness:id.harness,session,
-    sessionEvidence:id.source==='external'?'declared':'recorded',source:id.source,controls:controlRecord(run,id),
+  const memoryEvidence=bindMemoryEvidence(project,{role,batch,session,runId:run.id,source:id.source,claimedSession:claimed},meta.memoryEvidence);
+  const binding={role,batch,runId:run.id,model:id.model,harness:id.harness,session,memoryControlsSha256,
+    ...(declaredInput ? {declaredInput} : {}),...(memoryEvidence ? {memoryEvidence} : {}),
+    sessionEvidence:id.source==='external'?(claimed?'declared':'unreported'):'recorded',source:id.source,controls:controlRecord(run,id),
     verified:units.every(u=>u.verified) && session!=='persistent',units,elapsedMs:finite(elapsed)?elapsed:null,
+    timingEvidence:finite(elapsed)?'observed':'unknown',
     costUsd:cost,costSource:source,costEvidence:cost===null?'unknown':'declared'};
   return {...project,bindings:[...bindings,binding]};
 }
+// Older imports stored the SQLite aggregation's zero without an underlying time measurement.
+export function restoreLiftProject(project) {
+  if(!project?.bindings?.some(b=>b.source==='external' && b.elapsedMs===0 && !b.timingEvidence)) return project;
+  return {...project,bindings:project.bindings.map(b=>
+    b.source==='external' && b.elapsedMs===0 && !b.timingEvidence ? {...b,elapsedMs:null,timingEvidence:'unknown'} : b)};
+}
 export function compareLift(project) {
+  project=restoreLiftProject(project);
   const counts={corrected:0,regressed:0,bothCorrect:0,bothWrong:0,unjudged:0};
   const bindings=project.bindings||[], batches=[...new Set(bindings.map(b=>b.batch))],items=[];
   let verifiedPaired=0,verifiedNet=0;

@@ -1,6 +1,6 @@
 const endpoint = '/api/team/datasets';
 const styles = new URL('./team-dataset.css', import.meta.url).href;
-const ruleLabels = { exact: '文本匹配', choice: '选项匹配', numeric: '数值匹配', sequence: '顺序匹配' };
+const ruleLabels = { exact: '文本匹配', choice: '选项匹配', numeric: '数值匹配', sequence: '顺序匹配', json: '结构化 JSON 匹配' };
 const pageSize = 20;
 const number = (n) => Number(n).toLocaleString('zh-CN');
 const when = (t) =>

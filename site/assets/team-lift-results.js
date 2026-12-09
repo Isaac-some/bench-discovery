@@ -1,3 +1,5 @@
+import { memoryEvidenceLines, memoryObservations } from './team-lift-memory.js';
+import { baselinePanel } from './team-lift-baseline.js';
 import { modelLiftScenario } from './team-lift-core.js';
 
 const groups = {
@@ -47,7 +49,33 @@ function sources(project, u) {
     '</tbody></table></div>';
 }
 
-export function mountLiftResults(root, u, project) {
+function memoryPanel(project, coldProjects, u) {
+  if (project.session !== 'persistent') return '';
+  const variants=(project.bindings || []).filter(b=>b.role==='variant');
+  const comparisons=memoryObservations(project,coldProjects);
+  const link = (runId,label) => '<a class="text-link" href="' + taskUrl(runId) + '">' + label + '</a>';
+  const logs=variants.map(b=>'<details><summary>批次 '+u.esc(b.batch)+' · '+
+    u.esc(memoryEvidenceLines(b,project.id)[0])+'</summary><p>'+link(b.runId,'打开框架任务')+'</p><ul>'+
+    memoryEvidenceLines(b,project.id).slice(1).map(line=>'<li>'+u.esc(line)+'</li>').join('')+'</ul></details>').join('');
+  const score=n=>Number.isFinite(n)?fmt(n):'未判分';
+  const pairs=comparisons.map(row=>{
+    const numbers=row.reason ? '<p>冷暖差值暂缺 · '+u.esc(row.reason)+'。</p>' :
+      '<p>在两端有分的 '+fmt(row.paired)+' 项中，改善 '+fmt(row.corrected)+' 项，回退 '+fmt(row.regressed)+
+      ' 项。达标率观察差值 '+points(row.net)+'。</p>';
+    const rows=row.items.map(i=>'<tr><td>'+u.esc(i.sampleId)+'</td><td>'+score(i.before)+'</td><td>'+score(i.after)+'</td></tr>').join('');
+    return '<div class="control-summary stack"><strong>批次 '+u.esc(row.batch)+' · '+u.esc(row.coldName)+'</strong>'+
+      '<p>同一裸模型任务 · '+link(row.baselineId,'查看基线')+'　'+link(row.coldRunId,'查看冷启动任务')+'　'+
+      link(row.warmRunId,'查看加载记忆任务')+'</p>'+numbers+'<details><summary>逐题查看冷暖得分 · '+fmt(row.paired)+' / '+fmt(row.items.length)+
+      ' 项有双侧分数</summary><div class="table-wrap"><table class="data-table"><thead><tr><th>题号</th><th>冷启动</th><th>加载记忆</th></tr></thead><tbody>'+
+      rows+'</tbody></table></div></details></div>';
+  }).join('');
+  return '<section class="panel pad stack"><h2>原生记忆证据</h2><p>本项目计划在新会话加载项目记忆。下列记录编号来自执行者，平台未独立核验事件内容。</p>'+
+    (logs || '<p class="subtle">尚未绑定记忆框架任务。</p>')+
+    '<h3>同框架冷启动与加载记忆</h3>'+
+    (pairs || '<p>等待同模型、同框架、同一题集版本及达标线的冷启动项目。两个项目还需在同批次复用同一裸模型任务。</p>')+'</section>';
+}
+
+export function mountLiftResults(root, u, project, coldProjects = []) {
   const comparison = project.comparison;
   const items = comparison?.items || [];
   const counts = comparison?.counts || {};
@@ -61,8 +89,8 @@ export function mountLiftResults(root, u, project) {
   const segmentTotal = all.reduce((s,k) => s + count(k), 0);
   const bars = segmentTotal ? '<div class="lift-bar" aria-hidden="true">' + all.filter(k => count(k)).map(k =>
     '<span style="width:' + (count(k)/segmentTotal*100) + '%;background-color:' + groups[k][2] + '"></span>').join('') + '</div>' : '';
-  root.innerHTML = '<section class="panel pad stack" aria-label="对照结果"><div class="panel-head"><h2>对照结果</h2><button type="button" class="secondary" data-lift-back>返回冻结配置</button></div>' +
-    (paired ? '<div class="control-summary"><strong>净提升 ' + points(comparison.netLift) + '</strong><p>在两侧都已判分的 ' + fmt(paired) +
+  root.innerHTML = baselinePanel(project,u) + '<section class="panel pad stack" aria-label="对照结果"><div class="panel-head"><h2>对照结果</h2><button type="button" class="secondary" data-lift-back>返回冻结配置</button></div>' +
+    (paired ? '<div class="control-summary"><strong>框架相对裸模型的净提升 ' + points(comparison.netLift) + '</strong><p>在两侧都已判分的 ' + fmt(paired) +
       ' 项中，框架纠正 ' + count('corrected') + ' 项，同时新增 ' + count('regressed') + ' 项失误。</p></div>' :
       '<div class="control-summary"><strong>等待可配对的判分结果</strong><p>同一批次的裸模型和框架都提交有效分数后，这里会显示净提升。</p></div>') +
     '<p>共 ' + fmt(expected) + ' 个批次内判分项，已配对 ' + fmt(paired) + ' 项。单项得分达到 ' + fmt(project.passScore) +
@@ -73,8 +101,9 @@ export function mountLiftResults(root, u, project) {
       (verified ? ' 项，净提升 ' + points(comparison.verifiedNetLift) + '。' : ' 项。') +
       ' <a class="text-link" href="#/wiki?' + u.esc(new URLSearchParams({id:'lift-'+project.id}).toString()) + '">查看 Wiki 记录</a></p>' : '') +
     '<h3>逐题变化</h3>' + bars + '<div class="actions" role="group" aria-label="按同题结果筛选"><button class="secondary" type="button" data-group="all">全部 ' + items.length + '</button>' +
-    all.map(k => '<button class="secondary" type="button" data-group="' + k + '">' + groups[k][0] + ' ' + count(k) + '</button>').join('') +
+    all.map(k => '<button class="secondary" type="button" data-group="' + k + '" title="' + groups[k][1] + '"><span aria-hidden="true" style="color:' + groups[k][2] + '">●</span> ' + groups[k][0] + ' ' + count(k) + '</button>').join('') +
     '</div><div data-lift-items aria-live="polite"></div></section>' +
+    memoryPanel(project,coldProjects,u) +
     '<section class="panel pad stack"><h2>来源与实耗</h2>' + sources(project,u) + '</section>' +
     '<section class="panel pad stack"><h2>按登记假设试算</h2>' + scenarioView(u,project.scenario) + '</section>';
   root.querySelector('[data-lift-back]').onclick = () => {
@@ -92,7 +121,7 @@ export function mountLiftResults(root, u, project) {
       target.innerHTML = '<p class="subtle">' + (selected === 'all' ? '尚无逐题配对记录。' : '此分类暂无配对记录。') + '</p>';
       return;
     }
-    target.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>批次 / 题号</th><th>裸模型得分</th><th>框架得分</th><th>变化</th><th>执行来源</th></tr></thead><tbody>' +
+    target.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>批次 / 题号</th><th>裸模型得分</th><th>框架得分</th><th>变化</th><th>核验状态</th></tr></thead><tbody>' +
       rows.slice(0,visibleCount).map(i => '<tr><td>' + u.esc(i.batch) + ' / ' + u.esc(i.sampleId) +
         '</td><td>' + (Number.isFinite(i.baselineScore) ? fmt(i.baselineScore) : '未判分') +
         '</td><td>' + (Number.isFinite(i.variantScore) ? fmt(i.variantScore) : '未判分') +

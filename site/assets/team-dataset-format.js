@@ -1,5 +1,5 @@
 // Normalization shared by the team importer and the browser-local workspace.
-const rules = new Set(['exact', 'choice', 'sequence', 'numeric']);
+const rules = new Set(['exact', 'choice', 'sequence', 'numeric', 'json']);
 
 function invalid(message) {
   return Object.assign(new Error(message), { status: 400, statusCode: 400 });
@@ -77,7 +77,8 @@ export function normalizeSamples({ rows, answers, media }, capabilityById) {
       !status || status === 'confirmed' || status === 'gold_user_designated' ? 'confirmed' : 'pending';
     let rule = reference.rule || row.rule;
     if (!rule) {
-      if (Array.isArray(expected) || category === '动作先后测试') rule = 'sequence';
+      if (expected && typeof expected === 'object' && (!Array.isArray(expected) || expected.some(v => v && typeof v === 'object'))) rule = 'json';
+      else if (Array.isArray(expected) || category === '动作先后测试') rule = 'sequence';
       else if (typeof expected === 'number') rule = 'numeric';
       else if (
         Array.isArray(row.options) ||
@@ -87,7 +88,16 @@ export function normalizeSamples({ rows, answers, media }, capabilityById) {
         rule = 'choice';
       else rule = 'exact';
     }
-    if (!rules.has(rule)) throw invalid('评测规则仅支持 exact、choice、numeric 和 sequence');
+    if (!rules.has(rule)) throw invalid('评测规则仅支持 exact、choice、numeric、sequence 和 json');
+    if (rule === 'json') {
+      let value = expected;
+      if (typeof value === 'string') {
+        try { value = JSON.parse(value); }
+        catch { throw invalid('题号 ' + id + ' 的结构化标准答案不是有效 JSON'); }
+      }
+      if (!value || typeof value !== 'object') throw invalid('题号 ' + id + ' 的结构化标准答案须为 JSON 对象或数组');
+      expected = JSON.stringify(value);
+    }
     if (rule === 'sequence' && typeof expected === 'string') {
       if (expected.trim().startsWith('[')) {
         try {

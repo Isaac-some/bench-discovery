@@ -1,6 +1,7 @@
-import { liftPreflight, attachLiftRun, compareLift } from './team-lift-core.js';
+import { memoryConditionsDigest } from './team-lift-memory.js';
+import { liftPreflight, attachLiftRun, compareLift, restoreLiftProject } from './team-lift-core.js';
 
-const detail = project => ({ ...project, comparison: compareLift(project) });
+const detail = project => ({ ...restoreLiftProject(project), comparison: compareLift(project) });
 
 export async function demoLift(url, options, store) {
   const [, , , , id, action] = url.pathname.split('/');
@@ -32,7 +33,8 @@ export async function demoLift(url, options, store) {
   if (method === 'POST' && id && action === 'results') {
     const run = await store.get('runs',body?.runId || '');
     if (!run) throw Error('找不到待登记的运行记录。');
-    const project = await store.updateLiftProject(id,previous => attachLiftRun(previous,body,run));
+    const conditions = await memoryConditionsDigest(run);
+    const project = await store.updateLiftProject(id,previous => attachLiftRun(previous,body,run,conditions));
     return detail(project);
   }
   throw Error('对照项目接口不存在。');
