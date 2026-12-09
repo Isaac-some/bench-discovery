@@ -1,3 +1,4 @@
+import { requirementComposer, axisFields, candidateChoice, updateSelectedCounts } from './team-project-input.js';
 import { pilotComposition, pilotMethods } from './team-pilot-solutions.js';
 // Public pilot measurements and visitor runs retain their own dataset and version boundaries.
 import { capabilityById, capabilityDictionary, categoryCapabilities } from './capability-dictionary.mjs';
@@ -231,17 +232,31 @@ export async function mountPilotAnswers(root, id) {
 export async function mountProjectForm(container, ui) {
   const config = await ui.api('/api/team/inquiries/config');
   const { datasets: choices, capabilities } = config.projectOptions;
-  container.innerHTML = `<form class="panel pad stack"><h2>按项目比较方案</h2>
-    <label class="field">项目名称<input name="title" value="视频运动方向标注" maxlength="200" required></label>
-    <label class="field">任务和验收条件<textarea rows="3" name="needs" maxlength="48000" placeholder="例如：主体运动最低通过率 80%。镜头运动权重 60%。"></textarea></label>
-    <label class="field">需求文档（可选）<input name="document" type="file" accept=".txt,.md,.docx"></label>
-    <div><button type="button" class="secondary" data-draft>从需求提取条件</button><p aria-live="polite" data-draft-status></p></div>
-    <label class="field">复用哪组实测<select name="source">${choices.map((g, i) => '<option value="' + i + '">' + esc(g.name) + ' · ' + esc(g.version.slice(0, 12)) + '</option>').join('')}</select></label>
-    <label><input type="checkbox" name="preset" checked> 采用水平运动试点的门槛与权重</label>
-    <fieldset class="stack"><legend>能力要求</legend><div data-axes></div></fieldset>
-    <div data-hard></div>
-    <fieldset><legend>参与比较的方案</legend><div data-candidates></div></fieldset>
-    <div class="row wrap"><button type="submit" class="primary">生成项目推荐</button><span role="status" aria-live="polite"></span></div></form>`;
+  const composer = requirementComposer({
+    name: 'needs', label: '任务和验收条件', action: '从需求提取条件',
+    placeholder: '描述要交付的结果，以及你会怎样验收。例如：识别视频中的镜头和主体运动，分别计算正确率。',
+  });
+  const sourceOptions = choices.map((group, index) => {
+    const sameName = choices.some((other, i) => index !== i && other.name === group.name);
+    const label = sameName ? group.name + ' · ' + group.version.slice(0, 12) : group.name;
+    return '<option value="' + index + '">' + esc(label) + '</option>';
+  }).join('');
+  container.innerHTML = `<form class="panel pi-form">
+    <header class="pi-heading"><h2>按项目比较方案</h2></header>
+    <div class="pi-layout"><div class="pi-writing">
+      <label class="field pi-title">项目名称<input name="title" value="视频运动方向标注" maxlength="200" required></label>
+      ${composer}<p class="pi-status" aria-live="polite" data-draft-status></p>
+    </div><aside class="pi-evidence"><h3>比较依据</h3>
+      <label class="field">复用哪组实测<select name="source">${sourceOptions}</select></label>
+      <small data-version></small>
+      <label class="pi-preset"><input type="checkbox" name="preset" checked> 采用水平运动试点的门槛与权重</label>
+    </aside></div>
+    <details class="pi-review"><summary><strong>核对评分条件</strong><span data-counts></span></summary>
+      <fieldset><legend>能力要求</legend><div data-axes></div></fieldset>
+      <div data-hard></div>
+      <fieldset><legend>参与比较的方案</legend><div class="pi-pool" data-candidates></div></fieldset>
+    </details>
+    <footer class="pi-footer"><span role="status" aria-live="polite"></span><button type="submit" class="primary">生成项目推荐 <span aria-hidden="true">→</span></button></footer></form>`;
   const form = container.querySelector('form');
   const source = () => choices[Number(form.elements.source.value)];
   let materialFile,
@@ -264,7 +279,31 @@ export async function mountProjectForm(container, ui) {
     if (inputs.reduce((n, m) => n + m.text.length, 0) > 48000) throw Error('需求材料合计最多 48,000 字符。');
     return inputs;
   }
+  // Save overrides against the evidence and proposed value they were edited against.
+  // Re-reading the same brief keeps edits. A new explicit value in the brief takes precedence.
+  const overrides = new Map();
+  function controlState(control) {
+    if (control.type === 'checkbox') return [control.defaultChecked, control.checked];
+    if (control.tagName === 'SELECT') return [control.options[0].value, control.value];
+    return [control.defaultValue, control.value];
+  }
+  let displayedSource;
   function change() {
+    const controls = () => form.querySelectorAll('.pi-review input, .pi-review select');
+    const controlKey = (el) => {
+      const axis = el.closest('[data-axis-key]');
+      if (axis) return JSON.stringify([axis.dataset.axisKey, el.name.replace(/\d+$/, '')]);
+      return el.name + ':' + el.value;
+    };
+    if (displayedSource !== undefined) {
+      const edits = new Map();
+      for (const control of controls()) {
+        const [basis, value] = controlState(control);
+        if (basis !== value) edits.set(controlKey(control), {basis, value});
+      }
+      overrides.set(displayedSource, edits);
+    }
+    displayedSource = form.elements.source.value;
     const g = source();
     const isPilot = g.axes[0].datasetId.startsWith('pilot-');
     form.elements.preset.disabled = !isPilot;
@@ -286,11 +325,11 @@ export async function mountProjectForm(container, ui) {
       .map((a, i) => {
         const proposed = draft?.axes.find((x) => x.capabilityId === a.capabilityId);
         const motion = preset && a.scene !== '待补测';
-        return `<div class="row wrap"><label><input type="checkbox" name="axis" value="${i}" ${!draft?.axes.length || proposed ? 'checked' : ''}> ${esc(a.label)} · ${esc(a.scene)} · ${esc(a.ruleId)}</label>
-        <label>权重 <input type="number" name="weight${i}" min="0" max="100" step="any" placeholder="待确认" value="${proposed?.weight ?? (motion ? (i === 0 ? 60 : 40) : '')}"></label>
-        <label>最低通过率（%） <input type="number" name="gate${i}" min="0" max="100" step="any" value="${proposed?.minPercent ?? (motion ? (i === 0 ? 75 : 65) : '')}"></label>
-        <label>所需水平（%） <input type="number" name="target${i}" min="0" max="100" step="any" value="${proposed?.targetPercent ?? ''}"></label>
-        <label>项目偏好 <select name="priority${i}"><option value="focus">重点</option><option value="ordinary">够用即止</option></select></label></div>`;
+        return axisFields({index: i, key: axisKey(a), name: a.label, context: [a.scene, a.ruleId].join(' · '),
+          checked: !draft?.axes.length || Boolean(proposed),
+          weight: proposed?.weight ?? (motion ? (i === 0 ? 60 : 40) : ''),
+          gate: proposed?.minPercent ?? (motion ? (i === 0 ? 75 : 65) : ''),
+          target: proposed?.targetPercent});
       })
       .join('');
     form.querySelector('[data-hard]').innerHTML = (draft?.hardConditions || [])
@@ -303,32 +342,57 @@ export async function mountProjectForm(container, ui) {
           '（须另核实）</label>',
       )
       .join('');
-    form.querySelector('[data-candidates]').innerHTML = g.candidates
-      .map(
-        (c, i) =>
-          '<label><input type="checkbox" name="candidate" checked value="' +
-          i +
-          '"> ' +
-          esc(c.name) +
-          ' · ' +
-          esc(c.version) +
-          (c.uri.startsWith('pilot-solution:') ? ' · ' + esc(pilotMethods[c.name]) : '') +
-          '</label> ',
-      )
-      .join('');
+    form.querySelector('[data-candidates]').innerHTML = g.candidates.map((c, i) =>
+      candidateChoice(c, i, true, c.uri.startsWith('pilot-solution:') ? pilotMethods[c.name] : '')
+    ).join('');
+    form.querySelector('[data-version]').textContent = '实测版本 ' + g.version.slice(0, 12);
+    for (const control of controls()) {
+      const edit = overrides.get(displayedSource)?.get(controlKey(control));
+      if (edit && edit.basis === controlState(control)[0]) {
+        if (control.type === 'checkbox') control.checked = edit.value;
+        else control.value = edit.value;
+      }
+    }
+    updateSelectedCounts(form);
   }
   const draftStatus = form.querySelector('[data-draft-status]');
+  const extract = form.querySelector('[data-extract]');
+  extract.disabled = true;
   const dirty = () => {
+    extract.disabled = !form.elements.needs.value.trim() && !form.elements.document.files.length;
     hasChanges = true;
     if (form.elements.preset.checked) { form.elements.preset.checked=false; draft=null; change(); }
     draftStatus.textContent = '需求已更新，提取条件后可逐项核对。';
   };
   form.elements.needs.oninput = dirty;
-  form.elements.document.onchange = dirty;
+  const fileList = form.querySelector('[data-files]');
+  function showFile() {
+    const file = form.elements.document.files[0];
+    fileList.hidden = !file;
+    fileList.innerHTML = file ? '<li>' + esc(file.name) + ' <button type="button" data-remove>移除</button></li>' : '';
+    dirty();
+  }
+  form.elements.document.onchange = showFile;
+  fileList.onclick = (event) => {
+    if (!event.target.closest('[data-remove]')) return;
+    form.elements.document.value = '';
+    showFile();
+    form.elements.document.focus();
+  };
+  form.addEventListener('change', () => updateSelectedCounts(form));
+  form.addEventListener('invalid', (event) => {
+    if (event.target.closest('.pi-review')) form.querySelector('.pi-review').open = true;
+  }, true);
   async function applyDraft() {
-    draft = extractProjectDraft(await materials(), capabilities);
+    const originalText = form.elements.needs.value;
+    const originalFile = form.elements.document.files[0];
+    const inputs = await materials();
+    if (form.elements.needs.value !== originalText || form.elements.document.files[0] !== originalFile)
+      throw Error('需求在读取期间发生变化，请重新提取条件。');
+    draft = extractProjectDraft(inputs, capabilities);
     change();
     hasChanges = false;
+    form.querySelector('.pi-review').open = true;
     draftStatus.textContent =
       draft.axes.length || draft.hardConditions.length
         ? '已提取 ' +
@@ -338,7 +402,7 @@ export async function mountProjectForm(container, ui) {
           ' 项硬条件，请核对以下取舍。'
         : '材料中未识别到明确的能力条件，可在下方手动选择。';
   }
-  form.querySelector('[data-draft]').onclick = () =>
+  extract.onclick = () =>
     applyDraft().catch((error) => {
       draftStatus.textContent = error.message;
     });
@@ -352,20 +416,25 @@ export async function mountProjectForm(container, ui) {
     }
     change();
   };
-  form.elements.source.onchange = change;
+  form.elements.source.onchange = () => { change(); form.querySelector('.pi-review').open = true; };
   change();
   form.onsubmit = async (e) => {
     e.preventDefault();
     const submit = form.querySelector('button[type=submit]'),
       status = form.querySelector('[role=status]');
     submit.disabled = true;
+    status.textContent = '';
     try {
       if (hasChanges) await applyDraft();
       const g = source();
       const selectedAxes = [...form.querySelectorAll('[name=axis]:checked')].map((el) => {
         const i = el.value,
           gate = form.elements['gate' + i].value;
-        if (!form.elements['weight'+i].value.trim()) throw Error('请填写「'+axes[i].label+'」的项目权重，或取消该维度。');
+        if (!form.elements['weight' + i].value.trim()) {
+          form.querySelector('.pi-review').open = true;
+          form.elements['weight' + i].focus();
+          throw Error('请填写「' + axes[i].label + '」的项目权重，或取消该维度。');
+        }
         return {
           ...axes[i],
           priority: form.elements['priority' + i].value,

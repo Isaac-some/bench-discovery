@@ -41,7 +41,7 @@
 }
 .team-inquiry small,
 .ti-history small,
-.ti-upload-row [data-file-count] {
+.ti-compose [data-file-count] {
   color: var(--muted);
 }
 .ti-compose h2,
@@ -56,43 +56,11 @@
 .ti-compose textarea {
   min-height: 96px;
 }
-.ti-upload {
-  display: grid;
-  gap: 8px;
-  margin-top: 8px;
-}
-.ti-upload-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  font-size: 13px;
-}
-.ti-file-control {
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-.ti-file-control input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-.ti-file-control span,
 .ti-example button {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: white;
-  padding: 7px 13px;
   font-weight: 600;
-}
-.ti-file-control:focus-within span {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
-}
-.ti-file-control:has(input:disabled) {
-  opacity: 0.55;
-  cursor: wait;
 }
 .ti-example {
   display: flex;
@@ -111,26 +79,7 @@
 .ti-compose a {
   text-underline-offset: 3px;
 }
-.team-inquiry .ti-files {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.ti-files li {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-.ti-files button {
-  border: 0;
-  padding: 4px 7px;
-  border-radius: 4px;
-  color: var(--muted);
-  background: #f3f4f0;
-}
+
 .ti-compose [data-status] {
   font-size: 13px;
 }
@@ -615,4 +564,57 @@
     min-height: 0;
     max-height: 76vh;
   }
+}
+
+/* Shared by the browser prototype and the team workspace. */
+.pi-composer { min-width: 0; background: #fafbf8; border: 1px solid #bfc9b9; border-radius: 14px; padding: 16px; }
+.pi-composer:focus-within { border-color: var(--green); box-shadow: 0 0 0 2px #42633a20; }
+.pi-brief { display: block; font-size: 13px; }
+.pi-composer .pi-brief textarea { display: block; margin: 8px 0 12px; padding: 0; border: 0; border-radius: 0; outline-offset: 3px; background: transparent; min-height: 72px; max-height: 240px; field-sizing: content; font-weight: 400; resize: vertical; line-height: 1.65; }
+.pi-brief textarea::placeholder { color: #697063; }
+.pi-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pi-attach { position: relative; display: inline-flex; max-width: 100%; cursor: pointer; }
+.pi-attach input[type=file] { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; opacity: 0; }
+.pi-attach span, .pi-extract { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.pi-attach span { background: #fff; border: 1px solid var(--line); }
+.pi-attach b { color: var(--green); font-size: 17px; }
+.pi-attach:focus-within span, .pi-review summary:focus-visible { outline: 3px solid #7282b1; outline-offset: 2px; }
+.pi-extract { background: #e4ecdd; border: 1px solid #cad8c1; color: #314c29; }
+.pi-attach:hover span, .pi-extract:hover { border-color: #8fa784; }
+.pi-extract[hidden], .pi-review[hidden], .pi-files[hidden], .pi-status:empty { display: none; }
+.pi-format { display: block; color: var(--muted); margin: 6px 0 0; font-size: 12px; }
+.pi-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
+.pi-files li { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: white; padding: 4px 8px; border-radius: 6px; overflow-wrap: anywhere; font-size: 13px; max-width: 100%; }
+.pi-files button { border: 0; background: none; color: #48603f; text-decoration: underline; flex: none; }
+.pi-status { color: var(--green); margin: 8px 0 0; line-height: 1.5; }
+.pi-review { border-block: 1px solid var(--line); min-width: 0; }
+.pi-review > summary { list-style: none; display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 56px; line-height: 1.4; }
+.pi-review > summary::-webkit-details-marker { display: none; }
+.pi-review > summary > span { margin-inline-start: auto; color: var(--muted); font-size: 12px; }
+.pi-review > summary::after { content: ""; border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 7px; height: 7px; margin: 0 4px 3px; transform: rotate(45deg); }
+.pi-review[open] > summary::after { transform: rotate(225deg); }
+.pi-review fieldset { margin: 4px 0 15px; padding: 0; min-width: 0; border: 0; }
+.pi-review legend { font-size: 13px; font-weight: 650; margin: 0 0 8px; padding: 0; }
+.pi-axis { display: grid; grid-template-columns: minmax(145px, 1fr) minmax(0, 1.7fr); gap: 10px 18px; align-items: center; border-top: 1px solid var(--line); padding: 12px 0; min-width: 0; }
+.pi-axis-title, .pi-choice { display: flex; align-items: flex-start; gap: 9px; min-width: 0; overflow-wrap: anywhere; }
+.pi-axis-title input, .pi-choice input { flex: none; margin: 4px 0 0; }
+.pi-axis-title strong, .pi-choice strong { font-weight: 600; font-size: 14px; }
+.pi-axis-title small, .pi-choice small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.pi-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 8px; }
+.pi-numbers label { min-width: 0; color: var(--muted); font-size: 12px; }
+.pi-numbers input, .pi-numbers select { display: block; margin-top: 4px; font-size: 14px; }
+.pi-pool { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 8px; }
+.pi-choice { border: 1px solid var(--line); border-radius: 8px; padding: 10px; line-height: 1.45; cursor: pointer; }
+.pi-choice:has(:checked) { background: #f5f8f2; border-color: #c6d5bc; }
+.pi-choice small:first-of-type { display: inline; }
+.pi-review { container-type: inline-size; }
+@container (max-width: 660px) {
+  .pi-axis { grid-template-columns: minmax(0,1fr); }
+}
+@container (max-width: 430px) {
+  .pi-numbers { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .pi-attach span, .pi-extract, .pi-numbers input, .pi-numbers select { min-height: 44px; }
+  .pi-form input:not([type=checkbox]), .pi-form textarea, .pi-form select, .pi-brief textarea { font-size: 16px; }
 }
