@@ -2,6 +2,193 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-09",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-09",
+          "observedAt": "2026-12-09T12:48:25.758Z",
+          "comparedOn": "2026-12-08",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-02&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:sarvarbekabdupattoyev/dictator-win",
+              "title": "dictator-win",
+              "publisher": "sarvarbekabdupattoyev",
+              "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+              "description": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
+              "eventAt": "2026-12-03T11:33:09Z",
+              "eventDay": "2026-12-03",
+              "stars": 820,
+              "identity": "github:sarvarbekabdupattoyev/dictator-win",
+              "change": "continuing",
+              "starChange": 1
+            },
+            {
+              "id": "github:synvia-corp/open-higgsfield",
+              "title": "Open-Higgsfield",
+              "publisher": "synvia-corp",
+              "url": "https://github.com/synvia-corp/Open-Higgsfield",
+              "description": "Free, open-source alternative to Higgsfield: AI image, video and audio studio with 240+ models (Seedance, Kling, Veo, FLUX, Wan, MiniMax), AI agent, Ads/Shorts studios, CLI + MCP. Self-host or run on your own GPU. MIT.",
+              "eventAt": "2026-12-04T00:36:38Z",
+              "eventDay": "2026-12-04",
+              "stars": 222,
+              "identity": "github:synvia-corp/open-higgsfield",
+              "change": "continuing",
+              "starChange": 41
+            },
+            {
+              "id": "github:pddamq/reelflow",
+              "title": "ReelFlow",
+              "publisher": "pddamq",
+              "url": "https://github.com/pddamq/ReelFlow",
+              "description": "Official douyin-open-cli GUI & Local AI Short-Video Factory + 11 MCP Tools | 抖音官方 CLI 可视化工作台：抖音/小红书/B站/快手/TikTok/视频号多平台发布、官方提逐字稿、AI 爆款拆解、直播 9:16 高光切片与 Claude/Cursor MCP",
+              "eventAt": "2026-12-04T02:52:50Z",
+              "eventDay": "2026-12-04",
+              "stars": 125,
+              "identity": "github:pddamq/reelflow",
+              "change": "continuing",
+              "starChange": 1
+            },
+            {
+              "id": "github:jinchenma94/jinchenma-ai-video-editing",
+              "title": "jinchenma-ai-video-editing",
+              "publisher": "jinchenma94",
+              "url": "https://github.com/jinchenma94/jinchenma-ai-video-editing",
+              "description": "金尘马 AI 视频剪辑：从中文口播原片到纯字幕或暗黑科技风成片的一条龙 Agent Skill",
+              "eventAt": "2026-12-02T14:33:45Z",
+              "eventDay": "2026-12-02",
+              "stars": 105,
+              "identity": "github:jinchenma94/jinchenma-ai-video-editing",
+              "change": "continuing",
+              "starChange": 4
+            },
+            {
+              "id": "github:chanlyccc/vibefilming",
+              "title": "VibeFilming",
+              "publisher": "chanlyccc",
+              "url": "https://github.com/chanlyccc/VibeFilming",
+              "description": "VibeFilming 2.0 · AI music video director for beat-synced edits and lyric captions. Route shots through Seedance, Blender, Three.js and WebGL, then compose locally with FFmpeg.",
+              "eventAt": "2026-12-06T11:51:33Z",
+              "eventDay": "2026-12-06",
+              "stars": 88,
+              "identity": "github:chanlyccc/vibefilming",
+              "change": "new"
+            },
+            {
+              "id": "github:chanlyccc/automedia-agent",
+              "title": "AutoMedia-Agent",
+              "publisher": "chanlyccc",
+              "url": "https://github.com/chanlyccc/AutoMedia-Agent",
+              "description": "Local-first AI workspace for Xiaohongshu (RedNote) research, content creation, and controlled publishing. 小红书 AI 调研与创作工作台。",
+              "eventAt": "2026-12-06T11:52:52Z",
+              "eventDay": "2026-12-06",
+              "stars": 86,
+              "identity": "github:chanlyccc/automedia-agent",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-09",
+          "observedAt": "2026-12-09T12:48:25.758Z",
+          "comparedOn": "2026-12-08",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-08T12%3A48%3A25.758Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:cz.goodgoods/shop",
+              "project": "",
+              "title": "GoodGoods.cz",
+              "publisher": "cz.goodgoods/shop",
+              "version": "1.5.6",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/cz.goodgoods%2Fshop/versions/1.5.6",
+              "description": "Czech e-shop: search the GoodGoods.cz catalogue, build a basket, choose shipping and place an order.",
+              "eventAt": "2026-12-09T12:47:14.244827Z",
+              "eventDay": "2026-12-09",
+              "identity": "mcp-registry:cz.goodgoods/shop",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.prettypdfprinter/pretty-pdf",
+              "project": "",
+              "title": "Pretty PDF",
+              "publisher": "com.prettypdfprinter/pretty-pdf",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.prettypdfprinter%2Fpretty-pdf/versions/1.0.0",
+              "description": "Render Markdown, HTML, Word and Excel into PDFs in your company's own design.",
+              "eventAt": "2026-12-09T12:45:33.204188Z",
+              "eventDay": "2026-12-09",
+              "identity": "mcp-registry:com.prettypdfprinter/pretty-pdf",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:fun.trnch/trnch-elysium",
+              "project": "github:trnchlabs/trnch-mcp",
+              "title": "Trnch Elysium",
+              "publisher": "fun.trnch/trnch-elysium",
+              "version": "1.2.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/fun.trnch%2Ftrnch-elysium/versions/1.2.0",
+              "description": "Swap on Elysium from AI agents: best of 5 routers, token facts, wallet scan. Non-custodial.",
+              "eventAt": "2026-12-09T12:43:19.915618Z",
+              "eventDay": "2026-12-09",
+              "identity": "github:trnchlabs/trnch-mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.wscommander/docs",
+              "project": "github:wsagency/wscommander",
+              "title": "WS Commander Docs",
+              "publisher": "com.wscommander/docs",
+              "version": "1.0.17",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.wscommander%2Fdocs/versions/1.0.17",
+              "description": "Search WS Commander docs, Apple Silicon benchmarks, release SHA-256, and wsc mcp setup guides.",
+              "eventAt": "2026-12-09T12:40:30.346993Z",
+              "eventDay": "2026-12-09",
+              "identity": "github:wsagency/wscommander",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.thecharterdesk/yacht-charter",
+              "project": "",
+              "title": "The Charter Desk",
+              "publisher": "com.thecharterdesk/yacht-charter",
+              "version": "1.0.19",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.thecharterdesk%2Fyacht-charter/versions/1.0.19",
+              "description": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes.",
+              "eventAt": "2026-12-09T12:40:09.395834Z",
+              "eventDay": "2026-12-09",
+              "identity": "mcp-registry:com.thecharterdesk/yacht-charter",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.pokobot/reminders",
+              "project": "",
+              "title": "Pokobot Reminders",
+              "publisher": "com.pokobot/reminders",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.pokobot%2Freminders/versions/1.0.0",
+              "description": "Set, list and cancel reminders that arrive on your WhatsApp, once or on repeat.",
+              "eventAt": "2026-12-09T12:38:06.930099Z",
+              "eventDay": "2026-12-09",
+              "identity": "mcp-registry:com.pokobot/reminders",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "sources": [
         {
