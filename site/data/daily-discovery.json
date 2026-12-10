@@ -2,6 +2,193 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-10",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-10",
+          "observedAt": "2026-12-10T15:24:47.474Z",
+          "comparedOn": "2026-12-09",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-03&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:misakago/langcore-live2d-studio",
+              "title": "langcore-live2d-studio",
+              "publisher": "Misakago",
+              "url": "https://github.com/Misakago/langcore-live2d-studio",
+              "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+              "eventAt": "2026-12-09T12:17:22Z",
+              "eventDay": "2026-12-09",
+              "stars": 1313,
+              "identity": "github:misakago/langcore-live2d-studio",
+              "change": "new"
+            },
+            {
+              "id": "github:synvia-corp/open-higgsfield",
+              "title": "Open-Higgsfield",
+              "publisher": "synvia-corp",
+              "url": "https://github.com/synvia-corp/Open-Higgsfield",
+              "description": "Free, open-source alternative to Higgsfield: AI image, video and audio studio with 240+ models (Seedance, Kling, Veo, FLUX, Wan, MiniMax), AI agent, Ads/Shorts studios, CLI + MCP. Self-host or run on your own GPU. MIT.",
+              "eventAt": "2026-12-04T00:36:38Z",
+              "eventDay": "2026-12-04",
+              "stars": 253,
+              "identity": "github:synvia-corp/open-higgsfield",
+              "change": "continuing",
+              "starChange": 31
+            },
+            {
+              "id": "github:pddamq/reelflow",
+              "title": "ReelFlow",
+              "publisher": "pddamq",
+              "url": "https://github.com/pddamq/ReelFlow",
+              "description": "Official douyin-open-cli GUI & Local AI Short-Video Factory + 11 MCP Tools | 抖音官方 CLI 可视化工作台：抖音/小红书/B站/快手/TikTok/视频号多平台发布、官方提逐字稿、AI 爆款拆解、直播 9:16 高光切片与 Claude/Cursor MCP",
+              "eventAt": "2026-12-04T02:52:50Z",
+              "eventDay": "2026-12-04",
+              "stars": 128,
+              "identity": "github:pddamq/reelflow",
+              "change": "continuing",
+              "starChange": 3
+            },
+            {
+              "id": "github:danielsyn/safeai",
+              "title": "SAFEAI",
+              "publisher": "DanielSYN",
+              "url": "https://github.com/DanielSYN/SAFEAI",
+              "description": "AI agent that audits your own web apps and APIs from an external attacker's perspective: recon, vuln discovery and a prioritized fix report.",
+              "eventAt": "2026-12-03T17:54:20Z",
+              "eventDay": "2026-12-04",
+              "stars": 123,
+              "identity": "github:danielsyn/safeai",
+              "change": "new"
+            },
+            {
+              "id": "github:chanlyccc/vibefilming",
+              "title": "VibeFilming",
+              "publisher": "chanlyccc",
+              "url": "https://github.com/chanlyccc/VibeFilming",
+              "description": "VibeFilming 2.0 · AI music video director for beat-synced edits and lyric captions. Route shots through Seedance, Blender, Three.js and WebGL, then compose locally with FFmpeg.",
+              "eventAt": "2026-12-06T11:51:33Z",
+              "eventDay": "2026-12-06",
+              "stars": 121,
+              "identity": "github:chanlyccc/vibefilming",
+              "change": "continuing",
+              "starChange": 33
+            },
+            {
+              "id": "github:chanlyccc/automedia-agent",
+              "title": "AutoMedia-Agent",
+              "publisher": "chanlyccc",
+              "url": "https://github.com/chanlyccc/AutoMedia-Agent",
+              "description": "Local-first AI workspace for Xiaohongshu (RedNote) research, content creation, and controlled publishing. 小红书 AI 调研与创作工作台。",
+              "eventAt": "2026-12-06T11:52:52Z",
+              "eventDay": "2026-12-06",
+              "stars": 120,
+              "identity": "github:chanlyccc/automedia-agent",
+              "change": "continuing",
+              "starChange": 34
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-10",
+          "observedAt": "2026-12-10T15:24:47.474Z",
+          "comparedOn": "2026-12-09",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-09T15%3A24%3A47.474Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:com.ckellysearchgroup/agent-services",
+              "project": "",
+              "title": "CKG Agent Services",
+              "publisher": "com.ckellysearchgroup/agent-services",
+              "version": "0.1.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.ckellysearchgroup%2Fagent-services/versions/0.1.1",
+              "description": "Pay-per-call utilities for AI agents (x402/USDC): extraction, enrichment, screening, briefs.",
+              "eventAt": "2026-12-10T15:24:06.742138Z",
+              "eventDay": "2026-12-10",
+              "identity": "mcp-registry:com.ckellysearchgroup/agent-services",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.tweensmith/mcp",
+              "project": "github:tweensmith/tweensmith",
+              "title": "Tweensmith",
+              "publisher": "com.tweensmith/mcp",
+              "version": "0.1.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.tweensmith%2Fmcp/versions/0.1.1",
+              "description": "Search Tweensmith's free React components and get their source, types and design tokens.",
+              "eventAt": "2026-12-10T15:23:06.94693Z",
+              "eventDay": "2026-12-10",
+              "identity": "github:tweensmith/tweensmith",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.fluencykit.www/fluencykit",
+              "project": "",
+              "title": "FluencyKit",
+              "publisher": "com.fluencykit.www/fluencykit",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.fluencykit.www%2Ffluencykit/versions/1.0.0",
+              "description": "Personalized flashcards, audio and speaking practice in 30+ languages, with smart spaced review.",
+              "eventAt": "2026-12-10T15:21:24.509031Z",
+              "eventDay": "2026-12-10",
+              "identity": "mcp-registry:com.fluencykit.www/fluencykit",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.roboind/robotics-industry-data",
+              "project": "",
+              "title": "RoboInd Robotics Industry Data",
+              "publisher": "com.roboind/robotics-industry-data",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.roboind%2Frobotics-industry-data/versions/1.0.0",
+              "description": "Read-only MCP for RoboInd's Chinese robotics industry map, companies, sites, and supply graph.",
+              "eventAt": "2026-12-10T15:20:25.972398Z",
+              "eventDay": "2026-12-10",
+              "identity": "mcp-registry:com.roboind/robotics-industry-data",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.thecharterdesk/yacht-charter",
+              "project": "",
+              "title": "The Charter Desk",
+              "publisher": "com.thecharterdesk/yacht-charter",
+              "version": "1.0.178",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.thecharterdesk%2Fyacht-charter/versions/1.0.178",
+              "description": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes.",
+              "eventAt": "2026-12-10T15:20:09.605116Z",
+              "eventDay": "2026-12-10",
+              "identity": "mcp-registry:com.thecharterdesk/yacht-charter",
+              "change": "continuing"
+            },
+            {
+              "id": "mcp-registry:com.postaipilot/postaipilot",
+              "project": "",
+              "title": "Post AI Pilot",
+              "publisher": "com.postaipilot/postaipilot",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.postaipilot%2Fpostaipilot/versions/1.0.0",
+              "description": "Create social content, schedule posts, review Meta and Google ads and draft message replies.",
+              "eventAt": "2026-12-10T15:20:06.775803Z",
+              "eventDay": "2026-12-10",
+              "identity": "mcp-registry:com.postaipilot/postaipilot",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "sources": [
         {
