@@ -21,6 +21,22 @@ function externalCheckpoints(points) {
   });
 }
 
+function scheduledPoint(scan,run,threshold){
+  const point={seconds:scan.seconds,scanState:scan.state,source:'platform',ref:run.id,
+    startedSeconds:Number.isFinite(scan.startedAfterMs)?scan.startedAfterMs/1000:null,
+    observedSeconds:Number.isFinite(scan.observedAfterMs)?scan.observedAfterMs/1000:null};
+  if(scan.state!=='observed')return {...point,status:null};
+  const answers=scan.answers||[],files=scan.files||[];
+  const required=new Set(run.items.flatMap(i=>i.requiredFiles||[])),names=new Set(files.map(f=>f.name));
+  const graded=answers.filter(a=>Number.isFinite(a.score));
+  const full=answers.length===run.total && run.total>0;
+  const allFiles=[...required].every(f=>names.has(f));
+  return {...point,status:full && allFiles?'delivered':answers.length||files.length?'partial':'no-delivery',
+    totalItems:run.total,deliveredItems:answers.length,gradedItems:graded.length,passedItems:graded.filter(a=>a.score>=threshold).length,
+    requiredFiles:required.size,observedFiles:files.length,
+    ...(graded.length===run.total && run.total>0?{score:graded.reduce((sum,a)=>sum+a.score,0)/run.total,sampleIds:graded.map(a=>a.sampleId)}:{})};
+}
+
 function platformCheckpoints(run,plan,timeline) {
   const items=run.items || [];
   const returned=item=>typeof item.output==='string' && item.output.trim().length>0;
@@ -71,16 +87,25 @@ export function liftTimelineEvidence(run, manual, plan={}) {
     timeline.clockBasis=timeline.wallSeconds===null?'unknown':'native-execution';
     const events=run.observations||[];
     const end=timeline.wallSeconds;
-    const seconds=new Set(events.map(e=>e.observedAfterMs/1000));
+    const scans=new Map((run.scheduledObservations||[]).map(s=>[s.seconds,s]));
+    const seenFiles=[...events.filter(e=>e.files>0).map(e=>e.observedAfterMs),
+      ...[...scans.values()].filter(s=>s.state==='observed' && s.files?.length).map(s=>s.observedAfterMs)].filter(nonnegative);
+    timeline.firstObservedArtifactSeconds=seenFiles.length?seenFiles.reduce((a,b)=>Math.min(a,b))/1000:null;
+    const seconds=new Set([...events.map(e=>e.observedAfterMs/1000),...scans.keys()]);
     for(const t of plan.observationSeconds||[])if(end!==null && t<=end)seconds.add(t);
     const checkpoints=[];
     let pos=0,last=null;
     for(const t of [...seconds].sort((a,b)=>a-b)){
       while(pos<events.length && events[pos].observedAfterMs/1000<=t)last=events[pos++];
+      const scan=scans.get(t);
+      if(scan){
+        const point=scheduledPoint(scan,run,Number.isFinite(plan.passScore)?plan.passScore:100);
+        checkpoints.push(point);
+        continue;
+      }
       if(!last)continue;
-      if(last.files>0)timeline.firstObservedArtifactSeconds??=last.observedAfterMs/1000;
       const full=last.delivered===run.total;
-      checkpoints.push({source:'platform',ref:run.id,seconds:t,observedSeconds:last.observedAfterMs/1000,
+      checkpoints.push({source:'platform',ref:run.id,seconds:t,observedSeconds:last.observedAfterMs/1000,legacyChange:true,
         status:full&&!last.missingRequired?'delivered':last.files||last.delivered?'partial':'no-delivery',
         totalItems:run.total,deliveredItems:last.delivered,gradedItems:last.delivered,passedItems:last.passed,
         afterEnd:end!==null && t>end,
@@ -146,7 +171,9 @@ export function compareLiftTimeline(project) {
     const compatible=comparableBindings(sides.baseline?.binding,sides.variant?.binding,expected);
     for(const t of [...seconds].sort((a,b)=>a-b)) {
       const baseline=sides.baseline?.points.get(t)??null,variant=sides.variant?.points.get(t)??null;
-      const paired=compatible && sameScope(baseline)&&sameScope(variant);
+      const sameClock=!(baseline?.scanState || variant?.scanState) ||
+        (baseline?.observedSeconds??t)===(variant?.observedSeconds??t);
+      const paired=compatible && sameClock && sameScope(baseline)&&sameScope(variant);
       rows.push({batch,seconds:t,planned:planned.has(t),baseline,variant,expectedItems:expected.length,
         scoredPairs:paired?expected.length:0,deltaScore:paired?variant.score-baseline.score:null});
     }

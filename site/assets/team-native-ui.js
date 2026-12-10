@@ -133,6 +133,36 @@ export async function mountNativeEditor(root,u,search) {
   };
 }
 
+function scheduledHistory(r,u){
+  const scans=r.scheduledObservations;
+  if(!scans?.length) return r.observations?.length ? '<section class="panel pad"><h2>交付时间记录</h2><p>本次只保存交付数量的状态变更。没有可供核对的历史版本指纹。</p></section>' : '';
+  const items=r.items||[],required=[...new Set(items.flatMap(i=>i.requiredFiles||[]))];
+  const finalFiles=new Map((r.artifacts||[]).map(f=>[f.name,f.sha256]));
+  const text={pending:'等待预定扫描',failed:'扫描失败，缺观测',ended:'任务已结束，未扫描',missed:'未完成扫描，缺观测'};
+  const versions=(a,b)=>r.finalArchiveState!=='archived'?'终态版本待核对':!b?'终态未留存':a===b?'与终态同版':'与终态不同版';
+  const rows=scans.map(p=>{
+    const header=u.esc(p.seconds)+' 秒 · ';
+    if(p.state!=='observed')return '<li>'+header+u.esc(text[p.state]||'缺观测')+
+      (Number.isFinite(p.startedAfterMs)?'（于 '+u.esc(p.startedAfterMs/1000)+' 秒开始）':'')+'</li>';
+    const answers=new Map(p.answers.map(a=>[a.sampleId,a])),files=new Map(p.files.map(f=>[f.name,f]));
+    const capture=header+'实际扫描 '+u.esc(p.startedAfterMs/1000)+'–'+u.esc(p.observedAfterMs/1000)+' 秒';
+    const list=items.map(i=>{
+      const a=answers.get(i.sampleId);
+      const empty=p.duplicateSamples?.includes(i.sampleId)?'题号重复，未取原答':p.answerFileState==='invalid'?'答卷文件未能解析':'当时未收到可读原答';
+      const url=apiRoot+'/'+encodeURIComponent(r.id)+'/artifacts/'+encodeURIComponent(a?.sha256||'')+'?download=1';
+      return '<li>'+u.esc(i.sampleId)+' · '+(a?'<a href="'+u.esc(url)+'">下载当时原答</a> · '+u.esc(versions(a.sha256,i.outputSha256))+
+        ' · <code>'+u.esc(a.sha256)+'</code>':empty)+'</li>';
+    }).join('');
+    const outputs=required.map(name=>{
+      const f=files.get(name);
+      return '<li>'+u.esc(name)+' · '+(f?u.esc(versions(f.sha256,finalFiles.get(name)))+
+        ' · <code>'+u.esc(f.sha256)+'</code>':'当时未读到合规的非空文件')+'</li>';
+    }).join('');
+    return '<li><details><summary>'+capture+' · 原答 '+answers.size+'/'+items.length+'，必交文件 '+files.size+'/'+required.length+
+      '</summary><ul>'+list+outputs+'</ul></details></li>';
+  }).join('');
+  return '<section class="panel pad stack"><h2>预定时点与交付版本</h2><p>扫描起止按执行时钟记录。原答可回读，必交文件保存当时的内容指纹。终态交付文件可从下方下载。</p><ul>'+rows+'</ul></section>';
+}
 function artifactMarkup(a,runId,u) {
   const name = u.esc(a.name), bytes=Number.isFinite(a.bytes)?new Intl.NumberFormat('zh-CN').format(a.bytes)+' 字节':'';
   const url = URL.parse(a.url || '',location.origin);
@@ -183,7 +213,7 @@ export async function mountNativeResult(root,u,id) {
           '">'+(r.bindingStatus==='bound'?'回到项目查看同批对照':r.bindingStatus==='failed'?'返回项目手动绑定':'返回生产对照项目')+'</a>'+
           (r.bindingError?' · '+u.esc(r.bindingError):'')+'</p>':'')+'<p class="error" role="alert"></p></section>'+
         (teaching?'':'<section class="panel pad stack"><h2>本次工具条件</h2>'+toolkitDetails(r.toolkit,u)+'</section>')+
-        memoryRecord(r,u)+(teaching?'': '<section class="panel pad stack"><h2>交付文件 · '+files.length+'</h2>'+
+        memoryRecord(r,u)+(teaching?'':scheduledHistory(r,u))+(teaching?'': '<section class="panel pad stack"><h2>交付文件 · '+files.length+'</h2>'+
         (r.missingFiles?.length?'<p>未收齐的文件 · '+r.missingFiles.map(u.esc).join('、')+'</p>':'')+
         (files.length?'<ul>'+files.map(a=>artifactMarkup(a,r.id,u)).join('')+'</ul>':'<p class="subtle">'+(active(r.status)?'任务结束后可在这里下载已归档的产物。':'本次没有归档文件。')+'</p>')+'</section>'+
         '<section class="panel pad stack"><h2>逐题原答</h2>'+items.map(i=>'<details><summary>'+u.esc(i.sampleId)+' · '+

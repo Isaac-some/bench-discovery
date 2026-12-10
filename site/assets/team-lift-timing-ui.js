@@ -77,7 +77,13 @@ export function bindCheckpointEditor(form, project, runs, u) {
 const sourceNames = {archive:'归档快照',declared:'执行者登记',platform:'平台实测'};
 function observedText(point) {
   if (!point) return '缺观测';
-  const parts = [statusNames[point.status] || '状态未登记',sourceNames[point.source] || '来源未记录'];
+  const scanNames={pending:'等待预定扫描',failed:'扫描失败，缺观测',ended:'任务已结束，缺观测',missed:'未完成扫描，缺观测'};
+  const parts = [scanNames[point.scanState] || statusNames[point.status] || '状态未登记',sourceNames[point.source] || '来源未记录'];
+  if(point.scanState==='observed')parts.push('实际扫描 '+point.startedSeconds+'–'+point.observedSeconds+' 秒，已核对 '+point.observedFiles+'/'+point.requiredFiles+' 个必交文件指纹');
+  else if(point.source==='platform' && Number.isFinite(point.observedSeconds) && !point.scanState){
+    if(point.observedSeconds===0)parts.push('启动初值 0 秒，缺少历史文件指纹');
+    else parts.push('最近一次状态变更 '+point.observedSeconds+' 秒，缺少历史文件指纹');
+  }
   if (point.objectivePass) parts.push('客观检查通过，待盲评');
   if (Number.isFinite(point.score)) parts.push(point.score + ' / 100 分');
   const files = point.files;

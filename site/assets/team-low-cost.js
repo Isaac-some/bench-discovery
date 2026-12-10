@@ -34,7 +34,22 @@ export function lowCostWiki(d) {
   const books=new Set(d.runs.map(r=>r.domain+'/'+r.split)).size;
   const uniqueItems=new Set(d.runs.flatMap(r=>r.items.map(i=>i.id))).size;
   const cutoff=d.runs.map(r=>r.finishedDate).filter(Boolean).sort().at(-1);
-  return {id:wiki,title:'低价模型与框架 · 工单、清单与成片',body:(cutoff?'截至 '+cutoff+' 的阶段性样本。':'阶段性样本。')+'共 '+d.runs.length+' 次运行，覆盖 '+books+' 套业务题集、'+uniqueItems+' 个不同题号，重试保留原题号。固定 '+d.model+'，体育审核回流与分镜分别核验逐题原答、独立清单和实际成片。'+vision+'正式留出已登记 '+formal.filter(r=>r.runner==='direct').length+' 次直连、'+native.length+' 次框架，其中 '+tested.length+' 次框架可用任务或逐笔回执核对模型并取得原答分数。校准阶段对 '+rows.length+' 份已交原答离线重放，修正 '+improved.length+' 份、回退 '+reverted.length+' 份。可比范围以同一模型、同一工单和两侧均有分的题目为准。'};
+  const cuts=d.cutReplay?.rows;
+  const cutNote=cuts?.length?' 离线核对原片切点后，分镜清单从 '+passPair(cuts,'manifest')+'，成片从 '+passPair(cuts,'movie')+'。两侧使用相同原答与渲染器。':'';
+  return {id:wiki,title:'低价模型与框架 · 工单、清单与成片',body:(cutoff?'截至 '+cutoff+' 的阶段性样本。':'阶段性样本。')+'共 '+d.runs.length+' 次运行，覆盖 '+books+' 套业务题集、'+uniqueItems+' 个不同题号，重试保留原题号。固定 '+d.model+'，体育审核回流与分镜分别核验逐题原答、独立清单和实际成片。'+vision+'正式留出已登记 '+formal.filter(r=>r.runner==='direct').length+' 次直连、'+native.length+' 次框架，其中 '+tested.length+' 次框架可用任务或逐笔回执核对模型并取得原答分数。校准阶段对 '+rows.length+' 份已交原答离线重放，修正 '+improved.length+' 份、回退 '+reverted.length+' 份。可比范围以同一模型、同一工单和两侧均有分的题目为准。'+cutNote};
+}
+function passPair(rows,key) {
+  return [0,1].map(side=>rows.filter(r=>r[key][side]===100).length+'/'+rows.length).join(' 提升至 ');
+}
+function cutReplaySection(replay,esc) {
+  if(!replay) return '';
+  const {rows,blind,extractor}=replay;
+  const paired=rows.map(r=>[esc(r.id),esc(r.cutFrameErrors.map(n=>n===0?'准确':n<0?'早 '+(-n)+' 帧':'晚 '+n+' 帧').join('、')),
+    esc(r.manifest.map(verdict).join(' → ')),esc(r.movie.map(verdict).join(' → '))]);
+  return '<details><summary>用原片修正一帧切点误差</summary><p>先对体育与分镜的 '+esc(String(extractor.uniqueOrders))+' 份正式原答提取清单，严格导入通过数从 '+esc(String(extractor.strictPassBefore))+' 增至 '+esc(String(extractor.strictPassAfter))+'。'+
+    '业务字段前后均有 '+esc(String(extractor.semanticCorrectAfter))+'/'+esc(String(extractor.businessFields))+' 项正确。</p><p>再用原片复核分镜候选切点，只允许在附近一帧内移动。用同一渲染器分别生成两组成片，全程新增模型调用 0 笔。</p>'+
+    table('三份历史分镜原答的离线复核',['工单','原切点与参考帧的偏差','清单复核前 → 后','成片复核前 → 后'],paired,esc)+
+    '<p>工具开发前已查阅这三份历史成绩。另行封存的 '+esc(String(blind.clips))+' 段新片使用构造的候选切点，偏一帧的硬切修正 '+esc(String(blind.fixed))+'/'+esc(String(blind.offByOne))+' 处，原已准确的切点保留 '+esc(String(blind.correctKept))+'/'+esc(String(blind.originallyCorrect))+' 处，缺乏硬切证据的位置保留 '+esc(String(blind.ambiguousKept))+'/'+esc(String(blind.ambiguousCandidates))+' 处。这组工具验证单独计数，框架实际采用后的效果仍待同题实跑。</p></details>';
 }
 export function lowCostEntry(query='') {
   const text='低价 模型 与 框架 生产 对照 体育 审核 分镜 成片 工具 灰度 Flash DeepSeek Claude Code OpenCode Hermes Codex DSH'.toLowerCase();
@@ -155,5 +170,5 @@ export function lowCostPanel(id,d,esc) {
     '<p>每个题号对应一份短工单。通过数以已判题为分母，缺分另列；在详情中可核对耗时、时点和费用来源。</p>'+group('formal')+
     '<details><summary>查看校准运行与工具灰度</summary>'+group('calibration')+'<h3>同份原答的格式抽取</h3><p>同一批 '+known.length+' 份有分原答，直接解析通过 '+known.filter(x=>x.before===100).length+' 份，离线使用冻结工具后通过 '+known.filter(x=>x.after===100).length+' 份。灰度另含 '+d.replay.controls+' 个格式反例。灰度结果仅适用于这些校准原答。</p>'+
     table('离线重放明细',['题号 / 原记录','原评分','工具重放','变化'],replayRows,esc)+'</details>'+
-    '<details><summary>桌面功能验证</summary><p>本机固定回复验收了 '+d.desktop.filter(r=>r.passed).length+'/'+d.desktop.length+' 个 CLI 的桌面启动、原答、清单回收和成片播放。此组仅用于检查平台功能。</p></details>'+footer+'</section>';
+    cutReplaySection(d.cutReplay,esc)+'<details><summary>桌面功能验证</summary><p>本机固定回复验收了 '+d.desktop.filter(r=>r.passed).length+'/'+d.desktop.length+' 个 CLI 的桌面启动、原答、清单回收和成片播放。此组仅用于检查平台功能。</p></details>'+footer+'</section>';
 }

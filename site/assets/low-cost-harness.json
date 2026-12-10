@@ -1334,5 +1334,75 @@
       "passed": true,
       "sourceSha256": "30dce179b0f989d4a1a92521445aae5147b803bd999c39a0ca8216e4cdf3d700"
     }
-  ]
+  ],
+  "cutReplay": {
+    "rows": [
+      {
+        "id": "SB-F1",
+        "cutFrameErrors": [
+          0
+        ],
+        "manifest": [
+          100,
+          100
+        ],
+        "movie": [
+          100,
+          100
+        ]
+      },
+      {
+        "id": "SB-F2",
+        "cutFrameErrors": [
+          -1,
+          0
+        ],
+        "manifest": [
+          0,
+          100
+        ],
+        "movie": [
+          100,
+          100
+        ]
+      },
+      {
+        "id": "SB-F3",
+        "cutFrameErrors": [
+          1,
+          0,
+          0
+        ],
+        "manifest": [
+          0,
+          100
+        ],
+        "movie": [
+          0,
+          100
+        ]
+      }
+    ],
+    "toolSha256": "a3d0136f9825a5dfc165885e50cb06e173418a66e7a805377e8f1f5728051305",
+    "freezeSha256": "a2e3c62fa271e80ffaff03379c87f1decded80c9826354491a501f0e7031b5f8",
+    "extractor": {
+      "uniqueOrders": 6,
+      "strictPassBefore": 3,
+      "strictPassAfter": 4,
+      "businessFields": 39,
+      "semanticCorrectBefore": 33,
+      "semanticCorrectAfter": 33
+    },
+    "blind": {
+      "clips": 20,
+      "offByOne": 8,
+      "fixed": 8,
+      "originallyCorrect": 5,
+      "correctKept": 5,
+      "ambiguousCandidates": 8,
+      "ambiguousKept": 8,
+      "singleShotControls": 1,
+      "singleShotKept": 1
+    }
+  }
 }
