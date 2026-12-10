@@ -73,6 +73,11 @@ export function bindMemoryEvidence(project, context, input) {
 }
 
 export async function memoryConditionsDigest(run) {
+  if(run?.source==='native' && run.inputSha256 && run.nativeControls){
+    const input=JSON.stringify([run.inputSha256,run.nativeControls]);
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
+    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  }
   const setup=run?.model?.externalSetup;
   if (run?.source!=='external' || !setup || !['fresh','persistent'].includes(setup.settings?.session) ||
       !run.model.modelId || !run.controlVersion) return null;
@@ -87,7 +92,7 @@ export async function memoryConditionsDigest(run) {
 export function memoryStatus(binding, projectId) {
   const e=binding.memoryEvidence;
   if (!e) return {ready:false,label:binding.sessionEvidence==='declared' && binding.memoryControlsSha256?'仅申报会话条件':'无记忆事件记录'};
-  if (e.source!=='operator' || e.projectId!==projectId) return {ready:false,label:'记录未关联本项目'};
+  if (!['operator','platform'].includes(e.source) || e.projectId!==projectId) return {ready:false,label:'记录未关联本项目'};
   if (!Object.keys(referenceLabels).every(k=>e[k])) return {ready:false,label:'已登记部分记录编号'};
   if (e.teachingSessionId===e.loadSessionId) return {ready:false,label:'教学与答题使用同一会话'};
   if (e.writtenMemoryId!==e.loadedMemoryId) return {ready:false,label:'写入与加载对象不同'};
@@ -95,7 +100,7 @@ export function memoryStatus(binding, projectId) {
   if (e.scope!=='project-only') return {ready:false,label:e.scope==='mixed'?'加载涉及其他项目':'加载范围未知'};
   if (e.interventions==null) return {ready:false,label:'人工介入次数未知'};
   if (e.interventions>0) return {ready:false,label:'答题期间有人工介入'};
-  return {ready:true,label:'已关联执行者提供的记录编号'};
+  return {ready:true,label:e.source==='platform'?'平台已核对跨会话写入和加载的内容摘要':'已关联执行者提供的记录编号'};
 }
 
 export function memoryObservations(warm, coldProjects=[]) {
@@ -136,6 +141,6 @@ export function memoryEvidenceLines(binding,projectId) {
   if (!e) return [memoryStatus(binding,projectId).label];
   return [memoryStatus(binding,projectId).label,
     ...Object.entries(referenceLabels).filter(([k])=>e[k]).map(([k,label])=>label+' · '+e[k]),
-    '加载范围 · '+({ 'project-only':'执行者申报仅本项目',mixed:'涉及其他项目' }[e.scope] || '未登记'),
+    '加载范围 · '+({ 'project-only':e.source==='platform'?'仅加载该项目已教学的文件':'执行者申报仅本项目',mixed:'涉及其他项目' }[e.scope] || '未登记'),
     '人工介入 · '+(e.interventions==null?'未记录':e.interventions+' 次')];
 }

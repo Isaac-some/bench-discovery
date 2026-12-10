@@ -180,6 +180,13 @@ export function compareControlRun(base, run) {
 // Compare observations, never the tested step's output or the provider response.
 export function inputMismatch(base, variant, variable) {
   if (!base?.attachments?.length) return '';
+  if (base.providedImageInputs || variant.providedImageInputs) {
+    const images = row => row.providedImageInputs?.map(a=>[a.assetId,a.sha256]) ??
+      row.attachments.flatMap((a,i)=>a.mime?.split(';')[0].toLowerCase()==='image/jpeg'?[[a.id,row.rawAssetDigests?.[i]]]:[]);
+    if (!same(images(base),images(variant))) return '工单代理图内容与基线不符';
+    if (variable === 'videoInput' || base.providedImageInputs && variant.providedImageInputs) return '';
+    return '视频输入方式与基线不符';
+  }
   if (!base.rawAssetDigests || !same(base.rawAssetDigests,variant.rawAssetDigests))
     return '原始附件内容与基线不符';
   if (variable !== 'videoInput' && (!same(base.frameInputs || [],variant.frameInputs || []) ||

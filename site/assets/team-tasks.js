@@ -1,3 +1,4 @@
+import { externalAnswerFields, bindExternalAnswers } from './team-external-answers.js';
 import { harnessStatus } from './harness-evidence.js';
 import { chooseControl, usableBaseline, checkVariant, baselinePanel, externalFields, readSetup, controlReport, mountControlPairs, planPanel, bindPlan } from './team-control-ui.js';
 const base = '/api/team/';
@@ -14,6 +15,10 @@ const evidenceLabels = {
   partial: '部分已回写',
 };
 export async function mountTasks(root, { id, ui, search }) {
+  if (id === 'native' || id?.startsWith('native-')) {
+    const {mountNativeEditor,mountNativeResult} = await import('./team-native-ui.js');
+    return id === 'native' ? mountNativeEditor(root,ui,search) : mountNativeResult(root,ui,id);
+  }
   if (id === 'lift') {
     const { mountLiftSetup } = await import('./team-lift-setup.js');
     return mountLiftSetup(root, ui, search);
@@ -58,10 +63,10 @@ async function list(root, u, datasetId) {
     const rows = [...runs, ...drafts.map((d) => ({ ...d, status: 'draft', createdAt: d.updatedAt }))]
       .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
       .filter((r) => {
-        const active = ['running', 'queued'].includes(r.status);
+        const active = ['running', 'queued', 'stopping'].includes(r.status);
         return (
           (!datasetId || r.datasets?.some(d => d.id === datasetId) || r.datasetIds?.includes(datasetId)) &&
-          (filter === 'all' || (filter === 'archive' && r.archived) || (filter === 'agent' && (r.kind === 'harness-evaluation' || r.model?.runner === 'opencode')) || (filter === 'personal' && !r.archived) ||
+          (filter === 'all' || (filter === 'archive' && r.archived) || (filter === 'agent' && (r.kind === 'harness-evaluation' || r.source === 'native' || r.model?.runner === 'opencode')) || (filter === 'personal' && !r.archived) ||
            (filter === 'draft' && r.status === 'draft') || (filter === 'active' && active) ||
            (filter === 'finished' && !active && r.status !== 'draft')) &&
           [r.name, r.actor, r.model?.name, r.model?.controlSettings?.runner].filter(Boolean).join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
@@ -79,9 +84,9 @@ async function list(root, u, datasetId) {
               '">' +
               esc(r.name) +
               '</a><small>' +
-              esc(r.kind === 'harness-evaluation' ? r.model?.name : r.actor || r.model?.name || '待发布') + (r.model?.runner === 'opencode' ? ' · ' + esc(r.model.controlSettings.runner) : '') + (r.archived ? ' · 公开实测' : '') +
+              esc(r.kind === 'harness-evaluation' ? r.model?.name : r.actor || r.model?.name || '待发布') + ((r.source === 'native' || r.model?.runner === 'opencode') ? ' · ' + esc(r.model.controlSettings?.runner || r.model.runner) : '') + (r.archived ? ' · 公开实测' : '') +
               '</small></td><td>' +
-              (draft ? pill('草稿') : r.kind === 'harness-evaluation' ? pill(r.outcome, harnessStatus[r.outcome]) : pill(r.status)) +
+              (draft ? pill('草稿') : r.kind === 'harness-evaluation' ? pill(r.outcome, harnessStatus[r.outcome]) : pill(r.status,r.status === 'stopping' ? '正在停止并归档' : undefined)) +
               '</td><td>' +
               (draft ? '—' : r.scored + ' / ' + r.total) +
               '</td><td>' +
@@ -148,6 +153,8 @@ async function editor(root, u, search, external) {
     '<div class="page-head"><div><a class="back" href="#/tasks">← 评测任务</a><h1>' +
     (baseline ? (plan ? '回传变体 B' : '配置变体 B') : external ? '回传外部结果' : teamExecution ? '组装并运行评测' : '发布评测任务') +
     '</h1></div>' +
+    (!u.publicDemo && !external && !baseline && !lift ? '<a class="secondary" href="#/tasks/native' +
+      (search.get('dataset') ? '?'+esc(new URLSearchParams({dataset:search.get('dataset')}).toString()) : '') + '">运行本机原生框架</a>' : '') +
     (external && !u.publicDemo && !baseline ? '<a class="text-link" href="#/tasks/new">在测试台组装并运行</a>' : '') + '</div>' +
     (lift ? '<div class="control-summary"><a class="text-link" href="#/tasks/lift?' + esc(new URLSearchParams({project:lift.id}).toString()) +
       '">返回生产对照项目</a> · ' + esc(lift.name) + ' · ' + (liftRole === 'baseline' ? '裸模型基线' : esc(lift.harness)) + '</div>' : '') +
@@ -208,15 +215,14 @@ async function editor(root, u, search, external) {
     '<p class="subtle" data-count></p>' +
     (!external ? '<details data-video-options hidden><summary>高级参数 · 视频输入</summary><div class="stack">' +
       '<label class="field">输入方式<select name="videoMode"><option value="direct">直接输入原视频</option><option value="frames"' +
-      (video?.mode === 'frames' ? ' selected' : '') + '>均匀抽帧后输入图片</option></select></label>' +
+      (video?.mode === 'frames' ? ' selected' : '') + '>均匀抽帧后输入图片</option><option value="provided-images"'+
+      (video?.mode === 'provided-images' ? ' selected' : '')+'>使用随工单提供的代理图</option></select></label>' +
       '<label class="field" data-frame-field hidden>每段视频的抽帧张数<input name="frameCount" type="number" value="' +
       esc(video?.count ?? 4) + '" min="1" max="16" step="1"><small>把时长均分，取每段中点，按顺序发送画面和时间戳。音轨不随帧图发送。</small></label>' +
       '<p class="subtle" data-video-hint></p></div></details>' : '') +
     (u.publicDemo && !external ? '<div data-model-info></div>' : '') +
     planPanel(baseline, plan, external) +
-    (external
-      ? '<div data-answer-fields><label class="field">逐题原始回答（JSON）<textarea name="outputs" rows="7" placeholder="选择评测集后可生成填写模板"></textarea></label><div><button type="button" class="secondary" data-template>生成回答模板</button></div></div>'
-      : '') +
+    (external ? externalAnswerFields() : '') +
     '<p class="error" role="alert"></p><div class="actions"><button class="primary" type="submit">' +
     (external ? '核对并回传' : teamExecution ? (baseline ? '运行变体 B' : '开始运行') : '确认发布') +
     '</button>' +
@@ -280,11 +286,12 @@ async function editor(root, u, search, external) {
     const hasVideo = Object.keys(mimeCounts).some(mime => mime.startsWith('video/'));
     const panel = form.querySelector('[data-video-options]');
     const framed = hasVideo && form.elements.videoMode?.value === 'frames';
+    const provided = hasVideo && form.elements.videoMode?.value === 'provided-images';
     if (panel) {
       panel.hidden = !hasVideo;
       panel.querySelector('[data-frame-field]').hidden = !framed;
       form.elements.frameCount.disabled = !framed || (!!baseline && variable !== 'videoInput');
-      panel.querySelector('[data-video-hint]').textContent = framed ? '需要模型支持图片输入。当前配置只影响本任务。' :
+      panel.querySelector('[data-video-hint]').textContent = provided ? '仅发送题面与本题已登记的 JPEG 图片。每道含视频题至少须附一张代理图。' : framed ? '需要模型支持图片输入。当前配置只影响本任务。' :
         '直接输入需要已开启视频输入的 Gemini 接口。';
     }
     const info = form.querySelector('[data-model-info]');
@@ -292,7 +299,7 @@ async function editor(root, u, search, external) {
       const model = models.find(m => m.id === form.elements.model.value);
       if (model?.builtin) info.innerHTML = '<p class="subtle">离线执行算式及常见订单计算，在浏览器中逐题判分。</p>';
       else if (model) {
-        const assets = Object.entries(mimeCounts).map(([mime,n]) => framed && mime.startsWith('video/')
+        const assets = Object.entries(mimeCounts).filter(([mime])=>!provided || mime==='image/jpeg').map(([mime,n]) => framed && mime.startsWith('video/')
           ? n + ' 段视频提取的 ' + n * Number(form.elements.frameCount.value) + ' 张图片与时间戳' : n + ' 份 ' + mime);
         const files = assets.length ? '及附件（' + assets.join('、') + '）' : '（无附件）';
         const count = picked.reduce((n,s) => n+s.readyCount,0);
@@ -305,26 +312,7 @@ async function editor(root, u, search, external) {
   }
   form.addEventListener('change', (e) => { if (['model','datasets','videoMode','frameCount'].includes(e.target.name)) counts(); });
   counts();
-  const template = form.querySelector('[data-template]');
-  if (template)
-    template.onclick = async () => {
-      try {
-        if (!ids().length) throw Error('先选择评测集。');
-        if (form.elements.outputs.value.trim()) throw Error('请先清空现有回答，再生成模板。');
-        const selectedSets = await Promise.all(ids().map((id) => api(base + 'datasets/' + id)));
-        form.elements.outputs.value = JSON.stringify(
-          selectedSets.flatMap((ds) =>
-            ds.samples
-              .filter((s) => s.ready)
-              .map((s) => ({ datasetId: ds.id, sampleId: s.id, output: '' })),
-          ),
-          null,
-          2,
-        );
-      } catch (e) {
-        error.textContent = e.message;
-      }
-    };
+  const readAnswers = bindExternalAnswers(form, api, ids, error);
   let busy = false;
   async function submit(asDraft) {
     if (busy) return;
@@ -335,7 +323,7 @@ async function editor(root, u, search, external) {
       modelId: f.model?.value,
       ...(teamExecution ? {prompt:f.prompt.value.trim(),runner:f.runner?.value || 'direct'} : {}),
       videoInput: form.querySelector('[data-video-options]')?.hidden === false
-        ? (f.videoMode.value === 'frames' ? {mode:'frames',count:Number(f.frameCount.value)} : {mode:'direct'}) : undefined,
+        ? (f.videoMode.value === 'frames' ? {mode:'frames',count:Number(f.frameCount.value)} : {mode:f.videoMode.value}) : undefined,
       ...(baseline ? {controlPlan:{baselineRunId:baseline.id,variable,...(plan ? {planId:plan.id} : {})}} : {}),
       datasetIds: ids(),
       selectionId: f.selection.value,
@@ -357,12 +345,7 @@ async function editor(root, u, search, external) {
       if (external) {
         if (baseline && !plan) throw Error('请先登记本轮变体配置，再回传运行结果。');
         const externalSetup = readSetup(form, plan);
-        let outputs;
-        try {
-          outputs = JSON.parse(f.outputs.value);
-        } catch {
-          throw Error('逐题回答需要有效的 JSON 数组。');
-        }
+        const outputs = readAnswers();
         const r = await api(
           base + 'runs/external',
           post({ ...data, externalSetup, solutionName: f.solution.value, solutionVersion: f.version.value, solutionDetails: externalSetup ? '' : f.composition.value.trim(), outputs }),
@@ -375,6 +358,7 @@ async function editor(root, u, search, external) {
           if (!f.remoteConsent?.checked) throw Error('请先核对服务地址并确认使用自己的模型额度。');
           data.destination = target.baseUrl;
           data.attachmentCounts = selectedAttachments();
+          if (data.videoInput?.mode==='provided-images') data.attachmentCounts=Object.fromEntries(Object.entries(data.attachmentCounts).filter(([mime])=>mime==='image/jpeg'));
         }
         const r = await api(base + 'runs', post({ ...data, draftId: draft?.id }));
         go('tasks/' + r.id + (lift ? '?' + new URLSearchParams({liftProject:lift.id,liftRole}) : ''));
@@ -408,7 +392,8 @@ async function detail(root, u, id, search) {
     const running = ['running', 'queued'].includes(r.status);
     const stamp = JSON.stringify([r.status, r.processed, r.evidenceStatus]);
     function paint() {
-      const filtered = r.items.filter((i) => filter === 'all' || i.status === filter);
+      const missed = r.items.filter(i => i.deliveryOutcome === 'no-delivery').length;
+      const filtered = r.items.filter(i => filter === 'all' || (i.deliveryOutcome === 'no-delivery' ? 'no-delivery' : i.status) === filter);
       const pages = Math.max(1, Math.ceil(filtered.length / 15));
       page = Math.min(page, pages - 1);
       const categories = new Map();
@@ -439,7 +424,7 @@ async function detail(root, u, id, search) {
         '<div class="stats">' +
         [
           ['正确率', pct(r.score), r.passed + ' 题正确 / ' + r.scored + ' 题已判分'],
-          ['任务进度', r.processed + ' / ' + r.total, r.errors + ' 题调用失败'],
+          ['任务进度', r.processed + ' / ' + r.total, (missed ? missed + ' 题未交付' : '') + ((!missed || r.errors > missed) ? (missed ? ' · ' : '') + (r.errors - missed) + ' 题调用失败' : '')],
           [
             '执行方式',
             r.model.runner === 'opencode' ? r.model.controlSettings.runner : r.archived ? '本机模型推理' : r.source === 'offline' ? '本地规则' : r.source === 'external' ? '外部回传' : '模型直连',
@@ -514,6 +499,7 @@ async function detail(root, u, id, search) {
           ['all', '全部结果'],
           ['failed', '答错'],
           ['passed', '答对'],
+          ...(missed ? [['no-delivery', '未交付']] : []),
           ['error', '调用失败'],
         ]
           .map(
@@ -554,18 +540,19 @@ async function detail(root, u, id, search) {
                   ' · ' +
                   esc(i.category || '未分类') +
                   '　' +
-                  pill(i.status, i.status === 'failed' ? '答错' : undefined) +
+                  pill(i.status, i.deliveryOutcome === 'no-delivery' ? '未交付 · 未评分' : i.status === 'failed' ? '答错' : undefined) +
                   '</summary><div class="stack" style="padding-top:12px"><div class="pre">' +
                   esc(i.sentInput ?? i.input) +
                   '</div>' +
                   media +
                   (i.frameInputs || []).map(trace => '<p>抽帧时刻（秒） · ' + esc(trace.seconds.map(t => t.toFixed(3)).join('、')) + '</p>').join('') +
+                  (i.providedImageInputs || []).map(a=>'<p>代理图 · '+esc(a.name)+' · SHA-256 <code>'+esc(a.sha256)+'</code></p>').join('') +
                   (i.runnerTrace ? '<p>' + esc(i.runnerTrace.runner + ' · ' + i.runnerTrace.requests + ' 次模型请求 · ' +
                     i.runnerTrace.tools + ' 次工具调用 · ' + i.usage.total_tokens + ' tokens · ' + i.runnerTrace.reportedModel) + '</p>' : '') +
                   '<div class="result-pair"><div><small>标准答案</small><pre>' +
                   esc(display(i.expected)) +
-                  '</pre></div><div><small>模型原始回答</small><pre>' +
-                  esc((i.rawOutput ?? i.output) || i.error || (r.archived ? '（空回答）' : '等待输出')) +
+                  '</pre></div><div><small>' + (i.deliveryOutcome === 'no-delivery' ? '未交付原因（执行者填报）' : '模型原始回答') + '</small><pre>' +
+                  esc(i.deliveryOutcome === 'no-delivery' ? i.deliveryReason : (i.rawOutput ?? i.output) || i.error || (r.archived ? '（空回答）' : '等待输出')) +
                   '</pre></div></div>' +
                   (r.archived && i.rawOutput !== undefined && i.rawOutput !== i.output
                     ? '<p class="archive-graded">用于判分的答案 <strong>' + esc(i.output || '未提取到答案') + '</strong></p>' : '') +

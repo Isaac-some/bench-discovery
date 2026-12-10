@@ -119,6 +119,11 @@ export function normalizeSamples({ rows, answers, media }, capabilityById) {
     }
     const options = row.options ?? row.prompt_parameters?.['选项'] ?? row.prompt_parameters?.['事件列表'];
     const answerFormat = row.answerFormat ?? row.answer_format ?? row['作答格式'];
+    const requiredFiles = row.requiredFiles ?? [];
+    if (!Array.isArray(requiredFiles) || new Set(requiredFiles).size!==requiredFiles.length ||
+        requiredFiles.some(name=>typeof name!=='string' || name.length>240 ||
+          name.split('/').some(part=>!part || part.startsWith('.') || /[\\\x00-\x1f]/u.test(part))))
+      throw invalid('题号 ' + id + ' 的 requiredFiles 须为 out 目录内不重复的相对文件名');
     if (answerFormat != null && typeof answerFormat !== 'string')
       throw invalid('题号 ' + id + ' 的作答格式必须为文字');
     let input = row.prompt ?? row.input ?? row.question ?? row['问题'] ?? row['题目'];
@@ -134,6 +139,7 @@ export function normalizeSamples({ rows, answers, media }, capabilityById) {
       ...(capabilityId ? { capabilityId } : {}),
       ...(options != null ? { options } : {}),
       ...(answerFormat?.trim() ? { answerFormat: answerFormat.trim() } : {}),
+      ...(requiredFiles.length ? {requiredFiles} : {}),
       rule,
       goldStatus,
       readable,

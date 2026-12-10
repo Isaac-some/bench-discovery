@@ -65,6 +65,29 @@ export function liftTimelineEvidence(run, manual, plan={}) {
   const source=archived?'archive':external?(notes.length?'declared':'unknown'):run.source==='direct'?'platform':'unknown';
   const timeline={source,firstArtifactSeconds:null,firstQualifiedSeconds:null,firstPlatformPassSeconds:null,
     firstObservedArtifactSeconds:null,firstObservedQualifiedSeconds:null,wallSeconds:null,clockBasis:'unknown'};
+  if(run.source==='native'){
+    timeline.source='platform';
+    timeline.wallSeconds=nonnegative(run.elapsedMs)?run.elapsedMs/1000:null;
+    timeline.clockBasis=timeline.wallSeconds===null?'unknown':'native-execution';
+    const events=run.observations||[];
+    const end=timeline.wallSeconds;
+    const seconds=new Set(events.map(e=>e.observedAfterMs/1000));
+    for(const t of plan.observationSeconds||[])if(end!==null && t<=end)seconds.add(t);
+    const checkpoints=[];
+    let pos=0,last=null;
+    for(const t of [...seconds].sort((a,b)=>a-b)){
+      while(pos<events.length && events[pos].observedAfterMs/1000<=t)last=events[pos++];
+      if(!last)continue;
+      if(last.files>0)timeline.firstObservedArtifactSeconds??=last.observedAfterMs/1000;
+      const full=last.delivered===run.total;
+      checkpoints.push({source:'platform',ref:run.id,seconds:t,observedSeconds:last.observedAfterMs/1000,
+        status:full&&!last.missingRequired?'delivered':last.files||last.delivered?'partial':'no-delivery',
+        totalItems:run.total,deliveredItems:last.delivered,gradedItems:last.delivered,passedItems:last.passed,
+        afterEnd:end!==null && t>end,
+        ...(full?{score:100*last.passed/run.total,sampleIds:run.items.map(i=>i.sampleId)}:{})});
+    }
+    return {timeline,checkpoints};
+  }
   if(archived) {
     timeline.firstArtifactSeconds=timeOrNull(run.firstArtifactSeconds);
     timeline.firstQualifiedSeconds=timeOrNull(run.firstQualifiedSeconds);

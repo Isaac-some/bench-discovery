@@ -40,6 +40,8 @@ export function prepareLiftPlan(spec, dataset) {
   requireValue(sampleIds.length>0 && new Set(sampleIds).size===sampleIds.length,'评测集缺少可配对的独立题目');
   requireValue(['fresh','persistent'].includes(spec.session),'请选择独立冷启动或持久会话');
   const passScore=spec.passScore??100;
+  if(spec.toolkit)requireValue(/^[a-z][a-z0-9-]{0,63}$/.test(spec.toolkit.id) && /^[a-f0-9]{64}$/.test(spec.toolkit.sha256) &&
+    typeof spec.toolkit.name==='string' && spec.toolkit.name.trim() && typeof spec.toolkit.usage==='string' && spec.toolkit.usage.trim(),'登记的工具版本无效');
   requireValue(finite(passScore)&&passScore>=0&&passScore<=100,'达标线必须在 0 至 100 分之间');
   const times=spec.observationSeconds ?? [];
   requireValue(Array.isArray(times) && times.every(t=>finite(t) && t>=0 &&
@@ -48,6 +50,7 @@ export function prepareLiftPlan(spec, dataset) {
   requireValue(new Set(times).size===times.length,'预定观察时刻不能重复。');
   return {name:field(spec.name,'项目名'),datasetId:dataset.id,datasetVersion:dataset.version,datasetName:dataset.name,
     model:field(spec.model,'模型 ID'),harness:field(spec.harness,'执行框架'),session:spec.session,passScore,
+    ...(spec.toolkit?{toolkit:{id:spec.toolkit.id,name:spec.toolkit.name,sha256:spec.toolkit.sha256,usage:spec.toolkit.usage}}:{}),
     observationSeconds:[...times].sort((a,b)=>a-b),
     notes:spec.notes ? field(spec.notes,'说明',2000) : '',sampleIds,scenario:scenarioOf(spec.scenario)};
 }
@@ -59,6 +62,7 @@ export function liftPreflight(spec, dataset) {
   return {ok:true,plan,warnings};
 }
 function execution(run) {
+  if(run.source==='native') return {model:run.model?.modelId,harness:run.model?.controlSettings?.runner,bare:false,source:'native'};
   if (run.kind==='harness-evaluation')
     return {model:run.harnessModel,harness:run.harness,bare:false,source:'archive'};
   if (run.source==='direct') {
@@ -72,7 +76,7 @@ function execution(run) {
   }
   return {model:null,harness:null,bare:false,source:'unknown'};
 }
-const normalized = s => String(s||'').trim().toLowerCase();
+const normalized = s => String(s||'').trim().toLowerCase().replace(/^hermes agent$/,'hermes');
 const sameRunner = (a,b) => normalized(a)===normalized(b) ||
   [a,b].every(v=>/^opencode(?: 1\.19\.6)?$/i.test(String(v)));
 function ordered(value) {
@@ -100,7 +104,10 @@ function runUnits(plan,run,identity) {
         trace.streamComplete===true && trace.requests===1 && trace.tools===0 && Boolean(trace.binarySha256));
     if (item.reportedModel) requireValue(item.reportedModel===plan.model,'回执模型与冻结模型不同');
     const tokens=item.usage?.total_tokens ?? item.usage?.totalTokens;
-    return {sampleId:item.sampleId,score,verified,input:item.sentInput??null,rule:item.rule??null,frameKey:JSON.stringify(item.frameDigests || []),tokens:finite(tokens)?tokens:null};
+    const delivery = item.deliveryOutcome === 'no-delivery'
+      ? {deliveryOutcome:item.deliveryOutcome,deliveryReason:item.deliveryReason} : {};
+    const frameKey=JSON.stringify(item.providedImageInputs?.map(a=>[a.assetId,a.sha256]) ?? item.frameDigests ?? []);
+    return {sampleId:item.sampleId,score,verified,...delivery,input:item.sentInput??null,rule:item.rule??null,frameKey,tokens:finite(tokens)?tokens:null};
   });
 }
 export function attachLiftRun(project, meta, run, memoryControlsSha256=null) {
@@ -143,7 +150,15 @@ export function attachLiftRun(project, meta, run, memoryControlsSha256=null) {
   if(claimed) requireValue(claimed===session,'回传的会话条件与冻结约定不符');
   if(id.source==='direct' || id.source==='archive')
     requireValue(session==='fresh','该运行采用独立冷启动，无法作为持久会话证据');
-  const memoryEvidence=bindMemoryEvidence(project,{role,batch,session,runId:run.id,source:id.source,claimedSession:claimed},meta.memoryEvidence);
+  if(id.source==='native'){
+    requireValue(run.memoryMode!=='teach' && session===(run.session||'fresh'),'原生运行与冻结的会话条件不符');
+    requireValue(session==='fresh' || run.projectId===project.id,'记忆记录属于其他项目');
+    requireValue(run.toolkit?.sha256===project.toolkit?.sha256,'工具与项目冻结版本不符');
+    requireValue(meta.memoryEvidence==null,'本机记忆事件从执行器自动归集');
+  }
+  const memoryEvidence=bindMemoryEvidence(project,{role,batch,session,runId:run.id,source:id.source,claimedSession:claimed},
+    id.source==='native'?run.memoryEvidence:meta.memoryEvidence);
+  if(memoryEvidence && id.source==='native')memoryEvidence.source='platform';
   const binding={role,batch,runId:run.id,model:id.model,harness:id.harness,session,memoryControlsSha256,...progress,
     ...(declaredInput ? {declaredInput} : {}),...(memoryEvidence ? {memoryEvidence} : {}),
     sessionEvidence:id.source==='external'?(claimed?'declared':'unreported'):'recorded',source:id.source,controls:controlRecord(run,id),

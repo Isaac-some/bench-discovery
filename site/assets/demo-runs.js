@@ -2,7 +2,7 @@ import { controlVersion, externalControls, prepareExternalPlan, checkControlPlan
 import { sampleBrowserVideo } from './browser-frames.js';
 import { arithmeticAnswer } from './demo-arithmetic.js';
 import { scoreTeamAnswer } from './team-score.js';
-import { targetUrl, checkAsset, requestFor, readOutput, videoInputConfig, browserExecutionVersion, recordedBrowserVersion, controlledModelSettings } from './team-model-protocols.js';
+import { targetUrl, checkAsset, directAttachments, recordProvidedImage, requestFor, readOutput, videoInputConfig, browserExecutionVersion, recordedBrowserVersion, controlledModelSettings } from './team-model-protocols.js';
 
 const remoteProtocols = new Set(['openai-chat','openai-responses','anthropic','gemini']);
 
@@ -62,15 +62,19 @@ function base64(bytes) {
 async function partsFor(row, model, store, signal) {
   const parts = [{ text: row.sentInput }];
   let size = 0;
-  for (const asset of row.attachments) {
+  if (model.videoInput?.mode==='provided-images') row.providedImageInputs=[];
+  for (const asset of directAttachments(row.attachments,model,row.sampleId)) {
     const mime = checkAsset(asset, model);
     const { blob } = await store.get('assets', asset.id) || {};
     if (!blob || blob.type.split(';')[0].toLowerCase() !== mime)
       throw Error('找不到此题的附件或格式不匹配。');
     size += blob.size;
     if (size > 70 * 1024 * 1024) throw Error('本题附件超过内联请求容量，请使用较短片段。');
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()));
-    (row.rawAssetDigests ||= []).push(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join(''));
+    const bytes=new Uint8Array(await blob.arrayBuffer());
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    const sha256=Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('');
+    (row.rawAssetDigests ||= []).push(sha256);
+    if (row.providedImageInputs) recordProvidedImage(row,asset,bytes,sha256);
     if (mime.startsWith('video/') && model.videoInput?.mode === 'frames') {
       const frames = await sampleBrowserVideo(blob,model.videoInput.count,signal);
       (row.frameInputs ||= []).push({assetId:asset.id,seconds:frames.map(f => f.time)});
@@ -82,7 +86,7 @@ async function partsFor(row, model, store, signal) {
       (row.frameDigests ||= []).push(fingerprints);
       for (const f of frames) parts.push({text:'视频帧 · ' + f.time.toFixed(3) + ' 秒'},{mime:'image/jpeg',data:f.data});
     } else if (mime.startsWith('text/') || mime === 'application/json') parts.push({text:await blob.text()});
-    else parts.push({mime,data:base64(new Uint8Array(await blob.arrayBuffer()))});
+    else parts.push({mime,data:base64(bytes)});
   }
   return parts;
 }
@@ -265,7 +269,7 @@ async function snapshot(ids, model, store) {
       if (!rules.has(s.rule)) throw Error('包含未支持的评分规则。');
       if (model?.builtin && s.attachments?.length)
         throw Error('本地算术基线仅支持文本题。带附件的题目可选择支持该格式的访客模型，或回传外部结果。');
-      if (model) for (const asset of s.attachments || []) checkAsset(asset,model);
+      if (model) for (const asset of directAttachments(s.attachments || [],model,s.id)) checkAsset(asset,model);
       items.push({
         datasetId: id,
         sampleId: s.id,
@@ -290,13 +294,31 @@ async function snapshot(ids, model, store) {
 function gradeImport(run, outputs) {
   if (!Array.isArray(outputs) || outputs.length !== run.total)
     throw Error('回传结果必须覆盖全部可测题目，每题一条。');
-  const map = new Map(outputs.map((o) => [JSON.stringify([o?.datasetId, o?.sampleId]), o?.output]));
-  for (const row of run.items) {
-    const answer = map.get(JSON.stringify([row.datasetId, row.sampleId]));
-    if (typeof answer !== 'string' || !answer.trim()) throw Error('缺少有效文字回答：' + row.sampleId);
-    scoreRow(run, row, answer);
+  const map = new Map();
+  for (const entry of outputs) {
+    if (entry?.outcome === 'no-delivery') {
+      if (Object.hasOwn(entry,'output')) throw Error('未交付的题目不能同时回传原答。');
+      if (typeof entry.reason !== 'string' || !entry.reason.trim() || entry.reason.trim().length > 500)
+        throw Error('请填写未交付原因（1–500 字）。');
+    } else if (!entry || Object.hasOwn(entry,'outcome') || Object.hasOwn(entry,'reason') ||
+      typeof entry.output !== 'string' || !entry.output.trim() || new TextEncoder().encode(entry.output).length > 512 * 1024)
+      throw Error('外部原始回答为空或过大。');
+    const key = JSON.stringify([entry.datasetId,entry.sampleId]);
+    if (map.has(key)) throw Error('外部逐题结果包含重复题目。');
+    map.set(key,entry);
   }
-  finish(run, 'completed');
+  for (const row of run.items) {
+    const entry = map.get(JSON.stringify([row.datasetId,row.sampleId]));
+    if (!entry) throw Error('外部输出的评测集版本或题目 ID 与已选题目不符。');
+    if (entry.outcome === 'no-delivery') {
+      row.deliveryOutcome = entry.outcome;
+      row.deliveryReason = entry.reason.trim();
+      row.output = null;
+      row.score = null;
+      failRow(run,row,row.deliveryReason);
+    } else scoreRow(run,row,entry.output);
+  }
+  finish(run, run.errors === 0 ? 'completed' : run.scored === 0 ? 'failed' : 'partial');
 }
 async function start(data, external, store) {
   const requestId = data.draftId || data.requestId || crypto.randomUUID();
@@ -333,6 +355,7 @@ async function start(data, external, store) {
       if (!external) {
         if (!items.some(row => row.attachments.some(a => a.mime?.startsWith('video/')))) {
           if (model.videoInput.mode === 'frames') throw Error('抽帧仅适用于含视频附件的评测集。');
+          if (model.videoInput.mode === 'provided-images') throw Error('使用视频代理图仅适用于含视频附件的评测集。');
           delete model.videoInput;
         }
         if (!model.builtin) {
@@ -344,7 +367,7 @@ async function start(data, external, store) {
       }
       if (!external && !model.builtin) {
         const mimeCounts = {};
-        for (const row of items) for (const asset of row.attachments)
+        for (const row of items) for (const asset of directAttachments(row.attachments,model,row.sampleId))
           mimeCounts[asset.mime] = (mimeCounts[asset.mime] || 0) + 1;
         if (Object.entries(mimeCounts).some(([mime,n]) => data.attachmentCounts?.[mime] !== n))
           throw Error('附件数量已变更，请重新核对发送内容。');

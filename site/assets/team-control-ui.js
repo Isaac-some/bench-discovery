@@ -257,7 +257,7 @@ export function bindPlan(form, u, baseline, variable, plan, external) {
 function displaySetting(key, value) {
   if (key === 'prompt' && !value) return '只使用题面';
   if (value == null) return key === 'videoInput' ? '本题包无视频' : '未记录';
-  if (key === 'videoInput') return value.mode === 'frames' ? '均匀抽取 ' + value.count + ' 帧' : '原视频直传';
+  if (key === 'videoInput') return value.mode === 'provided-images' ? '随工单提供的 JPEG 代理图' : value.mode === 'frames' ? '均匀抽取 ' + value.count + ' 帧' : '原视频直传';
   if (Array.isArray(value)) return value.join('、');
   return String(value);
 }

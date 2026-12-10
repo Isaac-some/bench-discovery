@@ -1,3 +1,4 @@
+import { nativeId, toolkitDetails, toolkitPicker, bindToolkitPicker } from './team-native-ui.js';
 import { parseObservationSeconds, observationSummary, checkpointEditor, bindCheckpointEditor } from './team-lift-timing-ui.js';
 const apiPath = '/api/team/lift';
 const projectPath = id => '#/tasks/lift?' + new URLSearchParams({ project: id });
@@ -75,16 +76,17 @@ export async function mountLiftSetup(root, u, search) {
     const [project, runs] = await Promise.all([u.api(apiPath + '/' + encodeURIComponent(id)), u.api('/api/team/runs')]);
     return showProject(root, u, project, runs, search);
   }
-  const [projects, datasets, models] = await Promise.all([apiPath, '/api/team/datasets', '/api/team/models'].map(path => u.api(path)));
+  const [projects, datasets, models, native] = await Promise.all([u.api(apiPath),u.api('/api/team/datasets'),
+    u.api('/api/team/models'),u.publicDemo ? null : u.api('/api/team/native-runners')]);
   const from = search.get('from');
   const previous = from ? await u.api(apiPath + '/' + encodeURIComponent(from)) : null;
-  return showSetup(root, u, projects.projects, datasets, models, previous, search.get('dataset'));
+  return showSetup(root, u, projects.projects, datasets, models, previous, search.get('dataset'),native?.toolkits || []);
 }
 
 const sessionLabels = {fresh: '新会话 · 冷启动', persistent: '新会话 · 加载项目记忆'};
 const harnessExamples = ['Hermes Agent', 'Claude Code', 'OpenCode', 'Codex CLI', 'DeepSeek Harness', '多轮直连'];
 
-function showSetup(root, u, projects, datasets, models, previous, initialDataset) {
+function showSetup(root, u, projects, datasets, models, previous, initialDataset,toolkits) {
   const usableModels = [...new Set(models.filter(m => m.enabled && !m.builtin).map(m => m.modelId).filter(Boolean))];
   const header = pageHead('生产对照项目', '先跑裸模型，再用同一模型和工单对照框架或会话记忆。');
   const sidebar = '<aside class="lift-directory-wrap">' + savedProjects(u,projects) +
@@ -112,6 +114,7 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
     u.esc(previous?.harness || '') + '"><datalist id="lift-harnesses">' + options(u, harnessExamples.map(h => [h,h])) +
     '</datalist></label><label class="field">第二阶段会话<select name="session">' +
     options(u, Object.entries(sessionLabels), previous?.session || 'fresh') + '</select></label></div>' +
+    (u.publicDemo ? '' : toolkitPicker(toolkits,u))+
     '<small class="subtle" data-memory hidden>可从冷启动项目复用裸模型答卷。另记录原生记忆写入、加载与人工重新讲解次数。</small></fieldset>' +
     '<details class="lift-extra"><summary>通过门槛、观察时刻与业务约定</summary><div class="form-grid"><label class="field">单题通过分数（满分 100）<input name="passScore" type="number" min="0" max="100" required step="any" value="' +
     u.esc(previous?.passScore ?? 100) + '"></label><label class="field">业务约定（选填）<input name="notes" maxlength="600" placeholder="交付条件、规则版本或人工介入方式" value="' +
@@ -122,6 +125,7 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
 
   const form = root.querySelector('form'), preview = form.querySelector('[data-preview]'), error = form.querySelector('[role=alert]');
   const fields = formInputs(form);
+  const selectedToolkit=u.publicDemo?()=>null:bindToolkitPicker(form,toolkits,u,previous?.toolkit);
   if (previous?.scenario) {
     for (const [key,value] of Object.entries(previous.scenario))
       if (value != null && form.elements.namedItem(key)) form.elements.namedItem(key).value = value;
@@ -138,6 +142,8 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
     error.textContent = '';
     const data = Object.fromEntries(['name','datasetId','model','harness','session','notes'].map(k => [k,fields.text(k)]));
     data.passScore = fields.number('passScore');
+    const toolkit=selectedToolkit();
+    if (toolkit) data.toolkit=toolkit;
     try {
       const times = parseObservationSeconds(fields.text('observationSeconds'));
       if (times.length) data.observationSeconds = times;
@@ -151,6 +157,7 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
       preview.innerHTML = '<section class="control-summary stack"><h2>预检结果</h2><p>' + u.esc(plan.model) + ' · ' +
         u.esc(datasets.find(d => d.id === plan.datasetId)?.name || plan.datasetId) + ' · 版本 ' + u.esc(plan.datasetVersion) + ' · ' + u.esc(plan.sampleIds.length) + ' 道可测题' +
         '</p><p>裸模型 → ' + u.esc(plan.harness) + ' · ' + u.esc(sessionLabels[plan.session]) + '</p>' + observationSummary(plan.observationSeconds,u) +
+        (plan.toolkit ? toolkitDetails(plan.toolkit,u) : '')+
         (result.warnings?.length ? '<ul>' + result.warnings.map(x => '<li>' + u.esc(x) + '</li>').join('') + '</ul>' : '') + costs +
         '<p class="subtle">登记后可打开执行入口或绑定真实回传的任务。预检和登记均不调用模型。</p>' +
         '<div><button type="button" class="primary">冻结并登记项目</button></div></section>';
@@ -184,7 +191,7 @@ function taskLink(project, role, route) {
 
 function runOptions(u, runs, project) {
   return options(u, [['','选择同题集的已结束任务'], ...runs.filter(r =>
-    ['direct','external'].includes(r.source) && ['completed','partial','failed','cancelled'].includes(r.status) &&
+    ['direct','external','native'].includes(r.source) && r.memoryMode !== 'teach' && ['completed','partial','failed','cancelled'].includes(r.status) &&
       r.datasets?.length === 1 && r.datasets[0].id === project.datasetId && r.datasets[0].version === project.datasetVersion
   ).map(r => [r.id, r.name + ' · ' + (r.source === 'external' ? '外部回传' : '平台执行') + ' · ' + r.id])]);
 }
@@ -193,7 +200,17 @@ async function showProject(root, u, p, runs, search) {
   const [allModels, list, datasets] = await Promise.all([u.api('/api/team/models'), u.api(apiPath), u.api('/api/team/datasets')]);
   const dataset = datasets.find(d => d.id === p.datasetId && d.version === p.datasetVersion);
   const registered = allModels.filter(m => m.enabled && !m.builtin && m.modelId === p.model);
-  const localArm = dataset && !Object.keys(dataset.attachmentCounts || {}).length && !u.publicDemo && registered.some(m => m.openCode) && /^(?:OpenCode|OpenCode 1\.19\.6)$/i.test(p.harness) && p.session === 'fresh';
+  const hermesMemory = !u.publicDemo && p.session === 'persistent' && nativeId(p.harness)==='hermes';
+  const memoryState = p.nativeMemory;
+  const nativeArm = !u.publicDemo && (p.session === 'fresh' ? Boolean(nativeId(p.harness)) : hermesMemory && memoryState?.status==='ready');
+  function teachingPanel() {
+    if (!hermesMemory) return '';
+    const task = memoryState?.runId ? '<a class="text-link" href="'+u.esc(runPath(memoryState.runId))+'">查看教学任务与回执</a>' : '';
+    const start = '<a class="secondary" href="'+u.esc(taskLink(p,'variant','native')+'&memoryMode=teach')+'">填写简报并教学</a>';
+    const label = ({ready:'项目记忆已写入',teaching:'教学运行中',empty:'尚未教学'})[memoryState?.status] || '状态待确认';
+    return '<div class="control-summary"><h3>Hermes 首次教学</h3><p>'+label+'。教学单独留存，配对工单使用新会话。</p><div class="row wrap">'+
+      (memoryState?.status==='empty'?start:'')+task+'</div></div>';
+  }
   const memoryTools = p.session === 'persistent' ? await import('./team-lift-memory.js') : null;
   const refs = p.bindings || [];
   const baselineIds = new Set(refs.filter(b => b.role === 'baseline').map(b => b.runId));
@@ -203,16 +220,16 @@ async function showProject(root, u, p, runs, search) {
     '<p class="subtle">尚未绑定任务。</p>';
   function stage(role) {
     const bare = role === 'baseline';
-    const localReady = dataset && (bare ? registered.length > 0 : localArm);
+    const localReady = dataset && (bare ? registered.length > 0 : nativeArm);
     if (!bare && !baselineIds.size) return '<div class="control-summary"><strong>再跑 ' + u.esc(p.harness) +
       '</strong><p>' + u.esc(p.model) + ' · ' + u.esc(sessionLabels[p.session]) +
       '</p><small class="subtle">绑定本批裸模型任务后，开放框架执行与外部回传入口。</small></div>';
     return '<div class="control-summary"><strong>' + (bare ? '先跑裸模型' : '再跑 ' + u.esc(p.harness)) + '</strong><p>' +
       (bare ? u.esc(p.model) + ' · 直接作答' : u.esc(p.model) + ' · ' + u.esc(sessionLabels[p.session])) + '</p><div class="row wrap">' +
-      (localReady ? '<a class="text-link" href="' + u.esc(taskLink(p,role,'new')) + '">' +
-        (u.publicDemo ? '打开浏览器执行表单' : '打开本机执行表单') + '</a>' : '') +
+      (localReady ? '<a class="text-link" href="' + u.esc(taskLink(p,role,bare ? 'new' : 'native')) + '">' +
+        (u.publicDemo ? '打开浏览器执行表单' : bare ? '打开本机执行表单' : hermesMemory ? '加载项目记忆运行 Hermes' : '运行本机原生框架') + '</a>' : '') +
       '<a class="text-link" href="' + u.esc(taskLink(p,role,'external')) + '">回传外部真实原答</a></div><small class="subtle">' +
-      (localReady ? '打开表单后确认执行配置。' : (bare ? '当前没有启用的匹配模型。' : '此条件需由外部框架执行后回传。')) +
+      (localReady ? '打开表单后确认执行配置。' : (bare ? '当前没有启用的匹配模型。' : hermesMemory ? '首次教学完成并取得写入回执后，可从本机启动。' : '此条件需由外部框架执行后回传。')) +
       '</small></div>';
   }
   root.innerHTML = pageHead(u.esc(p.name), '已冻结的对照项目') +
@@ -221,11 +238,12 @@ async function showProject(root, u, p, runs, search) {
     '<a class="text-link" href="#/datasets/' + u.esc(encodeURIComponent(p.datasetId)) + '">查看评测集</a> · ' +
     u.esc(p.datasetVersion) + ' · ' + u.esc(p.sampleIds.length) + ' 道已冻结题 · 单题通过分数 ' + u.esc(p.passScore) + ' / 100</p>' +
     (p.notes ? '<p>' + u.esc(p.notes) + '</p>' : '') + observationSummary(p.observationSeconds,u) +
+    (!u.publicDemo || p.toolkit ? toolkitDetails(p.toolkit,u) : '')+
     '<div class="row wrap"><a class="text-link" href="#/tasks/lift?' + u.esc(new URLSearchParams({from:p.id}).toString()) +
     '">复用配置建立新对照</a><a class="text-link" href="#/tasks/lift">查看所有项目</a></div></section>' +
     '<section class="panel pad stack"><h2>执行与绑定</h2><div><button type="button" class="secondary" data-input-bundle>下载冻结工单与附件</button>' +
     '<p class="subtle">裸模型和框架共用一份 ZIP，内含题面、作答格式、原始素材及可回传的空白答卷。</p>' +
-    '<p class="error" data-bundle-error role="alert"></p></div><div class="control-grid">' + stage('baseline') + stage('variant') + '</div>' +
+    '<p class="error" data-bundle-error role="alert"></p></div>' + teachingPanel() + '<div class="control-grid">' + stage('baseline') + stage('variant') + '</div>' +
     bindings +
     (shared.length ? '<p>使用同一裸模型任务的对照 · ' + shared.map(other => '<a class="text-link" href="' + u.esc(projectPath(other.id)) + '">' +
       u.esc(other.name) + '</a>').join(' · ') + '</p>' : '') +
@@ -253,6 +271,12 @@ async function showProject(root, u, p, runs, search) {
         const response = await fetch(path,{redirect:'error'});
         if (!response.ok) throw Error('附件读取失败。');
         return response.blob();
+      }, async toolkit=>{
+        if(u.publicDemo)throw Error('请从登记工具的团队工作区导出此版本。');
+        const url='/api/team/native-toolkits/'+encodeURIComponent(toolkit.id)+'?'+new URLSearchParams({sha256:toolkit.sha256});
+        const response=await fetch(url,{redirect:'error'});
+        if(!response.ok)throw Error('无法取得已冻结的工具文件');
+        return response.blob();
       });
       if (!root.isConnected) return;
       const link = document.createElement('a'), url = URL.createObjectURL(zip);
@@ -277,6 +301,7 @@ async function showProject(root, u, p, runs, search) {
     showMemoryFields();
   }
   form.elements.batch.oninput = updateRole;
+  if (search.has('batch')) form.elements.batch.value = search.get('batch');
   updateRole();
   if (search.has('run')) {
     const requested = search.get('run');

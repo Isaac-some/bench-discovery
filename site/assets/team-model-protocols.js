@@ -46,6 +46,21 @@ export function checkAsset(asset, model) {
   return mime;
 }
 
+const mediaType = asset => (asset.mime || '').split(';')[0].toLowerCase();
+export function directAttachments(attachments, model, sampleId) {
+  if (model.videoInput?.mode !== 'provided-images') return attachments;
+  const images = attachments.filter(a=>mediaType(a)==='image/jpeg');
+  if (attachments.some(a=>mediaType(a).startsWith('video/')) && !images.length)
+    throw Error('题目 '+sampleId+' 含视频，缺少随工单提供的 JPEG 代理图。');
+  return images;
+}
+
+// The digest identifies the same unmodified bytes used to build the outgoing image part.
+export function recordProvidedImage(row,asset,bytes,sha256) {
+  if (bytes[0]!==0xff || bytes[1]!==0xd8 || bytes[2]!==0xff) throw Error('代理图不是有效的 JPEG：'+asset.name);
+  row.providedImageInputs.push({assetId:asset.id,name:asset.name,sha256});
+}
+
 export function requestFor({ protocol, modelId }, parts, apiKey) {
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) {
@@ -131,6 +146,7 @@ export function readOutput(protocol, data) {
 
 export function videoInputConfig(value) {
   if (!value || value.mode === 'direct') return {mode:'direct'};
+  if (value.mode === 'provided-images') return {mode:'provided-images'};
   if (value.mode !== 'frames' || !Number.isInteger(value.count) || value.count < 1 || value.count > 16)
     throw Error('请选择直接输入，或为每段视频均匀抽取 1 至 16 张图片。');
   return {mode:'frames',count:value.count};
@@ -142,6 +158,7 @@ export function frameTimes(duration, count) {
 }
 
 export function videoInputVersion(model, environment) {
+  if (model.videoInput?.mode==='provided-images') return model.modelId+' · 工单 JPEG 代理图 v1';
   return model.videoInput?.mode === 'frames'
     ? model.modelId + ' · 均匀抽帧 ' + model.videoInput.count + ' 张 · ' + environment + ' v1'
     : model.modelId;

@@ -19,7 +19,7 @@ export function liftWikiPage(project, coldProjects = []) {
   const name = project.name + ' · 框架对照';
   const timelineCount = comparison.timeline?.length || 0;
   const summary = project.model + ' 在同一题集版本下完成 ' + batches.size + ' 组配对登记。对照框架为 ' +
-    project.harness + (project.session === 'persistent' ? '，冻结方案为新会话加载项目记忆。执行者提供的事件编号和人工介入情况见依据。' : '，冻结方案为冷启动。') +
+    project.harness + (project.session === 'persistent' ? '，冻结方案为新会话加载项目记忆。教学任务、事件来源和人工介入情况见依据。' : '，冻结方案为冷启动。') +
     (graded ? '有双侧分数的 ' + graded + ' 项中，纠正 ' + counts.corrected + ' 项，新引入错误 ' + counts.regressed +
       ' 项；其中 ' + verifiedPaired + ' 项有两侧可核验的运行依据。' : '目前没有双侧均可评分的题目。') +
     (timelineCount ? '分时交付列有 ' + timelineCount + ' 个批次时刻，逐条保留观测来源和原任务。' : '');
@@ -27,11 +27,29 @@ export function liftWikiPage(project, coldProjects = []) {
     url:'#/tasks/lift?project=' + encodeURIComponent(project.id) },
   ...cited.map(b => ({ id:b.role + '-' + b.batch, source:'第 ' + b.batch + ' 批 · ' + (b.role === 'baseline' ? '模型基线' : '框架变体'),
     url:'#/tasks/' + encodeURIComponent(b.runId), quote:'打开该批次留存的逐题原答和评分。' }))];
+  for (const b of cited) {
+    const reasons = new Map();
+    for (const unit of b.units || []) {
+      if (unit.deliveryOutcome !== 'no-delivery') continue;
+      const ids = reasons.get(unit.deliveryReason) || [];
+      ids.push(unit.sampleId);
+      reasons.set(unit.deliveryReason,ids);
+    }
+    for (const [reason,ids] of reasons) citations.push({
+      id:'no-delivery-'+b.runId+'-'+ids[0],source:'第 '+b.batch+' 批 · '+(b.role==='baseline'?'模型基线':'框架变体')+' · 未交付',
+      quote:ids.join('、')+' · 未评分。执行者填报原因：'+reason,url:'#/tasks/'+encodeURIComponent(b.runId)
+    });
+  }
   citations.push(...checkpointCitations(project,comparison));
   if (project.session==='persistent') {
-    for (const binding of paired) citations.push({id:'memory-'+binding.batch,source:'第 '+binding.batch+' 批 · 原生记忆证据',
-      url:'#/tasks/lift?project='+encodeURIComponent(project.id),
-      quote:memoryEvidenceLines(binding,project.id).join('。')+'。平台未独立核验记忆事件。'});
+    for (const binding of paired) {
+      const native = binding.memoryEvidence?.source === 'platform';
+      citations.push({id:'memory-'+binding.batch,source:'第 '+binding.batch+' 批 · 原生记忆证据',
+        url:'#/tasks/'+encodeURIComponent(binding.runId),quote:memoryEvidenceLines(binding,project.id).join('。')+
+          (native?'。':binding.memoryEvidence ? '。事件编号由执行者提供，平台未独立核验。' : '。')});
+      if (native) citations.push({id:'teach-'+binding.batch,source:'第 '+binding.batch+' 批 · 首次教学回执',
+        url:'#/tasks/'+encodeURIComponent(binding.memoryEvidence.teachingRef),quote:'查看原生写入对象与教学会话编号。'});
+    }
     for (const row of memoryObservations(project,coldProjects)) citations.push({id:'cold-'+row.coldId+'-'+row.batch,
       source:'第 '+row.batch+' 批 · 同框架冷启动对照',url:'#/tasks/'+encodeURIComponent(row.coldRunId),
       quote:(row.reason?'冷暖差值暂缺 · '+row.reason:'双侧有分 '+row.paired+' / '+row.items.length+' 项。改善 '+row.corrected+' 项，回退 '+row.regressed+' 项')+

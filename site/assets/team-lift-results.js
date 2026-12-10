@@ -44,7 +44,7 @@ function sources(project, u) {
     '<div class="table-wrap"><table class="data-table"><thead><tr><th>批次 / 原任务</th><th>执行条件</th><th>执行耗时</th><th>费用与来源</th></tr></thead><tbody>' +
     refs.map(b => '<tr><td>批次 ' + u.esc(b.batch) + '<small><a class="text-link" href="' + taskUrl(b.runId) + '">查看原任务 · ' + u.esc(b.runId) +
       '</a></small></td><td>' + (b.role === 'baseline' ? '裸模型' : u.esc(project.harness)) +
-      '<small>' + u.esc(({external:'外部回传',direct:'平台执行',archive:'公开运行档案'})[b.source] || '来源未记录') + ' · ' +
+      '<small>' + u.esc(({external:'外部回传',direct:'平台执行',native:'本机原生框架',archive:'公开运行档案'})[b.source] || '来源未记录') + ' · ' +
       (b.verified ? '执行身份已核实' : '执行身份未完整核实') + '</small></td><td>' + (Number.isFinite(b.elapsedMs) ? duration(b.elapsedMs) : '墙钟耗时未记录') +
       (Number.isFinite(b.itemDurationTotalMs) ? '<small>逐题耗时合计 ' + duration(b.itemDurationTotalMs) + '</small>' : '') +
       '</td><td>' + usd(b.costUsd) + (b.costSource ? '<small>' + u.esc(b.costSource) + '</small>' : '') + '</td></tr>').join('') +
@@ -57,7 +57,8 @@ function memoryPanel(project, coldProjects, u) {
   const comparisons=memoryObservations(project,coldProjects);
   const link = (runId,label) => '<a class="text-link" href="' + taskUrl(runId) + '">' + label + '</a>';
   const logs=variants.map(b=>'<details><summary>批次 '+u.esc(b.batch)+' · '+
-    u.esc(memoryEvidenceLines(b,project.id)[0])+'</summary><p>'+link(b.runId,'打开框架任务')+'</p><ul>'+
+    u.esc(memoryEvidenceLines(b,project.id)[0])+'</summary><p>'+link(b.runId,'打开框架任务')+
+    (b.memoryEvidence?.source==='platform' ? ' · '+link(b.memoryEvidence.teachingRef,'打开首次教学任务') : '')+'</p><ul>'+
     memoryEvidenceLines(b,project.id).slice(1).map(line=>'<li>'+u.esc(line)+'</li>').join('')+'</ul></details>').join('');
   const score=n=>Number.isFinite(n)?fmt(n):'未判分';
   const pairs=comparisons.map(row=>{
@@ -71,7 +72,7 @@ function memoryPanel(project, coldProjects, u) {
       ' 项有双侧分数</summary><div class="table-wrap"><table class="data-table"><thead><tr><th>题号</th><th>冷启动</th><th>加载记忆</th></tr></thead><tbody>'+
       rows+'</tbody></table></div></details></div>';
   }).join('');
-  return '<section class="panel pad stack"><h2>原生记忆证据</h2><p>本项目计划在新会话加载项目记忆。下列记录编号来自执行者，平台未独立核验事件内容。</p>'+
+  return '<section class="panel pad stack"><h2>原生记忆证据</h2><p>逐批核对教学会话、加载会话与对应的记忆对象。每批列出记录来源和人工介入次数。</p>'+
     (logs || '<p class="subtle">尚未绑定记忆框架任务。</p>')+
     '<h3>同框架冷启动与加载记忆</h3>'+
     (pairs || '<p>等待同模型、同框架、同一题集版本及达标线的冷启动项目。两个项目还需在同批次复用同一裸模型任务。</p>')+'</section>';
@@ -83,6 +84,17 @@ export function mountLiftResults(root, u, project, coldProjects = []) {
   const counts = comparison?.counts || {};
   const hasWiki = project.bindings?.some(v => v.role==='variant' &&
     project.bindings.some(b => b.batch===v.batch && b.role==='baseline'));
+  const missing = new Map();
+  for (const binding of project.bindings || []) {
+    for (const unit of binding.units || []) if (unit.deliveryOutcome === 'no-delivery')
+      missing.set(JSON.stringify([binding.batch,binding.role,unit.sampleId]),{reason:unit.deliveryReason,runId:binding.runId});
+  }
+  function itemScore(item, role) {
+    const score = item[role + 'Score'];
+    if (Number.isFinite(score)) return fmt(score);
+    const gap = missing.get(JSON.stringify([item.batch,role,item.sampleId]));
+    return gap ? '未交付 · 未评分<small>' + u.esc(gap.reason) + '</small><a class="text-link" href="' + taskUrl(gap.runId) + '">查看原任务</a>' : '未判分';
+  }
   const wikiLink = '<a class="text-link" href="#/wiki?' + u.esc(new URLSearchParams({id:'lift-'+project.id}).toString()) + '">查看 Wiki 记录</a>';
   const paired = comparison?.paired || 0;
   const expected = comparison?.expected || 0;
@@ -128,8 +140,8 @@ export function mountLiftResults(root, u, project, coldProjects = []) {
     }
     target.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>批次 / 题号</th><th>裸模型得分</th><th>框架得分</th><th>变化</th><th>核验状态</th></tr></thead><tbody>' +
       rows.slice(0,visibleCount).map(i => '<tr><td>' + u.esc(i.batch) + ' / ' + u.esc(i.sampleId) +
-        '</td><td>' + (Number.isFinite(i.baselineScore) ? fmt(i.baselineScore) : '未判分') +
-        '</td><td>' + (Number.isFinite(i.variantScore) ? fmt(i.variantScore) : '未判分') +
+        '</td><td>' + itemScore(i,'baseline') +
+        '</td><td>' + itemScore(i,'variant') +
         '</td><td>' + u.esc(groups[i.status]?.[0] || i.status) + '</td><td>' + (i.verified ? '已核实' : '未完整核实') + '</td></tr>').join('') +
       '</tbody></table></div>' + (rows.length > visibleCount ? '<button type="button" class="secondary" data-more>显示更多题目</button>' : '');
     const more = target.querySelector('[data-more]');
