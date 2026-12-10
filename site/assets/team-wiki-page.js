@@ -36,7 +36,7 @@ function webUrl(value) {
 function openLink(url, esc) {
   if (typeof url === 'string' && /^#\/tasks\/lift\?project=[\w-]+$/.test(url))
     return '<a class="wk-original" href="' + esc(url) + '">打开逐题对照 →</a>';
-  if (typeof url === 'string' && /^#\/discover\?view=harnesses&sports=[a-z0-9-]+$/.test(url))
+  if (typeof url === 'string' && /^#\/discover\?view=harnesses&(?:sports|study)=[a-z0-9-]+$/.test(url))
     return '<a class="wk-original" href="' + esc(url) + '">查看实测结果 →</a>';
   if (typeof url === 'string' && /^#\/(tasks|datasets)\/[\w-]+$/.test(url))
     return '<a class="wk-original" href="' + esc(url) + '">查看' + (url.startsWith('#/tasks/') ? '运行记录' : '题面与素材') + ' →</a>';

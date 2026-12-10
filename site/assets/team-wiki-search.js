@@ -32,7 +32,7 @@ export function termsFor(query) {
     if (group.some((t) => normalized.includes(textOf(t)))) words.push(...group.map(textOf));
   return [...new Set(words)].slice(0, 40);
 }
-export function rankWiki(searchable, requestedQuery, terms, stages, citationFilter) {
+export function rankWiki(searchable, requestedQuery, terms, stages, citationFilter, librarySearch = false) {
   const typeTests = Object.entries({
     model: /模型|\bmodels?\b/i,
     mcp: /\bmcp\b/i,
@@ -111,7 +111,9 @@ export function rankWiki(searchable, requestedQuery, terms, stages, citationFilt
       qualifiedId(row.p.id).split('/')[0] !== textOf(specifiedPublisher)
     )
       continue;
-    if (requestedKinds.length && !requestedKinds.includes(row.p.kind)) continue;
+    const namedMeasurement = librarySearch && row.p.kind === 'measurement' && requestedQuery.trim().length >= 4 &&
+      row.title.includes(textOf(requestedQuery.trim()));
+    if (requestedKinds.length && !requestedKinds.includes(row.p.kind) && !namedMeasurement) continue;
     if (smallOnly && row.p.kind === 'model' && !row.p.tags?.includes('小模型')) continue;
     const matched = terms.filter((t) => asciiWords.has(t) ? asciiWords.get(t).test(row.text) : row.text.includes(t));
     if (matched.length) {

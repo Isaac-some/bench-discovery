@@ -1,3 +1,4 @@
+import { lowCostEntry, lowCostPanel, readLowCostEvidence } from './team-low-cost.js';
 import { readSportsEvidence, sportsPanel } from './team-flash-sports.js';
 import { readHarnessResults } from './team-harness-results.js';
 import { harnesses, harnessPanel, matchesHarness } from './team-harnesses.js';
@@ -725,10 +726,12 @@ export async function mountDiscovery(root, { ui, params }) {
     limit: 16,
   });
   const sportsId = view === 'harnesses' ? params.get('sports') : null;
-  const [result, evaluation, sports] = await Promise.all([
+  const studyId = view === 'harnesses' ? params.get('study') : null;
+  const [result, evaluation, sports, study] = await Promise.all([
     api(endpoint + '?' + query),
-    view === 'harnesses' && !sportsId ? readHarnessResults().catch(() => null) : null,
+    view === 'harnesses' && !sportsId && !studyId ? readHarnessResults().catch(() => null) : null,
     sportsId ? readSportsEvidence().catch(() => null) : null,
+    studyId ? readLowCostEvidence().catch(() => null) : null,
   ]);
   const home =
     !Object.keys(facetValues).length &&
@@ -786,7 +789,7 @@ export async function mountDiscovery(root, { ui, params }) {
       )
       .join('') +
     '</nav>' +
-    (view === 'harnesses' ? sportsPanel(sportsId, sports, esc, options.q) + (sportsId ? '' : harnessPanel(options.q, esc, evaluation)) : view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
+    (view === 'harnesses' ? (studyId ? lowCostPanel(studyId, study, esc) : lowCostEntry(options.q) + sportsPanel(sportsId, sports, esc, options.q) + (sportsId ? '' : harnessPanel(options.q, esc, evaluation))) : view === 'daily' ? dailyPanel(editions, params.get('date'), esc) : view === 'boards'
       ? boardPanel(result, detail, options, esc, true)
       : view === 'sites' ? sitePanel(result, esc, true)
       : view === 'audit'

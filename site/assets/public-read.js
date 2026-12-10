@@ -59,7 +59,7 @@ export async function publicRead(path) {
   if (pathname === '/api/team/wiki') {
     const query = (q.get('q') || '').trim().slice(0,300);
     const rows = await load('wiki-search');
-    const {pool} = rankWiki(rows,query,termsFor(query),[]);
+    const {pool} = rankWiki(rows,query,termsFor(query),[],undefined,true);
     return {total:pool.length,hits:pool.slice(0,12).map(r=>r.row.p)};
   }
   throw Error('没有找到公开资料');

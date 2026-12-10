@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek-v4.1-flash",
+  "runs": [
+    {
+      "id": "ee9a7c5e-ddb0-44e2-95e0-35222ff96ffc",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "sport",
+      "split": "calibration",
+      "datasetVersion": "159891a5ca29",
+      "finishedDate": "2026-12-10",
+      "status": "partial",
+      "elapsedMs": 26614,
+      "sourceSha256": "6ddedd11400abc709728676a1902b6c44c0fe2f4a0e64cce46944341cb5c0ad4",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "SP-C1",
+          "confirmed": true,
+          "score": 100,
+          "fields": {
+            "wholeJson": 100,
+            "reviewId": 100,
+            "start": 100,
+            "end": 100,
+            "roi": 100,
+            "duplicate": 100,
+            "invalid": 100,
+            "needs_review": 100,
+            "rejected": 100
+          },
+          "atMs": 10976,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SP-C2",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null,
+            "reviewId": null,
+            "start": null,
+            "end": null,
+            "roi": null,
+            "duplicate": null,
+            "invalid": null,
+            "needs_review": null,
+            "rejected": null
+          },
+          "atMs": 26590,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": null,
+          "fileContent": null
+        },
+        {
+          "id": "SP-C3",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null,
+            "reviewId": null,
+            "start": null,
+            "end": null,
+            "roi": null,
+            "duplicate": null,
+            "invalid": null,
+            "needs_review": null,
+            "rejected": null
+          },
+          "atMs": 26611,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": null,
+          "fileContent": null
+        }
+      ],
+      "trace": [],
+      "costUsd": 0.01348016,
+      "costSource": "gateway-matched",
+      "billing": {
+        "attempts": 2,
+        "completed": 2,
+        "metered": 2,
+        "knownTokens": 6531
+      },
+      "costWindows": 2
+    },
+    {
+      "id": "ab61d926-c0a7-4b70-a3da-6fe5d471be59",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "sport",
+      "split": "calibration",
+      "datasetVersion": "51e79c963e7c",
+      "finishedDate": "2026-12-10",
+      "status": "completed",
+      "elapsedMs": 21805,
+      "sourceSha256": "2f651003bccf798bd3bae729c7823953538f49ee9d86cca3c0f6c210f3251c89",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "SP-C2",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "reviewId": 0,
+            "start": 0,
+            "end": 0,
+            "roi": 0,
+            "duplicate": 0,
+            "invalid": 0,
+            "needs_review": 0,
+            "rejected": 0
+          },
+          "atMs": 9072,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "frozen-extract",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SP-C3",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "reviewId": 0,
+            "start": 0,
+            "end": 0,
+            "roi": 0,
+            "duplicate": 0,
+            "invalid": 0,
+            "needs_review": 0,
+            "rejected": 0
+          },
+          "atMs": 21801,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "frozen-extract",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        }
+      ],
+      "trace": [],
+      "costUsd": 0.01252832,
+      "costSource": "gateway-matched",
+      "billing": {
+        "attempts": 2,
+        "completed": 2,
+        "metered": 2,
+        "knownTokens": 6429
+      },
+      "costWindows": 2
+    },
+    {
+      "id": "2af7d53b-284d-4c80-88e0-85a787cbafea",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "sport",
+      "split": "formal",
+      "datasetVersion": "d24c1316a695",
+      "finishedDate": "2026-12-10",
+      "status": "completed",
+      "elapsedMs": 38124,
+      "sourceSha256": "c1c494fb008947510c353a5a4d86edf361bf404532ebea123c1cc1a6b54f83f9",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "SP-F1",
+          "confirmed": true,
+          "score": 100,
+          "fields": {
+            "wholeJson": 100,
+            "reviewId": 100,
+            "start": 100,
+            "end": 100,
+            "roi": 100,
+            "duplicate": 100,
+            "invalid": 100,
+            "needs_review": 100,
+            "rejected": 100
+          },
+          "atMs": 12452,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SP-F2",
+          "confirmed": true,
+          "score": 100,
+          "fields": {
+            "wholeJson": 100,
+            "reviewId": 100,
+            "start": 100,
+            "end": 100,
+            "roi": 100,
+            "duplicate": 100,
+            "invalid": 100,
+            "needs_review": 100,
+            "rejected": 100
+          },
+          "atMs": 25769,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SP-F3",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "reviewId": 0,
+            "start": 0,
+            "end": 0,
+            "roi": 0,
+            "duplicate": 0,
+            "invalid": 0,
+            "needs_review": 0,
+            "rejected": 0
+          },
+          "atMs": 38097,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "frozen-extract",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        }
+      ],
+      "trace": [],
+      "costUsd": 0.02034554,
+      "costSource": "gateway-matched",
+      "billing": {
+        "attempts": 3,
+        "completed": 3,
+        "metered": 3,
+        "knownTokens": 9926
+      },
+      "costWindows": 3
+    },
+    {
+      "id": "af248a54-8c2b-439b-b9c2-2555d48589f1",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "storyboard",
+      "split": "calibration",
+      "datasetVersion": "40494e56b302",
+      "finishedDate": "2026-12-10",
+      "status": "partial",
+      "elapsedMs": 50639,
+      "sourceSha256": "662c880b99abf7d34d4bbb5fc90ff9079b23e50cf97a563205a618556b5dd5f4",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "SB-C1",
+          "confirmed": true,
+          "score": 100,
+          "fields": {
+            "wholeJson": 100,
+            "shotCount": 100,
+            "shot": 100,
+            "start": 100,
+            "end": 100,
+            "middle": 100
+          },
+          "atMs": 16047,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "shotCount": 100,
+              "shot": 100,
+              "start": 100,
+              "end": 100,
+              "middle": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SB-C2",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "shotCount": 0,
+            "shot": 0,
+            "start": 0,
+            "end": 0,
+            "middle": 0
+          },
+          "atMs": 30563,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "shotCount": 100,
+              "shot": 100,
+              "start": 100,
+              "end": 100,
+              "middle": 100
+            },
+            "parse": "frozen-extract",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SB-C3",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null,
+            "shotCount": null,
+            "shot": null,
+            "start": null,
+            "end": null,
+            "middle": null
+          },
+          "atMs": 50638,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": null,
+          "fileContent": null
+        }
+      ],
+      "trace": [],
+      "costUsd": null,
+      "costSource": null,
+      "billing": {
+        "attempts": 3,
+        "completed": 2,
+        "metered": 2,
+        "knownTokens": 6781
+      }
+    },
+    {
+      "id": "5fe0fac5-3190-441d-a58e-9343879978f7",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "storyboard",
+      "split": "formal",
+      "datasetVersion": "94d8dfdee9a9",
+      "finishedDate": "2026-12-10",
+      "status": "failed",
+      "elapsedMs": 272,
+      "sourceSha256": "7a42ed590f65c5f417871bab7e9e24b0ab48ca40f46f89c7dab50fe1919fe76c",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": false,
+      "items": [
+        {
+          "id": "SB-F1",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null,
+            "shotCount": null,
+            "shot": null,
+            "start": null,
+            "end": null,
+            "middle": null
+          },
+          "atMs": 150,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": null,
+          "fileContent": null
+        },
+        {
+          "id": "SB-F2",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null,
+            "shotCount": null,
+            "shot": null,
+            "start": null,
+            "end": null,
+            "middle": null
+          },
+          "atMs": 226,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": null,
+          "fileContent": null
+        },
+        {
+          "id": "SB-F3",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null,
+            "shotCount": null,
+            "shot": null,
+            "start": null,
+            "end": null,
+            "middle": null
+          },
+          "atMs": 271,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": null,
+          "fileContent": null
+        }
+      ],
+      "trace": [],
+      "costUsd": null,
+      "costSource": null,
+      "billing": {
+        "attempts": 0,
+        "completed": 0,
+        "metered": 0,
+        "knownTokens": null
+      },
+      "localRefused": 3
+    },
+    {
+      "id": "89c5e067-068f-42ed-b905-4a2e2d00d71b",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "storyboard",
+      "split": "formal",
+      "datasetVersion": "94d8dfdee9a9",
+      "finishedDate": "2026-12-10",
+      "status": "completed",
+      "elapsedMs": 82165,
+      "sourceSha256": "35adbdf39deb7138337872905d4be6ef8cc740d978a44e76c01a93f96b6eff07",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "SB-F1",
+          "confirmed": true,
+          "score": 100,
+          "fields": {
+            "wholeJson": 100,
+            "shotCount": 100,
+            "shot": 100,
+            "start": 100,
+            "end": 100,
+            "middle": 100
+          },
+          "atMs": 14086,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "shotCount": 100,
+              "shot": 100,
+              "start": 100,
+              "end": 100,
+              "middle": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SB-F2",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "shotCount": 0,
+            "shot": 0,
+            "start": 0,
+            "end": 0,
+            "middle": 0
+          },
+          "atMs": 28878,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "shotCount": 100,
+              "shot": 100,
+              "start": 0,
+              "end": 0,
+              "middle": 0
+            },
+            "parse": "frozen-extract",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        },
+        {
+          "id": "SB-F3",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "shotCount": 100,
+            "shot": 100,
+            "start": 0,
+            "end": 0,
+            "middle": 0
+          },
+          "atMs": 82159,
+          "fileScore": null,
+          "movieScore": null,
+          "movieFrames": null,
+          "content": {
+            "fields": {
+              "shotCount": 100,
+              "shot": 100,
+              "start": 0,
+              "end": 0,
+              "middle": 0
+            },
+            "parse": "json",
+            "extraFilesOnly": false
+          },
+          "fileContent": null
+        }
+      ],
+      "trace": [],
+      "costUsd": 0.03909784,
+      "costSource": "gateway-matched",
+      "billing": {
+        "attempts": 3,
+        "completed": 3,
+        "metered": 3,
+        "knownTokens": 16498
+      },
+      "costWindows": 3
+    },
+    {
+      "id": "40080039-ff04-43f2-aced-c3638d64666d",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "visual",
+      "split": "calibration",
+      "datasetVersion": "707df378df0f",
+      "finishedDate": "2026-12-10",
+      "status": "completed",
+      "elapsedMs": 166581,
+      "sourceSha256": "f2cfc767d22a5574ee04ba71b69dd8ee60c6ba7e75507114e699c2c94765fbf6",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "VD-C1",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0
+          },
+          "content": {
+            "fields": {
+              "camera": 100,
+              "ball_world": 100,
+              "ball_screen": 100,
+              "far_screen": 100,
+              "near_vs_far": 100,
+              "end_vs_gate": 100
+            },
+            "parse": "visual",
+            "statuses": {
+              "camera": "correct",
+              "ball_world": "correct",
+              "ball_screen": "correct",
+              "far_screen": "correct",
+              "near_vs_far": "correct",
+              "end_vs_gate": "correct"
+            }
+          },
+          "atMs": 30230,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        },
+        {
+          "id": "VD-C2",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0
+          },
+          "content": {
+            "fields": {
+              "A_cause": 100,
+              "A_ball_vertical": 100,
+              "B_cause": 100,
+              "B_ball_vertical": 100,
+              "C_cause": 0,
+              "C_ball_vertical": 100
+            },
+            "parse": "visual",
+            "statuses": {
+              "A_cause": "correct",
+              "A_ball_vertical": "correct",
+              "B_cause": "correct",
+              "B_ball_vertical": "correct",
+              "C_cause": "wrong",
+              "C_ball_vertical": "correct"
+            }
+          },
+          "atMs": 104081,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        },
+        {
+          "id": "VD-C3",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0
+          },
+          "content": {
+            "fields": {
+              "crop_motion": 100,
+              "first_cut": 0,
+              "last_cut": 100,
+              "feet_world": 100,
+              "head_screen": 100,
+              "action": 100
+            },
+            "parse": "visual",
+            "statuses": {
+              "crop_motion": "correct",
+              "first_cut": "wrong",
+              "last_cut": "correct",
+              "feet_world": "correct",
+              "head_screen": "correct",
+              "action": "correct"
+            }
+          },
+          "atMs": 166576,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        }
+      ],
+      "trace": [],
+      "costUsd": 0.09759614,
+      "costSource": "gateway-matched",
+      "billing": {
+        "attempts": 3,
+        "completed": 3,
+        "metered": 3,
+        "knownTokens": 38222
+      },
+      "costWindows": 3
+    },
+    {
+      "id": "f114c58b-3125-479e-84e5-df8792dc1f6c",
+      "runner": "direct",
+      "model": "deepseek-v4.1-flash",
+      "domain": "visual",
+      "split": "formal",
+      "datasetVersion": "02ff61435e1d",
+      "finishedDate": "2026-12-10",
+      "status": "completed",
+      "elapsedMs": 325599,
+      "sourceSha256": "1fad16a391bca8e92ea6704328b0663d226ffe48e1aba6e15a77d86a55f9fae8",
+      "baselineId": null,
+      "toolkit": null,
+      "session": null,
+      "confirmed": true,
+      "items": [
+        {
+          "id": "VD-H1",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0
+          },
+          "content": {
+            "fields": {
+              "camera": 0,
+              "ball_world": 100,
+              "ball_screen": 100,
+              "far_screen": 100,
+              "near_vs_far": 100,
+              "end_vs_gate": 100
+            },
+            "parse": "visual",
+            "statuses": {
+              "camera": "wrong",
+              "ball_world": "correct",
+              "ball_screen": "correct",
+              "far_screen": "correct",
+              "near_vs_far": "correct",
+              "end_vs_gate": "correct"
+            }
+          },
+          "atMs": 103621,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        },
+        {
+          "id": "VD-H2",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0
+          },
+          "content": {
+            "fields": {
+              "A_cause": 100,
+              "A_ball_vertical": 0,
+              "B_cause": 100,
+              "B_ball_vertical": 100,
+              "C_cause": 100,
+              "C_ball_vertical": 0
+            },
+            "parse": "visual",
+            "statuses": {
+              "A_cause": "correct",
+              "A_ball_vertical": "wrong",
+              "B_cause": "correct",
+              "B_ball_vertical": "correct",
+              "C_cause": "correct",
+              "C_ball_vertical": "wrong"
+            }
+          },
+          "atMs": 205676,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        },
+        {
+          "id": "VD-H3",
+          "confirmed": true,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0
+          },
+          "content": {
+            "fields": {
+              "crop_motion": 100,
+              "first_cut": 0,
+              "last_cut": 100,
+              "feet_world": 100,
+              "head_screen": 100,
+              "action": 100
+            },
+            "parse": "visual",
+            "statuses": {
+              "crop_motion": "correct",
+              "first_cut": "wrong",
+              "last_cut": "correct",
+              "feet_world": "correct",
+              "head_screen": "correct",
+              "action": "correct"
+            }
+          },
+          "atMs": 325598,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        }
+      ],
+      "trace": [],
+      "costUsd": 0.18471612,
+      "costSource": "gateway-matched",
+      "billing": {
+        "attempts": 3,
+        "completed": 3,
+        "metered": 3,
+        "knownTokens": 69399
+      },
+      "costWindows": 3
+    },
+    {
+      "id": "native-a677895e-dcf0-494a-81a6-f003a1be965f",
+      "runner": "claude",
+      "model": "deepseek-v4.1-flash",
+      "domain": "sport",
+      "split": "formal",
+      "datasetVersion": "d24c1316a695",
+      "finishedDate": "2026-12-10",
+      "status": "partial",
+      "elapsedMs": 240531,
+      "sourceSha256": "22780d49370b289105d8309612683a969abb75c12cd65e7abdacaa29dc2264af",
+      "baselineId": "2af7d53b-284d-4c80-88e0-85a787cbafea",
+      "toolkit": null,
+      "session": "fresh",
+      "confirmed": false,
+      "items": [
+        {
+          "id": "SP-F1",
+          "confirmed": false,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "reviewId": 100,
+            "start": 100,
+            "end": 100,
+            "roi": 100,
+            "duplicate": 100,
+            "invalid": 100,
+            "needs_review": 100,
+            "rejected": 100
+          },
+          "atMs": 90555,
+          "fileScore": 0,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": true
+          },
+          "fileContent": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": true
+          },
+          "movieScore": 100,
+          "movieFrames": 13,
+          "manifestSha256": "f7ae8bcf91045fd7e32bc85c03fa3d1daa80d4a0d73c61393c8ca4e748dfc73c",
+          "movieSha256": "4aee61c7931bccafffec6c2c4e4c50f2b33236c0562f4c05cd52c7fc5149e8f6",
+          "decodedExact": false,
+          "worstFrameMAE": 1.121,
+          "worstFrameP95": 3.0
+        },
+        {
+          "id": "SP-F2",
+          "confirmed": false,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "reviewId": 100,
+            "start": 100,
+            "end": 100,
+            "roi": 100,
+            "duplicate": 100,
+            "invalid": 100,
+            "needs_review": 100,
+            "rejected": 100
+          },
+          "atMs": 90555,
+          "fileScore": 0,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": true
+          },
+          "fileContent": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": true
+          },
+          "movieScore": 100,
+          "movieFrames": 14,
+          "manifestSha256": "a8321955f569bc80016caee968ca41a72bc3f071d20b978219ffcecae1fa6699",
+          "movieSha256": "2cc66bb915b9ee90ee7b176d583b55f09cea2556ffb351015a817c088a613706",
+          "decodedExact": false,
+          "worstFrameMAE": 1.165,
+          "worstFrameP95": 4.0
+        },
+        {
+          "id": "SP-F3",
+          "confirmed": false,
+          "score": 0,
+          "fields": {
+            "wholeJson": 0,
+            "reviewId": 100,
+            "start": 100,
+            "end": 100,
+            "roi": 100,
+            "duplicate": 100,
+            "invalid": 100,
+            "needs_review": 100,
+            "rejected": 100
+          },
+          "atMs": 90555,
+          "fileScore": 0,
+          "content": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": true
+          },
+          "fileContent": {
+            "fields": {
+              "reviewId": 100,
+              "start": 100,
+              "end": 100,
+              "roi": 100,
+              "duplicate": 100,
+              "invalid": 100,
+              "needs_review": 100,
+              "rejected": 100
+            },
+            "parse": "json",
+            "extraFilesOnly": true
+          },
+          "movieScore": 100,
+          "movieFrames": 25,
+          "manifestSha256": "77131907d3931f007f30a2fd4055515c9bbf74289e2d0612370b6ef8a8b9c4ec",
+          "movieSha256": "cd3f333bf30d9c65b31c00c3574876d627f5faf727d980e378bb0fe088064e45",
+          "decodedExact": false,
+          "worstFrameMAE": 1.054,
+          "worstFrameP95": 3.0
+        }
+      ],
+      "trace": [
+        {
+          "observedAfterMs": 0,
+          "delivered": 0,
+          "passed": 0,
+          "files": 0,
+          "missingRequired": 6
+        },
+        {
+          "observedAfterMs": 90555,
+          "delivered": 3,
+          "passed": 0,
+          "files": 4,
+          "missingRequired": 3
+        },
+        {
+          "observedAfterMs": 124337,
+          "delivered": 3,
+          "passed": 0,
+          "files": 7,
+          "missingRequired": 0
+        }
+      ],
+      "costUsd": 0.05225157,
+      "costSource": "gateway-matched",
+      "gradeSha256": "196e4b1be37374c6749a69cb87830dd68b67ce8230232db18c778f3585b0149c",
+      "billing": {
+        "attempts": 27,
+        "completed": 27,
+        "metered": 27,
+        "knownTokens": 342541
+      },
+      "costWindows": 27,
+      "modelEvidence": {
+        "received": 27,
+        "reported": 27,
+        "ledgerVerified": true,
+        "upstreamBooked": 27,
+        "localRefused": 8
+      },
+      "archivedFiles": 7,
+      "timedOut": true
+    },
+    {
+      "id": "native-a9feac2c-4294-45ba-887d-ef85179a9ae2",
+      "runner": "opencode",
+      "model": "deepseek-v4.1-flash",
+      "domain": "visual",
+      "split": "formal",
+      "datasetVersion": "02ff61435e1d",
+      "finishedDate": "2026-12-10",
+      "status": "failed",
+      "elapsedMs": 81333,
+      "sourceSha256": "de8e1057f942130ad5d90290bb75ec74efc95ff55ad2cd53e31cc94b03a86d06",
+      "baselineId": "f114c58b-3125-479e-84e5-df8792dc1f6c",
+      "toolkit": null,
+      "session": "fresh",
+      "confirmed": false,
+      "items": [
+        {
+          "id": "VD-H1",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null
+          },
+          "content": {
+            "fields": {
+              "camera": null,
+              "ball_world": null,
+              "ball_screen": null,
+              "far_screen": null,
+              "near_vs_far": null,
+              "end_vs_gate": null
+            },
+            "parse": "visual",
+            "statuses": {
+              "camera": "missing",
+              "ball_world": "missing",
+              "ball_screen": "missing",
+              "far_screen": "missing",
+              "near_vs_far": "missing",
+              "end_vs_gate": "missing"
+            }
+          },
+          "atMs": null,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        },
+        {
+          "id": "VD-H2",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null
+          },
+          "content": {
+            "fields": {
+              "A_cause": null,
+              "A_ball_vertical": null,
+              "B_cause": null,
+              "B_ball_vertical": null,
+              "C_cause": null,
+              "C_ball_vertical": null
+            },
+            "parse": "visual",
+            "statuses": {
+              "A_cause": "missing",
+              "A_ball_vertical": "missing",
+              "B_cause": "missing",
+              "B_ball_vertical": "missing",
+              "C_cause": "missing",
+              "C_ball_vertical": "missing"
+            }
+          },
+          "atMs": null,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        },
+        {
+          "id": "VD-H3",
+          "confirmed": false,
+          "score": null,
+          "fields": {
+            "wholeJson": null
+          },
+          "content": {
+            "fields": {
+              "crop_motion": null,
+              "first_cut": null,
+              "last_cut": null,
+              "feet_world": null,
+              "head_screen": null,
+              "action": null
+            },
+            "parse": "visual",
+            "statuses": {
+              "crop_motion": "missing",
+              "first_cut": "missing",
+              "last_cut": "missing",
+              "feet_world": "missing",
+              "head_screen": "missing",
+              "action": "missing"
+            }
+          },
+          "atMs": null,
+          "fileScore": null,
+          "fileContent": null,
+          "movieScore": null,
+          "movieFrames": null
+        }
+      ],
+      "trace": [
+        {
+          "observedAfterMs": 0,
+          "delivered": 0,
+          "passed": 0,
+          "files": 0,
+          "missingRequired": 0
+        }
+      ],
+      "costUsd": 0.0059721,
+      "costSource": "gateway-matched",
+      "gradeSha256": "7bf401632e5c282dce73c3976fc7f814ca6a20c6bc61990c9d0933cc21b9b64b",
+      "billing": {
+        "attempts": 2,
+        "completed": 2,
+        "metered": 2,
+        "knownTokens": 13552
+      },
+      "costWindows": 2,
+      "modelEvidence": {
+        "received": 2,
+        "reported": 2,
+        "ledgerVerified": true,
+        "upstreamBooked": 2,
+        "localRefused": 6
+      },
+      "archivedFiles": 0,
+      "timedOut": false
+    }
+  ],
+  "replay": {
+    "toolSha256": "71b11f169c5d9544f4b23b15131870ba5ddae98dc0f59fb7cd38c68d7f360513",
+    "rows": [
+      {
+        "runId": "ee9a7c5e-ddb0-44e2-95e0-35222ff96ffc",
+        "id": "SP-C1",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "runId": "ee9a7c5e-ddb0-44e2-95e0-35222ff96ffc",
+        "id": "SP-C2",
+        "before": null,
+        "after": null
+      },
+      {
+        "runId": "ee9a7c5e-ddb0-44e2-95e0-35222ff96ffc",
+        "id": "SP-C3",
+        "before": null,
+        "after": null
+      },
+      {
+        "runId": "ab61d926-c0a7-4b70-a3da-6fe5d471be59",
+        "id": "SP-C2",
+        "before": 0,
+        "after": 100
+      },
+      {
+        "runId": "ab61d926-c0a7-4b70-a3da-6fe5d471be59",
+        "id": "SP-C3",
+        "before": 0,
+        "after": 100
+      },
+      {
+        "runId": "af248a54-8c2b-439b-b9c2-2555d48589f1",
+        "id": "SB-C1",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "runId": "af248a54-8c2b-439b-b9c2-2555d48589f1",
+        "id": "SB-C2",
+        "before": 0,
+        "after": 100
+      },
+      {
+        "runId": "af248a54-8c2b-439b-b9c2-2555d48589f1",
+        "id": "SB-C3",
+        "before": null,
+        "after": null
+      }
+    ],
+    "controls": 3
+  },
+  "desktop": [
+    {
+      "runner": "claude",
+      "passed": true,
+      "sourceSha256": "db39f7bdf77cee07f1f4c62e65d7653612b45b1c316b1bc8b5bbd03c4836156a"
+    },
+    {
+      "runner": "codex",
+      "passed": true,
+      "sourceSha256": "2b3871c387d2216acaddb7399402f30589efe89481b40cce90ec7434e3cbedb9"
+    },
+    {
+      "runner": "opencode",
+      "passed": true,
+      "sourceSha256": "39d8108cab87e4f80237524bc660bcf87f4ebd3c60c4f8491cc75806b595ff61"
+    },
+    {
+      "runner": "hermes",
+      "passed": true,
+      "sourceSha256": "0359b39debbaca8fc4a80476a0063fffb8a29ed0619b625bb97e2ba344b8901c"
+    },
+    {
+      "runner": "dsh",
+      "passed": true,
+      "sourceSha256": "30dce179b0f989d4a1a92521445aae5147b803bd999c39a0ca8216e4cdf3d700"
+    }
+  ]
+}
