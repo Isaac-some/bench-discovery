@@ -1,3 +1,4 @@
+import { checkpointCitations } from './team-lift-timing-ui.js';
 import { memoryEvidenceLines, memoryObservations } from './team-lift-memory.js';
 import { compareLift } from './team-lift-core.js';
 
@@ -16,14 +17,17 @@ export function liftWikiPage(project, coldProjects = []) {
   const comparison = project.comparison || compareLift(project);
   const {counts,paired:graded,verifiedPaired} = comparison;
   const name = project.name + ' · 框架对照';
+  const timelineCount = comparison.timeline?.length || 0;
   const summary = project.model + ' 在同一题集版本下完成 ' + batches.size + ' 组配对登记。对照框架为 ' +
     project.harness + (project.session === 'persistent' ? '，冻结方案为新会话加载项目记忆。执行者提供的事件编号和人工介入情况见依据。' : '，冻结方案为冷启动。') +
     (graded ? '有双侧分数的 ' + graded + ' 项中，纠正 ' + counts.corrected + ' 项，新引入错误 ' + counts.regressed +
-      ' 项；其中 ' + verifiedPaired + ' 项有两侧可核验的运行依据。' : '目前没有双侧均可评分的题目。');
+      ' 项；其中 ' + verifiedPaired + ' 项有两侧可核验的运行依据。' : '目前没有双侧均可评分的题目。') +
+    (timelineCount ? '分时交付列有 ' + timelineCount + ' 个批次时刻，逐条保留观测来源和原任务。' : '');
   const citations = [{ id:'project', source:'逐题对照结果', quote:'查看纠正、新增错误、未核验项及成本来源。',
     url:'#/tasks/lift?project=' + encodeURIComponent(project.id) },
   ...cited.map(b => ({ id:b.role + '-' + b.batch, source:'第 ' + b.batch + ' 批 · ' + (b.role === 'baseline' ? '模型基线' : '框架变体'),
     url:'#/tasks/' + encodeURIComponent(b.runId), quote:'打开该批次留存的逐题原答和评分。' }))];
+  citations.push(...checkpointCitations(project,comparison));
   if (project.session==='persistent') {
     for (const binding of paired) citations.push({id:'memory-'+binding.batch,source:'第 '+binding.batch+' 批 · 原生记忆证据',
       url:'#/tasks/lift?project='+encodeURIComponent(project.id),

@@ -68,7 +68,9 @@ export function mountHarnessRun(root, { esc }, data, id) {
     '<p>首份交付 ' + seconds(r.firstArtifactSeconds) + '，首次合格 ' + seconds(r.firstQualifiedSeconds) +
     '，本次实际耗时 ' + seconds(r.elapsedSeconds) + '。</p>' + (r.interruption ? '<p>' + esc(r.interruption) + '</p>' : '')) +
     panel('评测维度', dims) + panel('时间线', table(['观测时刻','当时的交付状态','分数','分镜文件'],
-      r.checkpoints.map(c => [seconds(c.seconds), esc(status[c.state] || c.state), points(c.score), checkpointFiles(c.files)]))) +
+      r.checkpoints.map(c => [seconds(c.seconds) +
+        (Number.isFinite(r.elapsedSeconds) && c.seconds > r.elapsedSeconds ? '<small>运行结束后的留存状态</small>' : ''),
+        esc(status[c.state] || c.state), points(c.score), checkpointFiles(c.files)]))) +
     panel('公开交付', (r.answer ? '<details><summary>查看交回的原始答案</summary><pre class="evidence-text">' + esc(JSON.stringify(r.answer,null,2)) + '</pre></details>'
       : '<p>' + (movie?.moviePresent ? '成片及随附文件的检查记录见上方评测维度。' : '本次未收到可评分的完整交付。') + '</p>') +
     '<p>' + external(data.reportUrl,'查看飞书报告与核验附件',esc) + '</p>') +

@@ -1,3 +1,4 @@
+import { checkpointPanel } from './team-lift-timing-ui.js';
 import { memoryEvidenceLines, memoryObservations } from './team-lift-memory.js';
 import { baselinePanel } from './team-lift-baseline.js';
 import { modelLiftScenario } from './team-lift-core.js';
@@ -40,11 +41,12 @@ function sources(project, u) {
   const { cost, timing } = project.comparison;
   return '<p>已绑定任务合计 · 裸模型 ' + duration(timing.baselineMs) + ' / ' + usd(cost.baselineUsd) +
     '，框架 ' + duration(timing.variantMs) + ' / ' + usd(cost.variantUsd) + '。每组费用需全部有依据才能合计。</p>' +
-    '<div class="table-wrap"><table class="data-table"><thead><tr><th>批次 / 原任务</th><th>执行条件</th><th>耗时</th><th>费用与来源</th></tr></thead><tbody>' +
+    '<div class="table-wrap"><table class="data-table"><thead><tr><th>批次 / 原任务</th><th>执行条件</th><th>执行耗时</th><th>费用与来源</th></tr></thead><tbody>' +
     refs.map(b => '<tr><td>批次 ' + u.esc(b.batch) + '<small><a class="text-link" href="' + taskUrl(b.runId) + '">查看原任务 · ' + u.esc(b.runId) +
       '</a></small></td><td>' + (b.role === 'baseline' ? '裸模型' : u.esc(project.harness)) +
       '<small>' + u.esc(({external:'外部回传',direct:'平台执行',archive:'公开运行档案'})[b.source] || '来源未记录') + ' · ' +
-      (b.verified ? '执行身份已核实' : '执行身份未完整核实') + '</small></td><td>' + duration(b.elapsedMs) +
+      (b.verified ? '执行身份已核实' : '执行身份未完整核实') + '</small></td><td>' + (Number.isFinite(b.elapsedMs) ? duration(b.elapsedMs) : '墙钟耗时未记录') +
+      (Number.isFinite(b.itemDurationTotalMs) ? '<small>逐题耗时合计 ' + duration(b.itemDurationTotalMs) + '</small>' : '') +
       '</td><td>' + usd(b.costUsd) + (b.costSource ? '<small>' + u.esc(b.costSource) + '</small>' : '') + '</td></tr>').join('') +
     '</tbody></table></div>';
 }
@@ -79,6 +81,9 @@ export function mountLiftResults(root, u, project, coldProjects = []) {
   const comparison = project.comparison;
   const items = comparison?.items || [];
   const counts = comparison?.counts || {};
+  const hasWiki = project.bindings?.some(v => v.role==='variant' &&
+    project.bindings.some(b => b.batch===v.batch && b.role==='baseline'));
+  const wikiLink = '<a class="text-link" href="#/wiki?' + u.esc(new URLSearchParams({id:'lift-'+project.id}).toString()) + '">查看 Wiki 记录</a>';
   const paired = comparison?.paired || 0;
   const expected = comparison?.expected || 0;
   const count = key => Number.isInteger(counts[key]) ? counts[key] : 0;
@@ -99,11 +104,11 @@ export function mountLiftResults(root, u, project, coldProjects = []) {
       '</strong></div><div class="control-fixed"><span>框架达标率</span><strong>' + percent(variantPass / paired) + ' · ' + variantPass + ' / ' + paired +
       '</strong></div></div><p>执行条件已核实的配对 ' + fmt(verified) + ' / ' + fmt(paired) +
       (verified ? ' 项，净提升 ' + points(comparison.verifiedNetLift) + '。' : ' 项。') +
-      ' <a class="text-link" href="#/wiki?' + u.esc(new URLSearchParams({id:'lift-'+project.id}).toString()) + '">查看 Wiki 记录</a></p>' : '') +
+      ' ' + wikiLink + '</p>' : hasWiki ? '<p>' + wikiLink + '</p>' : '') +
     '<h3>逐题变化</h3>' + bars + '<div class="actions" role="group" aria-label="按同题结果筛选"><button class="secondary" type="button" data-group="all">全部 ' + items.length + '</button>' +
     all.map(k => '<button class="secondary" type="button" data-group="' + k + '" title="' + groups[k][1] + '"><span aria-hidden="true" style="color:' + groups[k][2] + '">●</span> ' + groups[k][0] + ' ' + count(k) + '</button>').join('') +
     '</div><div data-lift-items aria-live="polite"></div></section>' +
-    memoryPanel(project,coldProjects,u) +
+    checkpointPanel(project,u) + memoryPanel(project,coldProjects,u) +
     '<section class="panel pad stack"><h2>来源与实耗</h2>' + sources(project,u) + '</section>' +
     '<section class="panel pad stack"><h2>按登记假设试算</h2>' + scenarioView(u,project.scenario) + '</section>';
   root.querySelector('[data-lift-back]').onclick = () => {

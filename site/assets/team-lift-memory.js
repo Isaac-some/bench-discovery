@@ -38,7 +38,7 @@ export function readMemoryEvidence(form) {
   return Object.keys(content).length ? content : null;
 }
 
-function recordId(value) {
+export function recordId(value) {
   // Opaque public-safe references only. Exclude paths, URLs, authentication tokens and free text.
   if (typeof value !== 'string' || !/^[\p{L}\p{N}][\p{L}\p{N}_.:-]{0,127}$/u.test(value) ||
       /(?:^(?:sk-|gh[pousr]_|github_pat_|glpat-|xox[baprs]-|AKIA|ASIA|AIza[0-9a-z_-]{35}|Bearer[:_-])|^eyJ[^.]+\.[^.]+\.|(?:token|secret|password|api[_-]?key|密钥|口令):)/i.test(value)) {

@@ -1,3 +1,4 @@
+import { parseObservationSeconds, observationSummary, checkpointEditor, bindCheckpointEditor } from './team-lift-timing-ui.js';
 const apiPath = '/api/team/lift';
 const projectPath = id => '#/tasks/lift?' + new URLSearchParams({ project: id });
 const post = data => ({ method: 'POST', body: JSON.stringify(data) });
@@ -112,9 +113,10 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
     '</datalist></label><label class="field">第二阶段会话<select name="session">' +
     options(u, Object.entries(sessionLabels), previous?.session || 'fresh') + '</select></label></div>' +
     '<small class="subtle" data-memory hidden>可从冷启动项目复用裸模型答卷。另记录原生记忆写入、加载与人工重新讲解次数。</small></fieldset>' +
-    '<details class="lift-extra"><summary>通过门槛与业务约定</summary><div class="form-grid"><label class="field">单题通过分数（满分 100）<input name="passScore" type="number" min="0" max="100" required step="any" value="' +
+    '<details class="lift-extra"><summary>通过门槛、观察时刻与业务约定</summary><div class="form-grid"><label class="field">单题通过分数（满分 100）<input name="passScore" type="number" min="0" max="100" required step="any" value="' +
     u.esc(previous?.passScore ?? 100) + '"></label><label class="field">业务约定（选填）<input name="notes" maxlength="600" placeholder="交付条件、规则版本或人工介入方式" value="' +
-    u.esc(previous?.notes || '') + '"></label></div></details>' + scenarioFields() +
+    u.esc(previous?.notes || '') + '"></label><label class="field full">预定观察时刻（秒）<input name="observationSeconds" value="' +
+    u.esc((previous?.observationSeconds || []).join(', ')) + '" placeholder="例如 30, 60, 120"><small>用逗号或空格分隔。两组都按这些时刻核对交付。</small></label></div></details>' + scenarioFields() +
     '<p class="error" role="alert"></p><div><button class="primary" type="submit">预检对照配置</button></div>' +
     '<div data-preview aria-live="polite"></div></form>' + sidebar + '</div>';
 
@@ -137,6 +139,8 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
     const data = Object.fromEntries(['name','datasetId','model','harness','session','notes'].map(k => [k,fields.text(k)]));
     data.passScore = fields.number('passScore');
     try {
+      const times = parseObservationSeconds(fields.text('observationSeconds'));
+      if (times.length) data.observationSeconds = times;
       const scenario = readScenario(form);
       if (scenario) data.scenario = scenario;
       const result = await u.api(apiPath + '/preflight', post(data));
@@ -146,7 +150,7 @@ function showSetup(root, u, projects, datasets, models, previous, initialDataset
       if (check !== revision || !form.isConnected) return;
       preview.innerHTML = '<section class="control-summary stack"><h2>预检结果</h2><p>' + u.esc(plan.model) + ' · ' +
         u.esc(datasets.find(d => d.id === plan.datasetId)?.name || plan.datasetId) + ' · 版本 ' + u.esc(plan.datasetVersion) + ' · ' + u.esc(plan.sampleIds.length) + ' 道可测题' +
-        '</p><p>裸模型 → ' + u.esc(plan.harness) + ' · ' + u.esc(sessionLabels[plan.session]) + '</p>' +
+        '</p><p>裸模型 → ' + u.esc(plan.harness) + ' · ' + u.esc(sessionLabels[plan.session]) + '</p>' + observationSummary(plan.observationSeconds,u) +
         (result.warnings?.length ? '<ul>' + result.warnings.map(x => '<li>' + u.esc(x) + '</li>').join('') + '</ul>' : '') + costs +
         '<p class="subtle">登记后可打开执行入口或绑定真实回传的任务。预检和登记均不调用模型。</p>' +
         '<div><button type="button" class="primary">冻结并登记项目</button></div></section>';
@@ -216,7 +220,7 @@ async function showProject(root, u, p, runs, search) {
     u.esc(p.model) + ' · ' + u.esc(p.harness) + ' · ' + u.esc(sessionLabels[p.session]) + '</p><p>' +
     '<a class="text-link" href="#/datasets/' + u.esc(encodeURIComponent(p.datasetId)) + '">查看评测集</a> · ' +
     u.esc(p.datasetVersion) + ' · ' + u.esc(p.sampleIds.length) + ' 道已冻结题 · 单题通过分数 ' + u.esc(p.passScore) + ' / 100</p>' +
-    (p.notes ? '<p>' + u.esc(p.notes) + '</p>' : '') +
+    (p.notes ? '<p>' + u.esc(p.notes) + '</p>' : '') + observationSummary(p.observationSeconds,u) +
     '<div class="row wrap"><a class="text-link" href="#/tasks/lift?' + u.esc(new URLSearchParams({from:p.id}).toString()) +
     '">复用配置建立新对照</a><a class="text-link" href="#/tasks/lift">查看所有项目</a></div></section>' +
     '<section class="panel pad stack"><h2>执行与绑定</h2><div><button type="button" class="secondary" data-input-bundle>下载冻结工单与附件</button>' +
@@ -228,7 +232,7 @@ async function showProject(root, u, p, runs, search) {
     '<form class="stack" data-bind data-task><div class="control-grid"><label class="field">配对批次<input name="batch" maxlength="64" value="1" required></label>' +
     '<label class="field">本次绑定<select name="role">' + options(u,Object.entries(roleLabels)) + '</select></label>' +
     '<label class="field">已结束的任务<select name="runId" required>' + runOptions(u,runs,p) + '</select></label></div>' +
-    (memoryTools?.memoryEvidenceFields(p) || '') +
+    (memoryTools?.memoryEvidenceFields(p) || '') + checkpointEditor() +
     '<details><summary>登记本次运行实耗（选填）</summary><div class="control-grid">' +
     numberField('costUsd','已结算的总费用（美元）') + '<label class="field">费用来源<input name="costSource" placeholder="账单或回执编号"></label></div></details>' +
     '<div><button class="secondary" type="submit">绑定真实任务</button></div><p class="error" role="alert"></p></form></section>' +
@@ -280,15 +284,18 @@ async function showProject(root, u, p, runs, search) {
     if ([...form.elements.role.options].some(o => !o.disabled && o.value === search.get('role'))) form.elements.role.value = search.get('role');
   }
   showMemoryFields();
+  const readCheckpoints = bindCheckpointEditor(form,p,runs,u);
   form.onsubmit = async event => {
     event.preventDefault();
-    const button = form.querySelector('button'), error = form.querySelector('[role=alert]');
+    const button = form.querySelector('button[type=submit]'), error = form.querySelector('[role=alert]');
     const data = Object.fromEntries(['batch','role','runId'].map(k => [k,f.text(k)]));
     const cost = f.number('costUsd');
     if (cost != null) { data.costUsd = cost; data.costSource = f.text('costSource'); }
     button.disabled = true;
     error.textContent = '';
     try {
+      const checkpoints = readCheckpoints();
+      if (checkpoints.length) data.checkpoints = checkpoints;
       const memory = data.role === 'variant' && memoryTools?.readMemoryEvidence(form);
       if (memory) data.memoryEvidence = memory;
       await u.api(apiPath + '/' + encodeURIComponent(p.id) + '/results',post(data));

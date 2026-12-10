@@ -90,8 +90,10 @@ export async function frozenInputBundle(project, dataset, readAsset) {
   }
   const json = value => new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'});
   const conditions = {projectId:project.id,model:project.model,baseline:{harness:'direct',session:'fresh'},
+    observationSeconds:project.observationSeconds || [],
     variant:{harness:project.harness,session:project.session},datasetId:dataset.id,datasetVersion:dataset.version};
   const readme = '执行方先读取 execution.json 中登记的模型和两组执行条件。\n' +
+    (conditions.observationSeconds.length ? '两组均从实际开始执行起计时，按 observationSeconds 的秒数记录当时的交付状态和证据编号。\n' : '') +
     '使用 task.json 中的工单顺序、题面和作答格式，按每题 attachments[].path 读取包内原始素材。\n' +
     '裸模型与框架使用同一份工单。请在执行端按已登记的模型、框架和会话条件运行。\n' +
     '将每题的原始回答填入 answers.json 的 output 字符串。保留 datasetId、sampleId 和题目顺序。\n' +

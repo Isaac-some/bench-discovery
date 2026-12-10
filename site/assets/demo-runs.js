@@ -175,6 +175,7 @@ function failRow(run, row, message) {
   run.processed++;
 }
 async function execute(run, controller, apiKey, store) {
+  const executionStart = performance.now();
   const baseline = run.controlPlan ? await store.get('runs',run.controlPlan.baselineRunId) : null;
   for (const [i, row] of run.items.entries()) {
     if (controller.signal.aborted) break;
@@ -197,7 +198,9 @@ async function execute(run, controller, apiKey, store) {
       // Stop a remote batch at the first service failure. There are no automatic paid retries.
       if (!run.model.builtin) break;
     } finally {
-      row.durationMs = Math.round(performance.now() - start);
+      const observedAt = performance.now();
+      row.durationMs = Math.round(observedAt - start);
+      if (['passed','failed','error'].includes(row.status)) row.observedAfterMs = Math.ceil(observedAt - executionStart);
     }
     if (!run.model.builtin || (i + 1) % 32 === 0) {
       await store.put('runs', run);
@@ -208,6 +211,7 @@ async function execute(run, controller, apiKey, store) {
     run,
     controller.signal.aborted ? 'cancelled' : run.errors ? (run.scored ? 'partial' : 'failed') : 'completed',
   );
+  run.elapsedMs = Math.ceil(performance.now() - executionStart);
   await store.put('runs', run);
 }
 

@@ -1,3 +1,4 @@
+import {liftTimelineEvidence,compareLiftTimeline} from './team-lift-timeline.js';
 import {bindMemoryEvidence} from './team-lift-memory.js';
 // Both team and static workspaces freeze one dataset version and one base model.
 function requireValue(ok, message) {
@@ -40,8 +41,14 @@ export function prepareLiftPlan(spec, dataset) {
   requireValue(['fresh','persistent'].includes(spec.session),'请选择独立冷启动或持久会话');
   const passScore=spec.passScore??100;
   requireValue(finite(passScore)&&passScore>=0&&passScore<=100,'达标线必须在 0 至 100 分之间');
+  const times=spec.observationSeconds ?? [];
+  requireValue(Array.isArray(times) && times.every(t=>finite(t) && t>=0 &&
+    Number.isSafeInteger(Math.round(t*1000)) && Math.round(t*1000)/1000===t),
+    '预定观察时刻须填从执行开始计算的非负秒数，最多三位小数。');
+  requireValue(new Set(times).size===times.length,'预定观察时刻不能重复。');
   return {name:field(spec.name,'项目名'),datasetId:dataset.id,datasetVersion:dataset.version,datasetName:dataset.name,
     model:field(spec.model,'模型 ID'),harness:field(spec.harness,'执行框架'),session:spec.session,passScore,
+    observationSeconds:[...times].sort((a,b)=>a-b),
     notes:spec.notes ? field(spec.notes,'说明',2000) : '',sampleIds,scenario:scenarioOf(spec.scenario)};
 }
 export function liftPreflight(spec, dataset) {
@@ -129,17 +136,15 @@ export function attachLiftRun(project, meta, run, memoryControlsSha256=null) {
   const cost=meta.costUsd??null;
   requireValue(cost===null || finite(cost)&&cost>=0,'费用须为非负美元数');
   const source=cost===null ? null : field(meta.costSource,'费用依据',400);
-  // Imported outputs have no elapsed measurement; SQLite's per-run total coalesces missing item timings to zero.
-  const timedItems=run.items?.length && run.items.every(item=>finite(item.durationMs));
-  const elapsed=finite(run.elapsedSeconds) ? run.elapsedSeconds*1000 :
-    id.source==='external' && !timedItems ? null : run.durationMs;
+  const progress=liftTimelineEvidence(run,meta.checkpoints,project);
+  const elapsed=progress.timeline.wallSeconds===null ? null : progress.timeline.wallSeconds*1000;
   const session=role==='baseline'?'fresh':project.session;
   const claimed=run.model?.externalSetup?.settings?.session;
   if(claimed) requireValue(claimed===session,'回传的会话条件与冻结约定不符');
   if(id.source==='direct' || id.source==='archive')
     requireValue(session==='fresh','该运行采用独立冷启动，无法作为持久会话证据');
   const memoryEvidence=bindMemoryEvidence(project,{role,batch,session,runId:run.id,source:id.source,claimedSession:claimed},meta.memoryEvidence);
-  const binding={role,batch,runId:run.id,model:id.model,harness:id.harness,session,memoryControlsSha256,
+  const binding={role,batch,runId:run.id,model:id.model,harness:id.harness,session,memoryControlsSha256,...progress,
     ...(declaredInput ? {declaredInput} : {}),...(memoryEvidence ? {memoryEvidence} : {}),
     sessionEvidence:id.source==='external'?(claimed?'declared':'unreported'):'recorded',source:id.source,controls:controlRecord(run,id),
     verified:units.every(u=>u.verified) && session!=='persistent',units,elapsedMs:finite(elapsed)?elapsed:null,
@@ -149,9 +154,13 @@ export function attachLiftRun(project, meta, run, memoryControlsSha256=null) {
 }
 // Older imports stored the SQLite aggregation's zero without an underlying time measurement.
 export function restoreLiftProject(project) {
-  if(!project?.bindings?.some(b=>b.source==='external' && b.elapsedMs===0 && !b.timingEvidence)) return project;
-  return {...project,bindings:project.bindings.map(b=>
-    b.source==='external' && b.elapsedMs===0 && !b.timingEvidence ? {...b,elapsedMs:null,timingEvidence:'unknown'} : b)};
+  const staleExternal=b=>b.source==='external' && b.elapsedMs===0 && !b.timingEvidence;
+  const legacySum=b=>b.source==='direct' && !b.timeline && finite(b.elapsedMs);
+  if(!project?.bindings?.some(b=>staleExternal(b) || legacySum(b))) return project;
+  return {...project,bindings:project.bindings.map(b=>{
+    if(legacySum(b)) return {...b,itemDurationTotalMs:b.elapsedMs,elapsedMs:null,timingEvidence:'unknown'};
+    return staleExternal(b)?{...b,elapsedMs:null,timingEvidence:'unknown'}:b;
+  })};
 }
 export function compareLift(project) {
   project=restoreLiftProject(project);
@@ -180,7 +189,7 @@ export function compareLift(project) {
     const s=bindings.filter(b=>b.role===role);
     return s.length && s.every(b=>finite(b[field])) ? s.reduce((n,b)=>n+b[field],0) : null;
   };
-  return {counts,paired,expected:items.length,netLift:paired?(counts.corrected-counts.regressed)/paired:null,
+  return {counts,paired,timeline:compareLiftTimeline(project),expected:items.length,netLift:paired?(counts.corrected-counts.regressed)/paired:null,
     items,verifiedPaired,verifiedNetLift:verifiedPaired?verifiedNet/verifiedPaired:null,
     cost:{baselineUsd:sum('baseline','costUsd'),variantUsd:sum('variant','costUsd')},
     timing:{baselineMs:sum('baseline','elapsedMs'),variantMs:sum('variant','elapsedMs')}};

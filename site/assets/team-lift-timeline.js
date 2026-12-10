@@ -1,0 +1,132 @@
+import {recordId} from './team-lift-memory.js';
+// A checkpoint is evidence at its own time. Missing observations on the other side remain unknown.
+const statuses = new Set(['no-delivery','partial','delivered','accepted']);
+const archiveStatus = {absent:'no-delivery',partial:'partial',delivered:'delivered',qualified:'accepted',objective_pass:'delivered'};
+const nonnegative = n => Number.isFinite(n) && n>=0;
+const timeOrNull = n => nonnegative(n) ? n : null;
+function requireValue(ok,message) { if (!ok) throw Error(message); }
+
+function externalCheckpoints(points) {
+  let prior=-1;
+  return points.map(p=>{
+    requireValue(p && typeof p==='object' && !Array.isArray(p) && Object.keys(p).every(k=>['seconds','status','ref'].includes(k)),
+      '外部时间观察只接受秒数、交付状态和证据编号');
+    const ms=Math.round(p.seconds*1000);
+    requireValue(nonnegative(p.seconds) && Number.isSafeInteger(ms) && ms/1000===p.seconds && p.seconds>prior,
+      '观察秒数须严格递增，同一秒点只能登记一次，精度为毫秒');
+    requireValue(statuses.has(p.status),'交付观察状态无效');
+    const ref=recordId(p.ref);
+    prior=p.seconds;
+    return {seconds:p.seconds,status:p.status,ref,source:'declared'};
+  });
+}
+
+function platformCheckpoints(run,plan,timeline) {
+  const items=run.items || [];
+  const returned=item=>typeof item.output==='string' && item.output.trim().length>0;
+  const events=items.filter(item=>nonnegative(item.observedAfterMs)).sort((a,b)=>a.observedAfterMs-b.observedAfterMs);
+  const completeMs=timeOrNull(run.elapsedMs);
+  if (!items.length || !events.length && completeMs===null || items.some(item=>returned(item) && !nonnegative(item.observedAfterMs))) return [];
+  const lastEvent=events.at(-1)?.observedAfterMs ?? 0;
+  // On interruption there may be no end-of-execution stamp. Only earlier, observed time can be covered.
+  const endMs=completeMs===null ? lastEvent : Math.max(completeMs,lastEvent);
+  const seconds=new Set(events.map(e=>e.observedAfterMs/1000));
+  for(const t of plan.observationSeconds || []) if(nonnegative(t) && t<=endMs/1000) seconds.add(t);
+  const threshold=Number.isFinite(plan.passScore)?plan.passScore:100;
+  const scoredIds=[];
+  let offset=0, delivered=0,passed=0,scoreSum=0;
+  return [...seconds].sort((a,b)=>a-b).map(t=>{
+    while(offset<events.length && events[offset].observedAfterMs/1000<=t) {
+      const item=events[offset++];
+      if(!returned(item)) continue;
+      delivered++;
+      timeline.firstArtifactSeconds ??= item.observedAfterMs/1000;
+      if(['passed','failed'].includes(item.status) && Number.isFinite(item.score)) {
+        scoredIds.push(item.sampleId);
+        scoreSum+=item.score;
+        if(item.score>=threshold) passed++;
+      }
+    }
+    const allScored=scoredIds.length===items.length;
+    const allPassed=allScored && passed===items.length;
+    if(allPassed) timeline.firstPlatformPassSeconds ??= t;
+    return {seconds:t,source:'platform',ref:run.id,status:delivered===0?'no-delivery':delivered===items.length?'delivered':'partial',
+      totalItems:items.length,deliveredItems:delivered,gradedItems:scoredIds.length,passedItems:passed,platformAllPassed:allPassed,
+      ...(allScored?{score:scoreSum/items.length,sampleIds:[...scoredIds]}:{})};
+  });
+}
+
+export function liftTimelineEvidence(run, manual, plan={}) {
+  requireValue(manual===undefined || Array.isArray(manual),'分时观察须为数组');
+  const notes=manual || [];
+  const archived=run.kind==='harness-evaluation';
+  const external=run.source==='external' && !archived;
+  requireValue(external || !notes.length,'原生运行时间线来自执行记录，不接受事后手填');
+  const source=archived?'archive':external?(notes.length?'declared':'unknown'):run.source==='direct'?'platform':'unknown';
+  const timeline={source,firstArtifactSeconds:null,firstQualifiedSeconds:null,firstPlatformPassSeconds:null,
+    firstObservedArtifactSeconds:null,firstObservedQualifiedSeconds:null,wallSeconds:null,clockBasis:'unknown'};
+  if(archived) {
+    timeline.firstArtifactSeconds=timeOrNull(run.firstArtifactSeconds);
+    timeline.firstQualifiedSeconds=timeOrNull(run.firstQualifiedSeconds);
+    timeline.wallSeconds=timeOrNull(run.elapsedSeconds);
+    if(timeline.wallSeconds!==null) timeline.clockBasis='native-execution';
+    const checkpoints=(run.checkpoints||[]).filter(p=>nonnegative(p.seconds)&&Object.hasOwn(archiveStatus,p.state)).map(p=>({
+      seconds:p.seconds,status:archiveStatus[p.state],ref:run.sourceSha256 || run.id,source:'archive',
+      objectivePass:p.state==='objective_pass',afterEnd:timeline.wallSeconds!==null && p.seconds>timeline.wallSeconds,
+      ...(Number.isFinite(p.score)?{score:p.score,sampleIds:[run.caseId]}:{}),
+      ...(p.files ? {files:{...p.files}} : {}),
+    }));
+    return {checkpoints,timeline};
+  }
+  if(external) {
+    const checkpoints=externalCheckpoints(notes);
+    timeline.firstObservedArtifactSeconds=checkpoints.find(p=>p.status!=='no-delivery')?.seconds??null;
+    timeline.firstObservedQualifiedSeconds=checkpoints.find(p=>p.status==='accepted')?.seconds??null;
+    return {checkpoints,timeline};
+  }
+  if(run.source==='direct') {
+    if(nonnegative(run.elapsedMs)) {
+      timeline.wallSeconds=run.elapsedMs/1000;
+      timeline.clockBasis='platform-execution';
+    }
+    return {checkpoints:platformCheckpoints(run,plan,timeline),timeline};
+  }
+  return {checkpoints:[],timeline};
+}
+
+function comparableBindings(a,b,ids) {
+  if(!a || a.source!==b?.source) return false;
+  if(a.source==='archive') return true; // Archived runs already matched the same version of the case.
+  if(a.source!=='direct' || !a.controls || a.controls!==b.controls) return false;
+  const byId=rows=>new Map((rows || []).map(row=>[row.sampleId,row]));
+  const left=byId(a.units),right=byId(b.units);
+  return ids.every(id=>{
+    const x=left.get(id),y=right.get(id);
+    return typeof x?.input==='string' && x.input===y?.input && Boolean(x.rule) && x.rule===y.rule &&
+      typeof x.frameKey==='string' && x.frameKey===y.frameKey;
+  });
+}
+
+export function compareLiftTimeline(project) {
+  const batches=new Map();
+  for(const b of project.bindings || []) {
+    if(!batches.has(b.batch)) batches.set(b.batch,{});
+    batches.get(b.batch)[b.role]={binding:b,points:new Map((b.checkpoints || []).map(c=>[c.seconds,c]))};
+  }
+  const planned=new Set(project.observationSeconds || []);
+  const rows=[];
+  const expected=project.sampleIds || [];
+  const sameScope=point=>Number.isFinite(point?.score) && point.sampleIds?.length===expected.length &&
+    expected.length>0 && expected.every(id=>point.sampleIds.includes(id));
+  for(const [batch,sides] of batches) {
+    const seconds=new Set([...planned,...(sides.baseline?.points.keys()||[]),...(sides.variant?.points.keys()||[])]);
+    const compatible=comparableBindings(sides.baseline?.binding,sides.variant?.binding,expected);
+    for(const t of [...seconds].sort((a,b)=>a-b)) {
+      const baseline=sides.baseline?.points.get(t)??null,variant=sides.variant?.points.get(t)??null;
+      const paired=compatible && sameScope(baseline)&&sameScope(variant);
+      rows.push({batch,seconds:t,planned:planned.has(t),baseline,variant,expectedItems:expected.length,
+        scoredPairs:paired?expected.length:0,deltaScore:paired?variant.score-baseline.score:null});
+    }
+  }
+  return rows;
+}
