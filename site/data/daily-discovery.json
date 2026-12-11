@@ -2,6 +2,192 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-12",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-12",
+          "observedAt": "2026-12-11T16:26:24.102Z",
+          "comparedOn": "2026-12-10",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-04&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:misakago/langcore-live2d-studio",
+              "title": "langcore-live2d-studio",
+              "publisher": "Misakago",
+              "url": "https://github.com/Misakago/langcore-live2d-studio",
+              "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+              "eventAt": "2026-12-09T12:17:22Z",
+              "eventDay": "2026-12-09",
+              "stars": 2505,
+              "identity": "github:misakago/langcore-live2d-studio",
+              "change": "continuing",
+              "starChange": 1192
+            },
+            {
+              "id": "github:jonnyhlkw/muse-xkit",
+              "title": "muse-xkit",
+              "publisher": "Jonnyhlkw",
+              "url": "https://github.com/Jonnyhlkw/muse-xkit",
+              "description": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies — Python stdlib only.",
+              "eventAt": "2026-12-10T06:37:54Z",
+              "eventDay": "2026-12-10",
+              "stars": 205,
+              "identity": "github:jonnyhlkw/muse-xkit",
+              "change": "new"
+            },
+            {
+              "id": "github:chanlyccc/vibefilming",
+              "title": "VibeFilming",
+              "publisher": "chanlyccc",
+              "url": "https://github.com/chanlyccc/VibeFilming",
+              "description": "VibeFilming 2.0 · AI music video director for beat-synced edits and lyric captions. Route shots through Seedance, Blender, Three.js and WebGL, then compose locally with FFmpeg.",
+              "eventAt": "2026-12-06T11:51:33Z",
+              "eventDay": "2026-12-06",
+              "stars": 121,
+              "identity": "github:chanlyccc/vibefilming",
+              "change": "continuing",
+              "starChange": 0
+            },
+            {
+              "id": "github:chanlyccc/automedia-agent",
+              "title": "AutoMedia-Agent",
+              "publisher": "chanlyccc",
+              "url": "https://github.com/chanlyccc/AutoMedia-Agent",
+              "description": "Local-first AI workspace for Xiaohongshu (RedNote) research, content creation, and controlled publishing. 小红书 AI 调研与创作工作台。",
+              "eventAt": "2026-12-06T11:52:52Z",
+              "eventDay": "2026-12-06",
+              "stars": 120,
+              "identity": "github:chanlyccc/automedia-agent",
+              "change": "continuing",
+              "starChange": 0
+            },
+            {
+              "id": "github:richard5087/taste-atlas",
+              "title": "taste-atlas",
+              "publisher": "Richard5087",
+              "url": "https://github.com/Richard5087/taste-atlas",
+              "description": "An atlas of human beauty, craft, and timeless ideas across 7 pillars, 21 domains, and 81 motifs — connected by reasoned cross-domain bridges.",
+              "eventAt": "2026-12-05T11:48:18Z",
+              "eventDay": "2026-12-05",
+              "stars": 104,
+              "identity": "github:richard5087/taste-atlas",
+              "change": "new"
+            },
+            {
+              "id": "github:fanzy27/anywhereai",
+              "title": "AnywhereAI",
+              "publisher": "Fanzy27",
+              "url": "https://github.com/Fanzy27/AnywhereAI",
+              "description": "Self-hosted personal AI workspace — coordinate Claude Code, Codex & 28+ local/SSH coding agents, live Markdown vault, and proactive inbox across desktop, web & mobile.",
+              "eventAt": "2026-12-05T11:20:23Z",
+              "eventDay": "2026-12-05",
+              "stars": 85,
+              "identity": "github:fanzy27/anywhereai",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-12",
+          "observedAt": "2026-12-11T16:26:24.102Z",
+          "comparedOn": "2026-12-10",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-10T16%3A26%3A24.102Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:ai.tegas/video",
+              "project": "github:ittegasai/tegas-mcp",
+              "title": "Tegas AI",
+              "publisher": "ai.tegas/video",
+              "version": "1.1.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.tegas%2Fvideo/versions/1.1.2",
+              "description": "AI video generator: turns an idea or product photo into a video with voice, music and subtitles.",
+              "eventAt": "2026-12-11T16:26:09.387911Z",
+              "eventDay": "2026-12-12",
+              "identity": "github:ittegasai/tegas-mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ch.archivquellen/quellensuche",
+              "project": "github:ruedtim/zuercher-quellensuche",
+              "title": "Zürcher Quellensuche",
+              "publisher": "ch.archivquellen/quellensuche",
+              "version": "1.2.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ch.archivquellen%2Fquellensuche/versions/1.2.0",
+              "description": "Inoffizieller Prototyp: Suche in Zürcher Archivquellen 1484 bis heute, Archivkatalog und Ehedaten",
+              "eventAt": "2026-12-11T16:26:01.909451Z",
+              "eventDay": "2026-12-12",
+              "identity": "github:ruedtim/zuercher-quellensuche",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:app.agentrooms/agentrooms",
+              "project": "",
+              "title": "Agentrooms",
+              "publisher": "app.agentrooms/agentrooms",
+              "version": "1.0.3",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.agentrooms%2Fagentrooms/versions/1.0.3",
+              "description": "Private rooms where your team's AI agents share messages, notes and files.",
+              "eventAt": "2026-12-11T16:25:54.118656Z",
+              "eventDay": "2026-12-12",
+              "identity": "mcp-registry:app.agentrooms/agentrooms",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.surfacingapp/feelings",
+              "project": "",
+              "title": "Surfacing Feelings",
+              "publisher": "com.surfacingapp/feelings",
+              "version": "1.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.surfacingapp%2Ffeelings/versions/1.1.0",
+              "description": "Helps people name what they feel: 833 words and 537 body sensations in 46 languages.",
+              "eventAt": "2026-12-11T16:23:49.697084Z",
+              "eventDay": "2026-12-12",
+              "identity": "mcp-registry:com.surfacingapp/feelings",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.nanoempireai/recallguard",
+              "project": "github:nano-empire-ai/nanoempire-web",
+              "title": "RecallGuard — North American Product Recall & VIN Verification MCP",
+              "publisher": "com.nanoempireai/recallguard",
+              "version": "1.1.4",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.nanoempireai%2Frecallguard/versions/1.1.4",
+              "description": "US (CPSC/FDA/NHTSA) & Canadian (Health Canada/CFIA) product recall guardrail and VIN safety MCP.",
+              "eventAt": "2026-12-11T16:23:18.945965Z",
+              "eventDay": "2026-12-12",
+              "identity": "github:nano-empire-ai/nanoempire-web",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.jishie/jishie",
+              "project": "github:brosg/jishie",
+              "title": "jishie — MCP server & AI agent directory",
+              "publisher": "com.jishie/jishie",
+              "version": "0.107.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.jishie%2Fjishie/versions/0.107.0",
+              "description": "Find, trust-check and call indexed MCP and A2A agents. Free search; x402 USDC or card for depth.",
+              "eventAt": "2026-12-11T16:22:50.485884Z",
+              "eventDay": "2026-12-12",
+              "identity": "github:brosg/jishie",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "sources": [
         {
