@@ -2,6 +2,191 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-13",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-13",
+          "observedAt": "2026-12-13T14:28:29.896Z",
+          "comparedOn": "2026-12-12",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-06&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:misakago/langcore-live2d-studio",
+              "title": "langcore-live2d-studio",
+              "publisher": "Misakago",
+              "url": "https://github.com/Misakago/langcore-live2d-studio",
+              "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+              "eventAt": "2026-12-09T12:17:22Z",
+              "eventDay": "2026-12-09",
+              "stars": 3035,
+              "identity": "github:misakago/langcore-live2d-studio",
+              "change": "continuing",
+              "starChange": 530
+            },
+            {
+              "id": "github:jonnyhlkw/muse-xkit",
+              "title": "muse-xkit",
+              "publisher": "Jonnyhlkw",
+              "url": "https://github.com/Jonnyhlkw/muse-xkit",
+              "description": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies — Python stdlib only.",
+              "eventAt": "2026-12-10T06:37:54Z",
+              "eventDay": "2026-12-10",
+              "stars": 337,
+              "identity": "github:jonnyhlkw/muse-xkit",
+              "change": "continuing",
+              "starChange": 132
+            },
+            {
+              "id": "github:hyunseob/droidpod",
+              "title": "droidpod",
+              "publisher": "HyunSeob",
+              "url": "https://github.com/HyunSeob/droidpod",
+              "description": "Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput",
+              "eventAt": "2026-12-10T03:10:12Z",
+              "eventDay": "2026-12-10",
+              "stars": 93,
+              "identity": "github:hyunseob/droidpod",
+              "change": "new"
+            },
+            {
+              "id": "github:ssbullock/kicad-pilot",
+              "title": "kicad-pilot",
+              "publisher": "Ssbullock",
+              "url": "https://github.com/Ssbullock/kicad-pilot",
+              "description": "99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB & Schematic editors — Plan Mode floorplanning, Rust A* & diff-pair routing, datasheet-first MCU pin swapping, and Cursor-style live Review Changes.",
+              "eventAt": "2026-12-08T06:31:28Z",
+              "eventDay": "2026-12-08",
+              "stars": 61,
+              "identity": "github:ssbullock/kicad-pilot",
+              "change": "new"
+            },
+            {
+              "id": "github:daugf2527/maiyulao-cad",
+              "title": "maiyulao-cad",
+              "publisher": "daugf2527",
+              "url": "https://github.com/daugf2527/maiyulao-cad",
+              "description": "CAD DWG/DXF Viewer, BOM Takeoff & Audit (Maiyulao CAD / 卖鱼佬看图王) — Zero-AutoCAD/ODA ~21MB Pure-Rust MCP Server & CLI for Claude Code/Cursor/Codex/Gemini. Exact area, catch faked dims, vector PDF, diff, GIS tiles | QQ群:450053762",
+              "eventAt": "2026-12-09T00:13:59Z",
+              "eventDay": "2026-12-09",
+              "stars": 50,
+              "identity": "github:daugf2527/maiyulao-cad",
+              "change": "new"
+            },
+            {
+              "id": "github:makiloop/hello-agent-memory",
+              "title": "hello-agent-memory",
+              "publisher": "MakiLoop",
+              "url": "https://github.com/MakiLoop/hello-agent-memory",
+              "description": "《AI 如何拥有记忆？Agent Memory：从认知原理到系统设计》—— 开源电子书：正文、手绘风格配图、PDF、在线阅读与配套实验",
+              "eventAt": "2026-12-08T20:11:22Z",
+              "eventDay": "2026-12-09",
+              "stars": 36,
+              "identity": "github:makiloop/hello-agent-memory",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-13",
+          "observedAt": "2026-12-13T14:28:29.896Z",
+          "comparedOn": "2026-12-12",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-12T14%3A28%3A29.896Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:app.sallim/korea-realty",
+              "project": "github:sallim-app/korea-realty",
+              "title": "korea-realty",
+              "publisher": "app.sallim/korea-realty",
+              "version": "0.138.32",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.sallim%2Fkorea-realty/versions/0.138.32",
+              "description": "Korean real estate: court auctions, 10M+ MOLIT records, subscription notice facts, loan/DSR rules",
+              "eventAt": "2026-12-13T14:28:07.843731Z",
+              "eventDay": "2026-12-13",
+              "identity": "github:sallim-app/korea-realty",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:app.sallim/contract-compass",
+              "project": "github:sallim-app/contract-compass",
+              "title": "contract-compass",
+              "publisher": "app.sallim/contract-compass",
+              "version": "1.110.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.sallim%2Fcontract-compass/versions/1.110.0",
+              "description": "Korean public procurement law: rule-engine rulings, statutes search, live court precedents",
+              "eventAt": "2026-12-13T14:28:06.982375Z",
+              "eventDay": "2026-12-13",
+              "identity": "github:sallim-app/contract-compass",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:co.com.i-me/ime-cliente",
+              "project": "",
+              "title": "I-ME · Equipos biomédicos",
+              "publisher": "co.com.i-me/ime-cliente",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.com.i-me%2Fime-cliente/versions/1.0.0",
+              "description": "Search the I-ME medical equipment catalog (Colombia), get datasheets and request quotes.",
+              "eventAt": "2026-12-13T14:25:58.018648Z",
+              "eventDay": "2026-12-13",
+              "identity": "mcp-registry:co.com.i-me/ime-cliente",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.rulemat/desk-sizer",
+              "project": "",
+              "title": "RuleMat: Desk Mat Sizing, Keyboard Footprint & Surface Comparison",
+              "publisher": "com.rulemat/desk-sizer",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.rulemat%2Fdesk-sizer/versions/1.0.0",
+              "description": "Calculate desk mat sizing for 60% to 100% keyboards and compare felt, leatherette, and 3mm slabs.",
+              "eventAt": "2026-12-13T14:25:51.455395Z",
+              "eventDay": "2026-12-13",
+              "identity": "mcp-registry:com.rulemat/desk-sizer",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:app.tellfix/tellfix",
+              "project": "",
+              "title": "Tellfix",
+              "publisher": "app.tellfix/tellfix",
+              "version": "1.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.tellfix%2Ftellfix/versions/1.1.0",
+              "description": "Read, search and triage the bug reports and feature requests your users send through Tellfix.",
+              "eventAt": "2026-12-13T14:23:21.376345Z",
+              "eventDay": "2026-12-13",
+              "identity": "mcp-registry:app.tellfix/tellfix",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.desitoglobal/india-trade-agreements",
+              "project": "",
+              "title": "DesiToGlobal: India's trade agreements",
+              "publisher": "com.desitoglobal/india-trade-agreements",
+              "version": "1.0.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.desitoglobal%2Findia-trade-agreements/versions/1.0.1",
+              "description": "Duty rates, rules and official links for Indian exporters, by product and country.",
+              "eventAt": "2026-12-13T14:23:06.153448Z",
+              "eventDay": "2026-12-13",
+              "identity": "mcp-registry:com.desitoglobal/india-trade-agreements",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-12",
       "sources": [
         {
