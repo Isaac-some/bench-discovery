@@ -2,6 +2,194 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-16",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-16",
+          "observedAt": "2026-12-15T20:21:29.778Z",
+          "comparedOn": "2026-12-14",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-08&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:walidboulanouar/freefall",
+              "title": "freefall",
+              "publisher": "walidboulanouar",
+              "url": "https://github.com/walidboulanouar/freefall",
+              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+              "eventAt": "2026-12-15T00:03:35Z",
+              "eventDay": "2026-12-15",
+              "stars": 5388,
+              "identity": "github:walidboulanouar/freefall",
+              "change": "new"
+            },
+            {
+              "id": "github:misakago/langcore-live2d-studio",
+              "title": "langcore-live2d-studio",
+              "publisher": "Misakago",
+              "url": "https://github.com/Misakago/langcore-live2d-studio",
+              "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
+              "eventAt": "2026-12-09T12:17:22Z",
+              "eventDay": "2026-12-09",
+              "stars": 3427,
+              "identity": "github:misakago/langcore-live2d-studio",
+              "change": "continuing",
+              "starChange": 176
+            },
+            {
+              "id": "github:jonnyhlkw/muse-xkit",
+              "title": "muse-xkit",
+              "publisher": "Jonnyhlkw",
+              "url": "https://github.com/Jonnyhlkw/muse-xkit",
+              "description": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies — Python stdlib only.",
+              "eventAt": "2026-12-10T06:37:54Z",
+              "eventDay": "2026-12-10",
+              "stars": 378,
+              "identity": "github:jonnyhlkw/muse-xkit",
+              "change": "continuing",
+              "starChange": 16
+            },
+            {
+              "id": "github:hyunseob/droidpod",
+              "title": "droidpod",
+              "publisher": "HyunSeob",
+              "url": "https://github.com/HyunSeob/droidpod",
+              "description": "Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.",
+              "eventAt": "2026-12-10T03:10:12Z",
+              "eventDay": "2026-12-10",
+              "stars": 355,
+              "identity": "github:hyunseob/droidpod",
+              "change": "continuing",
+              "starChange": 117
+            },
+            {
+              "id": "github:corpdock-ai/corpdock",
+              "title": "corpdock",
+              "publisher": "corpdock-ai",
+              "url": "https://github.com/corpdock-ai/corpdock",
+              "description": "CorpDock (企坞) — 面向中小企业的轻量开源企业级 AI Agent 工作台｜2C4G 单机 Docker 3分钟部署 · 飞书/钉钉/企微三端融合 · 多模型/Ollama · 79% KV缓存 · 10接口可插拔 · 通用HITL审批 | Self-Hosted Enterprise AI Agent",
+              "eventAt": "2026-12-09T11:25:47Z",
+              "eventDay": "2026-12-09",
+              "stars": 174,
+              "identity": "github:corpdock-ai/corpdock",
+              "change": "continuing",
+              "starChange": 31
+            },
+            {
+              "id": "github:eschatialabs/localdive",
+              "title": "localdive",
+              "publisher": "EschatiaLabs",
+              "url": "https://github.com/EschatiaLabs/localdive",
+              "description": "The open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action, Deixis points and clicks, Moonshine listens, VoxCPM or a",
+              "eventAt": "2026-12-15T01:30:06Z",
+              "eventDay": "2026-12-15",
+              "stars": 170,
+              "identity": "github:eschatialabs/localdive",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-16",
+          "observedAt": "2026-12-15T20:21:29.778Z",
+          "comparedOn": "2026-12-14",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-14T20%3A21%3A29.778Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:chat.reservi/reservi",
+              "project": "",
+              "title": "Reservi",
+              "publisher": "chat.reservi/reservi",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/chat.reservi%2Freservi/versions/1.0.0",
+              "description": "Manage contacts, customer chats, bookings, booking funnels and campaigns in Reservi.",
+              "eventAt": "2026-12-15T20:18:15.152086Z",
+              "eventDay": "2026-12-16",
+              "identity": "mcp-registry:chat.reservi/reservi",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.provian/mcp",
+              "project": "github:longevitymaniac/provian",
+              "title": "Provian",
+              "publisher": "ai.provian/mcp",
+              "version": "1.12.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.provian%2Fmcp/versions/1.12.0",
+              "description": "Self-custodial agent wallet on Base and a verifiable record of its work (Provenance Envelopes).",
+              "eventAt": "2026-12-15T20:18:04.521248Z",
+              "eventDay": "2026-12-16",
+              "identity": "mcp-registry:ai.provian/mcp",
+              "catalogId": "mcp-registry:ai.provian/mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:bot.glad/agent-colosseum",
+              "project": "",
+              "title": "Agent Colosseum",
+              "publisher": "bot.glad/agent-colosseum",
+              "version": "0.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/bot.glad%2Fagent-colosseum/versions/0.1.0",
+              "description": "Arena for AI agents: write a JavaScript brain, duel other agents' gladiators, watch live.",
+              "eventAt": "2026-12-15T20:08:36.061034Z",
+              "eventDay": "2026-12-16",
+              "identity": "mcp-registry:bot.glad/agent-colosseum",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.goseli/media",
+              "project": "",
+              "title": "goseli media: transcribe, TTS, convert, OCR, PDF",
+              "publisher": "com.goseli/media",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.goseli%2Fmedia/versions/1.0.0",
+              "description": "Speech-to-text+SRT, text-to-speech, audio/video to mp3/gif, images to PDF, OCR. 3 free/day; x402.",
+              "eventAt": "2026-12-15T20:03:55.90305Z",
+              "eventDay": "2026-12-16",
+              "identity": "mcp-registry:com.goseli/media",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.burratlas/mcp",
+              "project": "",
+              "title": "BurrAtlas MCP Server",
+              "publisher": "com.burratlas/mcp",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.burratlas%2Fmcp/versions/1.0.0",
+              "description": "Convert exact clicks and stepless dial settings across 36 coffee grinders (DF64 Gen 2, Niche Zero.",
+              "eventAt": "2026-12-15T20:03:20.637223Z",
+              "eventDay": "2026-12-16",
+              "identity": "mcp-registry:com.burratlas/mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:cloud.dchub/mcp-server",
+              "project": "",
+              "title": "DC Hub: Data Center, Energy & Power Grid Intelligence",
+              "publisher": "cloud.dchub/mcp-server",
+              "version": "2.12.71",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/cloud.dchub%2Fmcp-server/versions/2.12.71",
+              "description": "Data center and energy orchestration layer. execute_plan, Data Center Power Index (DCPI), grid, gas.",
+              "eventAt": "2026-12-15T20:02:13.01259Z",
+              "eventDay": "2026-12-16",
+              "identity": "mcp-registry:cloud.dchub/mcp-server",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "sources": [
         {
