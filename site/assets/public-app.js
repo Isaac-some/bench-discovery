@@ -1,5 +1,5 @@
 import { workspaceUI } from './team-ui.js';
-import { mountDiscovery } from './team-discovery.js';
+import { mountDiscovery } from './team-discovery.js?v=20261215-hero';
 import { mountWikiPage } from './team-wiki-page.js';
 import { publicRead } from './public-read.js';
 import { demoStore } from './demo-store.js';
@@ -138,7 +138,7 @@ async function render() {
     switch (route) {
       case 'standards':
       case 'cte': {
-        const { mountLibrary } = await import('./public-library.js');
+        const { mountLibrary } = await import('./public-library.js?v=20261215-hero');
         if (isCurrent()) entered(await mountLibrary(root,{route,id,params,ui}));
         return;
       }

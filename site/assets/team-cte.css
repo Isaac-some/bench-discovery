@@ -167,3 +167,17 @@
   .lib .cte-facts>span{display:grid;grid-template-columns:3em 1fr}
   .lib .cte-trace .cte-facts small{margin:0}
 }
+
+.lib .lib-scenery h2{font-size:16px;margin:0 0 10px}
+.lib-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.lib .lib-scene{display:flex;flex-direction:column;align-items:flex-start;gap:6px;white-space:normal;border:1px solid var(--edge);border-radius:17px;padding:15px 18px;text-decoration:none;color:#263328;background:#fff;line-height:1.5}
+.lib .lib-scene strong{font-size:17px;font-weight:650}
+.lib .lib-scene span{font-size:14px;color:#505e50}
+.lib .lib-scene small{margin-top:auto;font-size:13px;color:#476048}
+.lib .lib-scene:hover strong{text-decoration:underline;text-underline-offset:3px}
+.lib .lib-scenes:not(:has([aria-current])) .lib-scene:first-child,.lib .lib-scene[aria-current]{background:#173929;border-color:#173929;color:white}
+.lib .lib-scenes:not(:has([aria-current])) .lib-scene:first-child :is(span,small),.lib .lib-scene[aria-current] :is(span,small){color:#dbeada}
+@media(max-width:760px){
+ .lib-scenes{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;padding-bottom:4px}
+ .lib .lib-scene{flex:0 0 86%;scroll-snap-align:start;padding:13px 15px}
+}

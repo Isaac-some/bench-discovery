@@ -57,6 +57,7 @@ export function mountCte(root,ui,params,index){
   root.innerHTML=`<section class="lib-wrap panel"><div class="lib-top">
     <div class="lib-brand">${icon('book')}</div><div class="lib-heading"><h1>CTE 知识库</h1><p data-overview></p></div>
     <div class="lib-buttons">${btn('reset','reset','重置搜索和筛选','重置')}${btn('new','add','新建手记','新建手记','class="lib-primary"')}</div></div>
+    <section class="lib-scenery" aria-label="数据生产常用场景"><h2>数据生产常用场景</h2><div class="lib-scenes" data-scenes></div></section>
     <details class="lib-queue" data-queue></details>
     <div class="lib-tools"><label class="lib-search">${icon('search')}<input type="search" name="q" aria-label="搜索知识库" placeholder="搜索任务、经验、标签或工具" value="${esc(param.get('q')||'')}"><kbd>⌘ K</kbd></label>
     <select name="kind" aria-label="内容类型"><option value="">推荐与候选</option>${options(Object.entries(types).map(([id,name])=>({id,name})),param.get('kind'))}</select>
@@ -96,6 +97,34 @@ export function mountCte(root,ui,params,index){
     find('[data-overview]').textContent=summary.active+' 条参与重排　'+summary.candidate+' 条候选　'+summary.conflict+' 条需复核';
     drawQueue();
   }
+
+  const scenes=[
+    ['video','视频标注','定位镜头边界、动作区间，核对关键帧和时间轴。',/视频|镜头|关键帧|动作区间|shot-boundary|video-|action-interval/],
+    ['image','图像标注','识别物体属性，核对目标位置和图像变化。',/图像|图片|照片|静态图|标注框|多视角|attribute-recognition|cross-view-correspondence/],
+    ['document','文档解析与提取','提取文字与表格，回到原文逐项核对。',/文档|工单转|pdf|ocr\b|扫描件|document-text-extraction|source-localization|cross-document-join/i],
+  ];
+  const inScene=(row,scene)=>{
+    const c=row.c;
+    return !!c&&scene[3].test([c.title,c.object,c.goal,...(c.capabilityIds||[])].join(' '));
+  };
+  const archived=r=>r.kind==='exp'&&(r.raw.hidden||r.raw.withdrawn||(!r.raw.active&&r.raw.status==='insufficient'));
+  function drawScenes(){
+    const currentScene=scenes.find(([key])=>param.get('scene')===key);
+    find('[name=kind]').options[0].textContent=currentScene?'相关经验与案例':'推荐与候选';
+    find('[data-scenes]').innerHTML=scenes.map(scene=>{
+      const [key,name,hint]=scene;
+      const available=rows.filter(r=>(r.kind==='case'||r.kind==='exp')&&!archived(r)&&inScene(r,scene));
+      const n=available.filter(r=>r.kind==='case').length;
+      const active=currentScene===scene;
+      const href=active?'#/cte':available.length?'#/cte?scene='+key:'#/discover?q='+encodeURIComponent(name);
+      return `<a class="lib-scene" href="${href}" ${active?'aria-current="true"':''}>
+        <strong>${name} ${active?'×':'↗'}</strong><span>${hint}</span>
+        <small>${available.length?`${n} 个案例　${available.length-n} 条经验${active?'　·　清除筛选':''}`:'暂无案例或经验，去发现查找资源 →'}</small></a>`;
+    }).join('');
+    const strip=find('[data-scenes]'),selected=strip.querySelector('[aria-current]');
+    if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=selected?selected.getBoundingClientRect().left-strip.getBoundingClientRect().left+strip.scrollLeft+(selected.offsetWidth-strip.clientWidth)/2:0;
+    return currentScene;
+  }
   function refreshControls(){
     const active=attrs.filter(([k])=>param.has(k)).length;
     const fb=find('[data-act=filter]');fb.innerHTML=icon('filter')+'筛选'+(active?' '+active:'');
@@ -109,10 +138,12 @@ export function mountCte(root,ui,params,index){
     const {model,harness,tool,task,project,capability,status,kind,sort,id}=Object.fromEntries(param);
     const terms=norm(input.value).split(/\s+/).filter(Boolean),hasAttrs=model||harness||tool||task||project;
     const matches=t=>(!task||t.task===task)&&(!model||t.model===model)&&(!harness||t.harness===harness)&&(!project||t.project===project)&&(!tool||t.tools.includes(tool));
+    const scene=drawScenes();
     shown=rows.filter(r=>{
-      const retained=r.kind==='exp'&&(r.raw.hidden||r.raw.withdrawn||(!r.raw.active&&r.raw.status==='insufficient'));
+      if(scene&&!inScene(r,scene))return false;
+      const retained=archived(r);
       if(r.id!==id){
-        if(kind==='archive'?!retained:kind?kind!==r.kind:!status&&!param.has('fav')&&(r.kind!=='exp'||retained))return false;
+        if(kind==='archive'?!retained:kind?kind!==r.kind:!status&&!param.has('fav')&&((r.kind!=='exp'&&(!scene||r.kind!=='case'))||retained))return false;
       }
       if(param.has('fav')&&!favorites.has(r.id)||capability&&!r.ids.includes(capability))return false;
       if(status&&(r.kind!=='exp'||!(status===badge(r)||status==='verified'&&r.raw.status==='verified')))return false;
@@ -339,10 +370,10 @@ export function mountCte(root,ui,params,index){
   input.oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(search,140)};
   for(const f of controls)if(f!==input)f.onchange=()=>search();
   root.onclick=async e=>{
-    const b=e.target.closest('button,[data-row]');
+    const b=e.target.closest('button,[data-row],.lib-scene');
     if(!b||b.disabled)return;
     const a=b.dataset.act,r=current;
-    if(editing&&b.matches('[data-row],[data-listpage],[data-act=new],[data-act=reset],[data-act=favoriteOnly]')){e.preventDefault();notify('请先保存或取消当前手记');return}
+    if(editing&&b.matches('.lib-scene,[data-row],[data-listpage],[data-act=new],[data-act=reset],[data-act=favoriteOnly]')){e.preventDefault();notify('请先保存或取消当前手记');return}
     try{
       if(b.hasAttribute('data-row')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();choose(shown[listPage*pageSize+Number(b.dataset.row)])}
       if(b.dataset.listpage){listPage+=Number(b.dataset.listpage);drawList();list.scrollTop=0;choose(shown[listPage*pageSize])}

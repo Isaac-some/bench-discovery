@@ -319,14 +319,6 @@ const recentReleases = [
 const officialLink = (url, label, esc) =>
   `<a href="${esc(link(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 
-function highlights(result,esc) {
-  const picks = result.featured || [];
-  const cards = picks.map(item=>'<button class="ds-pick" data-pick="'+esc(item.id)+'"><span class="ds-pick-label">'+
-    esc(item.order.scene)+'　'+esc(item.order.evidence)+'</span><strong>'+esc(item.kind==='skill' && item.name.length<=6 ? [item.name.trim(),publisher(item)].filter(Boolean).join(' / '):item.name.trim())+' ↗</strong><span class="ds-pick-desc">'+
-    esc(summary(item))+'</span></button>').join('');
-  return (cards ? '<section class="ds-highlights" aria-label="数据生产资源"><h2>数据生产常用场景</h2><div class="ds-picks">'+cards+'</div></section>' : '')+
-    '<details class="ds-briefing"><summary>编辑选读与近期上新</summary>'+featured(esc,result.editorial)+'</details>';
-}
 function featured(esc,editorial=[]) {
   function badge(name,url,version) {
     const entry = editorial.find(row=>row.url===url || row.repositoryUrl===url) ||
@@ -975,7 +967,7 @@ async function renderDiscovery(root, { ui, params, isCurrent }) {
   const editorial = root.querySelector('[data-editorial]');
   if (editorial) {
     editorial.hidden=!home;
-    editorial.innerHTML=home ? (ui.platform ? highlights(result,esc) : featured(esc,result.editorial)) : '';
+    editorial.innerHTML=home ? featured(esc,result.editorial) : '';
   }
   const local=ui.platform;
   const scope=
@@ -1118,8 +1110,6 @@ async function renderDiscovery(root, { ui, params, isCurrent }) {
   root.onclick = (e) => {
     const page=e.target.closest('.ds-pages a, .ds-hot-catalog');
     if(page && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey)root.dataset.reveal=page.hash;
-    const pick=e.target.closest('[data-pick]');
-    if(pick){void showResource(pick.dataset.pick);return}
     const detail = e.target.closest('[data-resource-detail]');
     if (detail) {
       const entry = result.editorial.find(item=>item.id===detail.dataset.resourceDetail);

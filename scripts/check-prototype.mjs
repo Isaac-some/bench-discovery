@@ -71,6 +71,10 @@ function inspect(file) {
     report(file, 'documentation navigation must stay outside the application');
   if (file === 'site/assets/public-access.js' && (/<(?:input|textarea|form|select)\b|\b(?:fetch|api|localStorage|sessionStorage|indexedDB)\b/i.test(text) || !text.includes('未接入 AI，暂不支持配置 AI')))
     report(file, 'public settings must have no fields, stored credentials or connections');
+  if (file === 'site/assets/team-discovery.js' && (!text.includes('home ? featured(esc,result.editorial)') || /ds-briefing|ds-highlights/.test(text)))
+    report(file,'show featured cards directly on discovery');
+  if (file === 'site/assets/team-cte.js' && !text.includes('data-scenes'))
+    report(file,'missing data production scenes in CTE');
   if (file === 'site/index.html' && !text.includes('未接入 AI，暂不支持配置 AI，并非落地产品')) report(file,'missing prototype notice');
   if (file === 'site/assets/public-app.js' && !text.includes('在线原型不支持此项演示')) report(file,'missing test guard');
 }

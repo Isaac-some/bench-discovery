@@ -65,7 +65,7 @@ function library(archive) {
 
 export async function mountLibrary(root,{route,params,ui}) {
   if (route==='cte') {
-    const [{mountCte},archive] = await Promise.all([import('./team-cte.js'),readFormalEvaluation()]);
+    const [{mountCte},archive] = await Promise.all([import('./team-cte.js?v=20261215-hero'),readFormalEvaluation()]);
     return mountCte(root,ui,params,library(archive));
   }
   const {readStrategies} = await import('./team-strategy-reader.js');

@@ -62,7 +62,7 @@
   display: grid;
   min-height: 395px;
   border-radius: var(--radius);
-  background: #101915 url(./team-discovery.webp) right center / auto 111% no-repeat;
+  background: #101915 url(./team-discovery.webp?v=20261215-hero) right center / auto 111% no-repeat;
   color: #f5f7ed;
 }
 .ds-memory::before {
@@ -1074,19 +1074,9 @@
   .discovery .ds-rows button > b { grid-column:3; grid-row:1; }
 }
 
-.ds-highlights h2{font-size:16px;margin:0 0 12px}
-.ds-highlights .ds-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ds-highlights .ds-pick{align-items:flex-start;text-align:left;white-space:normal;line-height:1.55;overflow-wrap:anywhere;gap:8px;padding:18px 20px;border:1px solid var(--ds-line);background:white}
-.ds-highlights .ds-pick:first-child{background:#173929;color:#fff;border-color:#173929}
-.ds-highlights .ds-pick:first-child span{color:#dbebda}
-.ds-highlights .ds-pick .ds-pick-desc{font-size:14px;line-height:1.6;font-weight:400;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.ds-briefing>summary{padding-top:15px;cursor:pointer;color:#475840;font-size:14px}
-.ds-briefing[open]>summary{margin-bottom:14px}
 .ds-views{overflow-x:auto}
 .ds-views a{white-space:nowrap}
 @media(max-width:720px){
- .ds-highlights .ds-picks{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;padding-bottom:5px}
- .ds-highlights .ds-pick{flex:0 0 87%;scroll-snap-align:start;padding:14px 16px}
  .ds-columns{flex-direction:column}
 }
 
@@ -1099,8 +1089,6 @@
 }
 .ds-mast p a:hover, .ds-source-catalog:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ds-mast + [data-editorial][hidden] + .ds-views { margin-top: 0; }
-.discovery .ds-briefing { border: 0; padding: 0; }
-.discovery .ds-briefing > summary { width: fit-content; padding: 12px 0 2px; font-size: 13px; }
 .discovery .ds-views { margin-block: 10px 16px; }
 .discovery .ds-active-filter { overflow-wrap: anywhere; max-width: calc(100% - 42px); }
 .ds-list-guide {
@@ -1148,8 +1136,6 @@
 #overlay .resource-intake { margin-top: 8px; }
 @media (min-width: 1050px) {
   .discovery .ds-mast { padding-block: 8px 16px; }
-  .discovery .ds-highlights .ds-pick { gap: 5px; padding: 14px 18px; }
-  .discovery .ds-highlights .ds-pick .ds-pick-desc { font-size: 13px; }
   .discovery .ds-kinds a { font-size: 13px; }
   .discovery .ds-row-meta { max-width: 140px; font-size: 12px; }
   .discovery .ds-columns .ds-row-meta { max-width: 105px; }
