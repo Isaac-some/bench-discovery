@@ -42,13 +42,12 @@ button:disabled {
   opacity: 0.5;
   cursor: default;
 }
-button:focus-visible,
-a:focus-visible,
-select:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid #7282b1;
-  outline-offset: 3px;
+:is(button, a, select, input, textarea, summary):focus-visible {
+  outline: 2px solid #52698b;
+  outline-offset: 1px;
+}
+:root[data-input="pointer"] :is(button, a, select, input[type="file"], input[type="checkbox"], input[type="radio"], summary):focus-visible {
+  outline: none;
 }
 button {
   color: inherit;
@@ -864,3 +863,11 @@ summary {
 .ocr-decision pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .evidence-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 34rem; overflow: auto; }
+
+.bench-archive-links { margin-top:18px; justify-content:flex-end; }
+.bench-personal-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.bench-personal-layout aside {padding:26px 30px;}
+.bench-personal-layout aside h3 {font-size:15px;line-height:1.5;margin:18px 0 5px}
+.bench-personal-layout aside p {font-size:14px;line-height:1.75;color:var(--muted);margin:0}
+.bench-personal-layout input {font-weight:400; margin-top:3px}
+@media(max-width:900px){.bench-personal-layout{grid-template-columns:1fr}}

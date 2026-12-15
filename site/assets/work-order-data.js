@@ -75,7 +75,9 @@ export const order = {
           "actual": "710",
           "passed": true
         }
-      ]
+      ],
+      "inputHash": "86ce29a140e96091d11161b38c9a9f3c5ea0af0bf4a1ec57305e70bf49cee5f3",
+      "outputHash": "7eaecd738cab855def28195fbe0d3a18f0ea95d43eb89a058233440db495e43d"
     },
     {
       "id": "scanned",
@@ -131,7 +133,9 @@ export const order = {
           "actual": "未找到",
           "passed": false
         }
-      ]
+      ],
+      "inputHash": "1e99443957fdca2b86eb74eeffc547377e8ef7ab11202004aa0d7050aabb4ec4",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 };

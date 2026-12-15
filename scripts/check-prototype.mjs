@@ -65,8 +65,12 @@ function inspect(file) {
     const rest = text.replace(/\bfetch\(new URL\('(?:\.\/[a-z-]+\.json|\.\.\/data\/daily-discovery\.json|\.\.\/data\/' \+ name \+ '\.json\.gz)',\s*import\.meta\.url\)(?:,\s*\{\s*cache:\s*'no-cache'\s*\})?\)/g,'');
     if (/\bfetch\b/.test(rest)) report(file,'unexpected fetch');
   }
-  if (/^site\/assets\/(?:team-tasks|work-order|team-lift-setup|public-app)\.js$/.test(file) && !text.includes('data-prototype-test'))
+  if (/^site\/assets\/(?:team-tasks|work-order|team-lift-setup|public-app|team-inquiry-pairs|team-tool-check|public-access)\.js$/.test(file) && !text.includes('data-prototype-test'))
     report(file, 'missing test guard');
+  if (['site/index.html','site/assets/public-app.js','site/assets/work-order.js'].includes(file) && /review-nav|review-links|review-records|prototype-note|留存案例|查看工单示例/.test(text))
+    report(file, 'documentation navigation must stay outside the application');
+  if (file === 'site/assets/public-access.js' && (/<(?:input|textarea|form|select)\b|\b(?:fetch|api|localStorage|sessionStorage|indexedDB)\b/i.test(text) || !text.includes('未接入 AI，暂不支持配置 AI')))
+    report(file, 'public settings must have no fields, stored credentials or connections');
   if (file === 'site/index.html' && !text.includes('未接入 AI，暂不支持配置 AI，并非落地产品')) report(file,'missing prototype notice');
   if (file === 'site/assets/public-app.js' && !text.includes('在线原型不支持此项演示')) report(file,'missing test guard');
 }

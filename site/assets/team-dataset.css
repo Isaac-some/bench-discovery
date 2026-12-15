@@ -26,6 +26,39 @@
   overflow: hidden;
   padding: 0;
 }
+/* Place the complete title below the folder tab, where both variants fit. */
+@media (min-width: 960px) {
+  .ds-page .ds-folder-grid {
+    grid-template-columns: repeat(auto-fill, minmax(308px, 1fr));
+    padding: 22px;
+    gap: 20px;
+  }
+  .ds-page .ds-folder {
+    aspect-ratio: auto;
+    min-height: 202px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #20211e17, 0 1px 3px #20211e15;
+  }
+  .ds-page .ds-folder-cover {inset: 7px 7px auto;height: 118px;border-radius: 13px}
+  .ds-page .ds-folder-body {inset: 84px 18px auto;gap: 4px}
+  .ds-page .ds-folder-body strong,
+  .ds-page .ds-folder-body > span {
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+  }
+  .ds-page .ds-folder-body strong {font-size: 16px;line-height: 1.35}
+  .ds-page .ds-folder-body > span {font-size: 13px;-webkit-line-clamp: 1}
+  .ds-page .ds-folder-meta {inset: auto 18px 17px;font-size: 13px}
+  .ds-page .ds-folder-meta strong {font-size: 22px}
+  .ds-page .ds-folder:is(:hover,:focus-visible) .ds-folder-front {transform: translateY(4px)}
+  .ds-page .ds-library .toolbar {justify-content: flex-start;flex-wrap: wrap}
+  .ds-page .ds-view-switch {margin-left: auto}
+  .ds-page .ds-count {font-size: 13px;font-variant-numeric: tabular-nums}
+}
 .ds-page .toolbar {
   display: flex;
   justify-content: space-between;
@@ -34,29 +67,33 @@
   padding: 16px 20px;
   border-bottom: 1px solid #e0e2de;
 }
-.ds-tabs [role='group'] {
-  display: flex;
-  gap: 4px;
+.ds-view-switch {
+  display: inline-flex;
+  background: #eef0ea;
+  border: 1px solid #e0e3db;
+  border-radius: 12px;
   align-items: center;
+  gap: 2px;
+  padding: 3px;
 }
-.ds-tabs [data-tab] {
-  background: transparent;
+.ds-view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: #545853;
-  border: 0;
-  border-radius: 7px;
-  padding: 8px 12px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  background: transparent;
+  font-weight: 550;
+  white-space: nowrap;
 }
-.ds-tabs [aria-pressed='true'] {
-  background: #eceeea;
-  color: #232623;
-}
-.ds-tabs [data-tab] span {
-  color: #575b55;
-  margin-left: 4px;
-  font-size: 0.8em;
+.ds-view-switch button:hover { color: var(--ink); }
+.ds-view-switch [aria-pressed='true'] {
+  background: var(--panel);
+  border-color: #dbdfd6;
+  color: var(--ink);
 }
 .ds-dataset-search,
 .ds-page select,
@@ -471,11 +508,6 @@
 .ds-good {
   background: #e4eee4;
   color: #345c3b;
-}
-.ds-page :focus-visible,
-.ds-dialog :focus-visible {
-  outline: 2px solid #3e6855;
-  outline-offset: 2px;
 }
 @media (max-width: 750px) {
   .ds-page .toolbar {

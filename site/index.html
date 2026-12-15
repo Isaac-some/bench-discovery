@@ -6,16 +6,24 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#efefeb">
-  <meta name="description" content="浏览 BENCH 公开原型，查看数据生产案例、问询依据和历史评测结果。未接入 AI，暂不支持配置 AI，并非落地产品。">
+  <meta name="description" content="BENCH 数据生产评测工作区。未接入 AI，暂不支持配置 AI，并非落地产品。">
   <title>发现与推荐 · BENCH</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/team-style.css">
+  <link rel="stylesheet" href="./assets/team-wiki-comparison.css">
   <link rel="stylesheet" href="./assets/team-discovery.css">
+  <link rel="stylesheet" href="./assets/team-forms.css">
   <link rel="stylesheet" href="./assets/team-wiki.css">
+  <link rel="stylesheet" href="./assets/team-platform.css">
+  <link rel="stylesheet" href="./assets/team-brief-trial.css">
+  <link rel="stylesheet" href="./assets/team-evidence.css">
+  <link rel="stylesheet" href="./assets/team-cte.css">
+  <link rel="stylesheet" href="./assets/team-eval-reader.css">
+  <link rel="stylesheet" href="./assets/team-tool-check.css">
+  <link rel="stylesheet" href="./assets/team-intake.css">
   <link rel="stylesheet" href="./assets/team-dataset.css" data-team-dataset-style>
   <link rel="stylesheet" href="./assets/team-inquiry.css" data-team-inquiry-style>
   <link rel="stylesheet" href="./assets/demo-inquiry.css">
-  <link rel="stylesheet" href="./assets/team-forms.css">
   <link rel="stylesheet" href="./assets/demo-workspace.css">
   <link rel="stylesheet" href="./assets/prototype.css">
   <script type="module" src="./assets/public-app.js"></script>
@@ -23,15 +31,12 @@
 <body>
   <a class="skip" href="#main">跳至工作内容</a>
   <header class="mast">
-    <a class="brand" href="#/discover" aria-label="BENCH 发现首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>BENCH</strong><small>Agent 评测工作区</small></span></a>
+    <a class="brand" href="#/dashboard" aria-label="BENCH 工作区首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>BENCH</strong><small>Agent 评测工作区</small></span></a>
     <nav id="top-nav" aria-label="主导航"></nav>
+    <a class="team-id team-settings" href="#/settings">个人设置</a>
   </header>
-  <aside class="prototype-note" aria-label="原型说明">
-    <div><strong>在线原型</strong><span>未接入 AI，暂不支持配置 AI，并非落地产品。评测结果来自历史记录。</span></div>
-    <a href="#/inquiry/work-order">查看工单示例 →</a>
-  </aside>
   <main id="main" tabindex="-1"><p class="muted pad" role="status">正在读取公开目录…</p></main>
-  <nav class="dock" aria-label="快捷操作"></nav>
+  <nav class="dock" id="dock" aria-label="快捷操作"></nav>
   <dialog id="overlay"></dialog>
   <div id="toast" role="status"></div>
 </body>

@@ -47,10 +47,11 @@ function openLink(url, esc) {
         '" target="_blank" rel="noopener noreferrer">打开原文 ↗</a>'
     : "";
 }
-function pager(index, total, link, esc) {
+function pager(index, total, link, esc, top = false) {
   if (total < 2) return "";
   return (
-    '<nav aria-label="知识页分页" class="ds-pages">' +
+    '<nav aria-label="'+ (top ? '知识页上方分页' : '知识页分页') +'" class="ds-pages">' +
+    (index > 2 ? '<a href="' + esc(link(1)) + '">首页</a>' : "") +
     (index > 1 ? '<a href="' + esc(link(index - 1)) + '">← 上一页</a>' : "") +
     "<span>第 " +
     index +
@@ -60,7 +61,8 @@ function pager(index, total, link, esc) {
     (index < total
       ? '<a href="' + esc(link(index + 1)) + '">下一页 →</a>'
       : "") +
-    "</nav>"
+    (index < total-1 ? '<a href="' + esc(link(total)) + '">末页</a>' : "") +
+    '<form data-wiki-pager><input type="number" aria-label="跳转知识页" name="page" min="1" max="'+total+'" required placeholder="页码"><button type="submit">跳转</button></form></nav>'
   );
 }
 function searchBox(esc, query, label) {
@@ -90,6 +92,7 @@ function libraryHome(page, ui, query, result) {
   const head =
     '<div class="wk-head"><div><h1>' + esc(ui.wikiTitle || '团队 Wiki') + '</h1><p>' +
     esc(page.summary) +
+    (ui.platform ? ' <a href="#/discover">返回资源目录 →</a>' : '') +
     "</p></div>" +
     search +
     "</div>";
@@ -172,6 +175,15 @@ function libraryHome(page, ui, query, result) {
     "</aside></div>"
   );
 }
+function entryLabel(entry,esc) {
+  const summary=entry.summary||'';
+  if(entry.kind==='measurement' && /^(?:native-)?[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(entry.name) && summary) {
+    const [title,...parts]=summary.split(' · ');
+    const detail=parts.filter(v=>!title.includes(v) && !/^配置 [0-9a-f]+$/i.test(v)).join(' · ');
+    return '<strong>'+esc(title)+'</strong><p>'+esc(detail)+'</p><small class="wk-run-id">任务 '+esc(entry.name)+'</small>';
+  }
+  return '<strong>'+esc(entry.name)+'</strong><p>'+esc(summary)+'</p>';
+}
 function categoryPage(page, params, esc) {
   const filter = params.get("filter") || "";
   const clean = (value) => value.normalize("NFKC").toLowerCase();
@@ -206,6 +218,7 @@ function categoryPage(page, params, esc) {
         esc(route("")) +
         '">清除筛选</a>'
       : "") +
+    pager(index, pages, (n) => route(filter, n), esc, true) +
     "</header>" +
     (rows.length
       ? '<ul class="wk-catalog">' +
@@ -215,20 +228,16 @@ function categoryPage(page, params, esc) {
               '<li><a href="' +
               esc(wikiRoute(r.id)) +
               '">' +
-              "<div><strong>" +
-              esc(r.name) +
-              "</strong><p>" +
-              esc(r.summary || "") +
-              '</p></div><span aria-hidden="true">→</span></a></li>',
+              '<div>'+entryLabel(r,esc)+'</div><span aria-hidden="true">→</span></a></li>',
           )
           .join("") +
         "</ul>"
-      : '<p class="wk-empty">该分类中没有匹配的条目。</p>') +
+      : '<p class="wk-empty">'+(filter?'该分类中没有匹配的条目。试试更短的关键词，或清除筛选。':'此分类暂时没有知识条目。')+'</p>') +
     pager(index, pages, (n) => route(filter, n), esc) +
     "</section>"
   );
 }
-function article(page, params, esc) {
+function article(page, params, esc, local) {
   const refs = page.related || [];
   const citations = page.citations || [];
   const findings = new Map((page.findings || []).map((f) => [f.citationId, f]));
@@ -239,6 +248,19 @@ function article(page, params, esc) {
   );
   const chunk = (arr) => arr.slice((index - 1) * size, index * size);
   const read = page.readingSummary && page.readingSummary !== page.summary;
+  const profile = page.profile;
+  const trial = local && page.trial;
+  const tested = trial && {tested:'团队已实测',blocked:'实测受阻',failed:'实测未通过'}[trial.status];
+  const sources = {parsed:'已解析',failed:'检测失败',partial:'部分可读',unavailable:'暂不可用',
+    unconfigured:'缺少配置',document:'文档可读',archived:'历史快照',pending:'待检查'};
+  const status = tested && page.reviewState==='reviewed' ? '收录复评通过' :
+    page.kind==='source' && Object.hasOwn(sources,page.status) ? sources[page.status] : page.status;
+  const resource = ['tool','mcp','skill','model','paper','architecture','rule','loop','api'].includes(page.kind);
+  const guide = profile ? [
+    ['渠道登记格式',profile.formats],
+    [profile.status==='accepted' ? '怎么用' : '需要补充', profile.usage],
+    [profile.status==='accepted' ? '适用限制' : '核实进度', [profile.reason,profile.limits].filter(Boolean).join(' ')],
+  ].filter(([,v])=>v) : [];
   const setup = page.externalSetup;
   const setupLabels = {harness:"执行框架",model:"模型",tool:"工具",step:"流程步骤",parameter:"参数",
     prompt:"提示词",environment:"运行环境",input:"输入处理",budget:"执行限制"};
@@ -276,8 +298,10 @@ function article(page, params, esc) {
     '<article class="wk-article"><header><h1>' +
     esc(page.name) +
     '</h1><p class="wk-lead">' +
-    esc(read ? page.readingSummary : page.summary) +
+    esc(profile?.summary || (read ? page.readingSummary : page.summary)) +
     "</p>" +
+    (guide.length ? '<dl class="wk-guide">'+guide.map(([k,v])=>
+      '<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>' : '') +
     (read
       ? "<details><summary>来源简介原文</summary><p>" +
         esc(page.summary) +
@@ -296,8 +320,16 @@ function article(page, params, esc) {
         "</span>"
       : "") +
     (page.version ? "<span>版本 " + esc(page.version) + "</span>" : "") +
-    (page.status ? "<span>" + esc(page.status) + "</span>" : "") +
+    (status ? "<span>" + esc(status) + "</span>" : "") +
+    (local && resource ? '<a href="#/discover?' + esc(new URLSearchParams(page.kind==='paper' ?
+      {kind:'paper', q:page.name} : {id:page.id}).toString())+'">' +
+      (page.kind==='paper'?'查阅论文材料':profile?.status==='pending'?'查看补证入口':'查看目录详情')+' →</a>' : '') +
     "</div></header>" +
+    pager(index,total,n=>wikiRoute(page.id)+'&p='+n,esc,true) +
+    (tested ? '<section class="wk-trial"><h2>'+tested+(trial.testedVersion?' <small>执行版本 '+esc(trial.testedVersion)+'</small>':trial.version?' <small>版本 '+esc(trial.version)+'</small>':'')+
+      '</h2><p>'+esc((trial.testedVersion && trial.description?.startsWith('工具版本 '+trial.testedVersion+'，')
+        ? trial.description.slice(('工具版本 '+trial.testedVersion+'，').length) : trial.description) || '实测过程请查阅对应记录。')+
+      '</p><a href="'+(trial.runId?'#/tasks/tool-check?run='+encodeURIComponent(trial.runId):'#/discover?view=trials')+'">查看实测记录 →</a></section>' : '') +
     (page.taskId ? '<p><a class="secondary" href="#/tasks/' + esc(encodeURIComponent(page.taskId)) + '">返回任务查看逐题结果</a></p>' : "") +
     (page.composition ? "<section><h2>方案组成</h2><p>" + esc(page.composition) + "</p></section>" : "") +
     (settings.length ? '<details><summary>查看运行配置</summary><dl>' +
@@ -342,13 +374,19 @@ export async function mountWikiPage(root, { ui, params }) {
   const id = params.get("id") || "index";
   const query = (params.get("q") || "").trim();
   const [page, result] = await Promise.all([
-    ui.api("/api/team/wiki/page?" + new URLSearchParams({ id })),
+    ui.api("/api/team/wiki/page?" + new URLSearchParams({ id })).catch(error=>{
+      if (id!=='index' && /Wiki 页不存在|未找到知识页/.test(error.message)) return null;
+      throw error;
+    }),
     id === "index" && query
       ? ui.api("/api/team/wiki?" + new URLSearchParams({ q: query }))
       : null,
   ]);
-  if (!page?.id) throw Error("未找到知识页。");
   root.className = "wk-workspace";
+  if (!page?.id) {
+    root.innerHTML='<section class="wk-panel wk-empty"><h2>未找到知识页</h2><p>这条记录可能已合并。请回到知识库按名称或用途重新查找。</p><a class="secondary" href="#/wiki">返回知识库</a></section>';
+    return;
+  }
   if (id === "index") {
     root.innerHTML = libraryHome(page, ui, query, result);
     bindSearch(root, (q) =>
@@ -370,7 +408,7 @@ export async function mountWikiPage(root, { ui, params }) {
       trail +
       (page.type === "index"
         ? categoryPage(page, params, ui.esc)
-        : article(page, params, ui.esc));
+        : article(page, params, ui.esc, ui.platform));
     if (page.type === "index")
       bindSearch(
         root,
@@ -378,5 +416,16 @@ export async function mountWikiPage(root, { ui, params }) {
           wikiRoute(page.id) +
           (q ? "&" + new URLSearchParams({ filter: q }) : ""),
       );
+  }
+  for (const form of root.querySelectorAll('[data-wiki-pager]')) {
+    form.onsubmit = event => {
+      event.preventDefault();
+      const next = new URLSearchParams(params);
+      const number = form.elements.page.valueAsNumber;
+      if (number === 1) next.delete('p');
+      else next.set('p',number);
+      location.hash = '#/wiki?' + next;
+      root.scrollIntoView({block:'start'});
+    };
   }
 }

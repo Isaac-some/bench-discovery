@@ -16,8 +16,10 @@ const icon = (k) =>
   '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
   (defs[k] || defs.tasks) +
   '"/></svg>';
+export const displayText = value =>
+  String(value ?? '').replace(/\u56fe\u866b\u4e13\u5bb6\u9898(?:改编)?/gu, '长难题目');
 const esc = (v) =>
-  String(v ?? '').replace(
+  displayText(v).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
@@ -27,7 +29,7 @@ const go = (r) => {
 let toastTimer;
 function notify(m) {
   const t = document.querySelector('#toast');
-  t.textContent = m;
+  t.textContent = displayText(m);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (t.textContent = ''), 3600);
 }
@@ -81,5 +83,5 @@ const pill = (s, override) =>
   esc(override || labels[s] || s) +
   '</span>';
 export function workspaceUI(api) {
-  return { api, esc, go, notify, modal, closeModal, date, icon, pill };
+  return { api, displayText, esc, go, notify, modal, closeModal, date, icon, pill };
 }

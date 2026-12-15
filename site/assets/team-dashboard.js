@@ -1,3 +1,4 @@
+import { archiveTasks } from './task-archive.js';
 import { harnessStatus } from './harness-evidence.js';
 function stats(rows, { esc, icon }) {
   return (
@@ -23,33 +24,31 @@ export async function mountDashboard(root, ui) {
   const [sets, saved, reports] = await Promise.all(
     ['datasets', 'runs', 'inquiries'].map(p => api('/api/team/' + p)),
   );
-  const runs = [...saved].sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  reports.reports.unshift({id:'work-order-report',title:'把带文字层的 PDF 文档转成 Markdown',candidateCount:20});
+  const runs = [...archiveTasks(), ...saved].sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   const archived = runs.filter(r => r.archived).length;
-  const scored = runs.reduce((total, r) => total + (r.scored || 0), 0);
   root.innerHTML =
     '<div class="page-head"><div><h1>工作概览</h1><p>' +
-    '查看已归档的实测数据，选择题集并保存评测草稿。' +
-    '</p></div><a class="secondary" href="#/tasks/new">' +
+    '团队评测进度与最近的选型记录' +
+    '</p></div><a class="primary" href="#/tasks/new">' +
     icon('plus') +
-    '新建评测草稿</a></div>' +
-    '<section class="demo-start"><div><h2>框架对照</h2><p>对照基线和框架的历史答卷，查看纠正的错题和新增的错误。</p></div><div class="actions">' +
-    (archived ? '<a class="secondary" href="#/discover?view=harnesses">查看原片实测</a>' : '') +
-    '<a class="primary" href="#/tasks/lift">进入对照项目</a></div></section>' +
+    '配置评测任务</a></div>' +
+      '<section class="bench-overview-callout"><div><h2>为数据生产选方案</h2><p>先描述要交付的结果，再用样本核对候选。已测任务可回看原件和判定依据。</p></div><div class="actions"><a class="secondary" href="#/tasks/tool-check">工具单测</a><a class="primary" href="#/inquiry">从需求开始</a></div></section>'+
     stats(
       [
         ['评测任务', runs.length, archived + ' 份公开实测 · ' + (runs.length - archived) + ' 个个人任务', 'tasks'],
         [
-          '题目总数',
-          sets.reduce((n, s) => n + s.sampleCount, 0),
+          '可评测题目',
+          sets.reduce((n, s) => n + s.readyCount, 0),
           '来自 ' + sets.length + ' 个评测集版本',
           'datasets',
         ],
-        ['已判分题次', scored, '按任务累计，同一题可计多次', 'tasks'],
+        ['已启用模型', 0, '0 个连接配置', 'models'],
         ['问询报告', reports.reports.length, '已发表的实测案例', 'inquiry'],
       ],
       ui,
     ) +
-    '<div class="two-col"><section class="panel"><header class="panel-head"><h2>最近评测</h2><a class="text-link" href="#/tasks">全部任务 ' +
+    '<div class="two-col bench-recent"><section class="panel"><header class="panel-head"><h2>最近评测</h2><a class="text-link" href="#/tasks">全部任务 ' +
     icon('arrow') +
     '</a></header>' +
     (runs.length
@@ -59,19 +58,17 @@ export async function mountDashboard(root, ui) {
           .map(
             (r) =>
               '<tr><td><a href="#/tasks/' +
-              esc(r.id) +
+              esc(r.route || r.id) +
               '">' +
               esc(r.name) +
               '</a><small>' +
               esc(r.actor || r.model.name) + (r.archived ? ' · 公开实测' : '') +
               '</small></td><td>' +
-              pill(harnessStatus[r.outcome] || r.status) +
+              pill(r.status,r.stateLabel || harnessStatus[r.outcome]) +
               '</td><td>' +
-              r.scored +
-              ' / ' +
-              r.total +
+              (r.countLabel || r.scored + ' / ' + r.total) +
               '</td><td>' +
-              (r.id.startsWith('archive-business-') ? (Number.isFinite(r.score) ? r.score.toFixed(2) + ' 分' : '—') : pct(r.score)) +
+              (r.resultLabel || (r.id.startsWith('archive-business-') ? (Number.isFinite(r.score) ? r.score.toFixed(2) + ' 分' : '—') : pct(r.score))) +
               '</td></tr>',
           )
           .join('') +
@@ -79,7 +76,7 @@ export async function mountDashboard(root, ui) {
       : '<div class="empty"><h3>还没有评测任务</h3><p>选择题集后，可以保存任务草稿。</p><a class="secondary" href="#/datasets">查看评测集</a></div>') +
     '</section>' +
     '<section class="panel"><header class="panel-head"><h2>' +
-    '问询案例' +
+    '最近问询' +
     '</h2><a class="text-link" href="#/inquiry">进入问询台 ' +
     icon('arrow') +
     '</a></header>' +
@@ -90,7 +87,7 @@ export async function mountDashboard(root, ui) {
           .map(
             (r) =>
               '<div class="entry"><a href="#/inquiry/' +
-              esc(r.id) +
+              esc(r.route || r.id) +
               '">' +
               esc(r.title) +
               '</a><p class="small">' +
@@ -101,7 +98,7 @@ export async function mountDashboard(root, ui) {
           .join('') +
         '</div>'
       : '<div class="empty"><p>上传需求文档或描述交付目标，查看 Wiki 中有依据的候选。</p></div>') +
-    '</section></div>';
+    '</section></div><div class="actions bench-archive-links"><a class="secondary" href="#/discover?view=harnesses">查看原片实测</a><a class="secondary" href="#/tasks/lift">查看历史对照</a></div>';
 
 }
 function pct(n) {

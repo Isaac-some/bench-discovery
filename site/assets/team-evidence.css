@@ -1,0 +1,66 @@
+.pair-page{padding-bottom:18px}
+.pair-page section,.pair-page form{margin-top:16px}
+.pair-page section>h2,.pair-page .pair-header h2{margin:0 0 10px}
+.pair-page .field{min-width:0;margin:8px 0}
+.pair-page :is(select,input:not([type=checkbox]),textarea){min-width:0;width:100%}
+.pair-page .field select{padding-right:26px;text-overflow:ellipsis}
+.pair-page details>label:has([type=checkbox]){display:block;padding:7px 0}
+.pair-page summary{cursor:pointer;font-weight:600;padding:8px 0}
+.pair-page fieldset{margin:16px 0;border:0;padding:0;min-width:0}
+.pair-page legend{font-weight:600;margin-bottom:8px}
+.pair-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:6px;max-height:220px;overflow:auto}
+.pair-sets label{padding:10px;background:#f7f7f3;display:flex;align-items:start;gap:7px;border-radius:9px;cursor:pointer}
+.pair-sets label:has(:checked),.pair-pick.fresh{background:#eff6e9}
+.pair-page small,.pair-page .muted,.pair-actions [data-status]{color:var(--muted);font-size:13px;line-height:1.6}
+.pair-header,.pair-actions,.pair-foot,.pair-pick,[data-picks],.pair-tool span,.pair-tool>div,.sol-card>div,.pair-ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pair-header,.sol-card>div{justify-content:space-between}
+.pair-pick{border-radius:12px;padding:8px 12px;background:#f6f6f2;font-size:13px;overflow-wrap:anywhere}
+.pair-pick>span,.pair-pick a,.pair-foot a,.pair-pick button,.pair-ops button{color:var(--green);font-size:13px}
+.pair-ops{flex-wrap:nowrap;align-self:center}
+.pair-pick button,.pair-ops button,.pair-tool>div button{background:transparent;border:0;cursor:pointer;padding:6px 3px}
+.pair-ops button:hover,.pair-pick button:hover{color:#191e17;text-decoration:underline}
+.pair-row{display:grid;grid-template-columns:25px 1.15fr .84fr 1.24fr auto;gap:16px;border-top:1px solid var(--line);padding:10px 0 13px;align-items:start}
+.pair-row>strong{padding-top:44px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pair-tool,.pair-tool>div{min-width:0}
+.pair-tool span{flex-wrap:nowrap}
+.pair-tool .secondary{flex:none}
+.pair-tool>div button{padding:5px 10px;background:#eaf0e4;color:#35522f;font-size:13px;border-radius:8px;overflow-wrap:anywhere}
+.pair-tool .pair-suggest button{border:1px dashed #b6c3ad;background:#fff;margin-top:5px}
+.pair-tool .pair-suggest button:hover{background:#eaf0e4;color:#35522f}
+.pair-tool>div button:hover{background:#f8ece5;color:#742f15}
+.pair-actions{margin-top:14px;box-shadow:0 6px 36px #24271b0c}
+.pair-actions>div{flex:1;min-width:min(200px,100%);display:grid;gap:4px}
+.pair-actions strong{font-size:22px}
+.pair-page dialog article{padding:14px 0;border-top:1px solid var(--line)}
+.pair-page dialog p{overflow-wrap:anywhere;line-height:1.6}
+.pair-page dialog .pair-foot{justify-content:end}
+.pair-question button{margin:5px}
+.rr-shell .sol-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin:10px 0 16px;overflow-wrap:anywhere}
+.rr-shell .sol-card:first-child{background:#f6f9f3;border-color:#dce8d5}
+.rr-shell .sol-card strong{font-size:18px;flex:1;min-width:min(180px,100%)}
+.rr-shell .sol-card p{margin:9px 0;font-size:15px}
+.rr-shell .sol-card :is(small,.sol-gap){font-size:13px;display:block;color:#60665d;margin:6px 0;line-height:1.6}
+.rr-shell .sol-card a,.rr-shell a.sol-basket{color:var(--green);font-size:14px;font-weight:600}
+.rr-shell .sol-card.compact{padding:12px}
+.rr-shell .sol-card.compact strong{font-size:15px}
+.rr-shell .sol-card .rr-details{margin:6px 0 0}
+@media(max-width:930px){
+ .pair-row{grid-template-columns:24px 1fr 1fr;gap:0 10px}
+ .pair-tool{grid-column:2/-1}.pair-ops{grid-column:2/-1}
+}
+@media(max-width:620px){
+ .pair-row{grid-template-columns:1fr}.pair-tool,.pair-ops{grid-column:auto}
+ .pair-row>strong{padding:4px 0}
+ .pair-actions{bottom:8px;position:static}
+ .pair-page .pair-actions>div{width:100%;flex-basis:100%}
+ .rr-shell .rr-toolbar time,.rr-shell .rr-toolbar>span{display:none}
+ .rr-shell .rr-toolbar{justify-content:space-between}
+}
+.pair-page legend a{font-size:13px}
+.strategy-check{margin:.6em 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:white}.strategy-check summary{cursor:pointer;line-height:1.75}.strategy-check[open] summary{color:#38532f;font-weight:600}
+
+.rr-shell .sol-tool{margin:14px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:white}
+.rr-shell .sol-tool>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rr-shell .sol-tool>div button{margin-left:auto}
+.rr-shell .sol-tool p{font-size:14px;line-height:1.65}
+.rr-shell .sol-tool a{display:inline-block;margin-top:6px}

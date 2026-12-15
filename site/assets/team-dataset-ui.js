@@ -16,6 +16,61 @@ function loadStyles() {
   }
 }
 
+const originalGroups = [
+  {id:'original-motion', name:'运动标注', description:'对照动物、人物和物体原片，标注运动与变化。'},
+  {id:'original-storyboard', name:'分镜制作', description:'对照电影和公益广告原片，交付镜头清单与成片。'},
+];
+function groupedOriginals(datasets) {
+  return originalGroups.map(group => {
+    const members = datasets.filter(set => set.archived && set.category === group.name);
+    return {...group, members, archived:true, sampleCount:members.length, materialBytes:null};
+  }).filter(group => group.sampleCount);
+}
+const bytes = amount => amount == null ? '大小未知' : amount >= 1e9 ? (amount / 1e9).toFixed(1) + ' GB' :
+  amount >= 1e6 ? (amount / 1e6).toFixed(1) + ' MB' : amount >= 1000 ? (amount / 1000).toFixed(1) + ' KB' : amount + ' B';
+// Folder contour and hover states follow Mohamed Uvaish's MIT-licensed 21st Folder Card.
+function folder(set, esc) {
+  return `<a class="ds-folder" title="${esc(set.name)}" href="${href(set.id)}">
+    <span class="ds-folder-cover" aria-hidden="true"></span>
+    <span class="ds-folder-front">
+      <svg aria-hidden="true" viewBox="0 0 360 346" preserveAspectRatio="none">
+        <path d="M0 110 Q0 99 16 99H180C200 99 219 138 235 138H329Q360 138 360 165V365H0Z" />
+      </svg>
+      <span class="ds-folder-body"><strong>${esc(set.name)}</strong>
+        <span>${esc(set.description || set.source?.title || (Number.isInteger(set.readyCount) ? set.readyCount+' 道题可运行' : '团队导入的评测集'))}</span></span>
+    </span>
+    <span class="ds-folder-meta">
+      <span><strong>${number(set.sampleCount)}</strong> 道题</span>
+      <span>${bytes(set.materialBytes)}</span>
+    </span>
+  </a>`;
+}
+async function showOriginalGroup(root, ui, id, search) {
+  const {mountHarnessDataset} = await import('./harness-evidence-view.js');
+  const [doc, datasets] = await Promise.all([ui.api('/api/team/harness-evaluation'), ui.api(endpoint)]);
+  const groups = groupedOriginals(datasets);
+  const set = id === 'original-all' ? {name:'原片评测', description:'运动标注与分镜制作', members:groups.flatMap(group => group.members),
+    sampleCount:groups.reduce((n,group) => n+group.sampleCount,0)} : groups.find(group => group.id === id);
+  if (!set) throw Error('找不到这套原片题');
+  const {esc} = ui;
+  root.innerHTML = `<header class="page-head"><div><a href="#/datasets" class="ds-back">返回评测集</a>
+    <h1>${esc(set.name)}</h1><p>${esc(set.description)}</p></div><a class="secondary" href="#/datasets?upload=1">导入完整题包</a></header>
+    <section class="panel ds-library"><div class="ds-split">
+      <div class="ds-samples">${set.members.map(member => `<button class="ds-item" data-case="${esc(member.id)}" type="button" aria-pressed="false">
+        <span><strong>${esc(member.name)}</strong><small>${esc(member.caseId)}</small></span>
+        <span class="ds-item-text">${Object.keys(member.inputs || {}).length} 份素材 · 已发布</span></button>`).join('')}</div>
+      <section class="ds-sample" data-case-detail><h2>题集概况</h2><p>${set.sampleCount} 道题 · ${bytes(set.materialBytes)}</p>
+        <p>${esc(set.description)}</p><p class="muted">这里保留公开题面和已有实测。复跑前需要导入含原片和标准答案的完整题包。</p></section>
+    </div></section>`;
+  const buttons = [...root.querySelectorAll('[data-case]')];
+  for (const button of buttons) button.onclick = () => {
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    mountHarnessDataset(root.querySelector('[data-case-detail]'), ui, doc, button.dataset.case, true);
+    history.replaceState(history.state, '', href(id) + '?case=' + encodeURIComponent(button.dataset.case));
+  };
+  buttons.find(button => button.dataset.case === search?.get('case'))?.click();
+}
+
 export async function mountDatasets(container, { id, ui, search }) {
   loadStyles();
   const root = document.createElement('section');
@@ -23,13 +78,20 @@ export async function mountDatasets(container, { id, ui, search }) {
   container.replaceChildren(root);
   root.innerHTML = '<p class="muted" role="status">正在读取评测集…</p>';
   try {
+    if (ui.platform && (id?.startsWith('original-') || id?.startsWith('public-harness-'))) {
+      const group = id.startsWith('original-') ? id : groupedOriginals(await ui.api(endpoint))
+        .find(item => item.members.some(member => member.id === id))?.id;
+      if (group) return await showOriginalGroup(root, ui, group,
+        id === group ? search : new URLSearchParams({case:id}));
+    }
     if (id?.startsWith('public-harness-')) {
       const { mountHarnessDataset } = await import('./harness-evidence-view.js');
       return await mountHarnessDataset(root, ui, await ui.api('/api/team/harness-evaluation'), id);
     }
     if (id) showDetail(root, await ui.api(endpoint + '/' + encodeURIComponent(id)), ui);
     else {
-      showList(root, await ui.api(endpoint), ui);
+      const sets = await ui.api(endpoint);
+      showLibrary(root,sets,ui,search);
       if (root.isConnected && search?.get('upload') === '1') uploadDialog(root, ui, search.get('from') === 'lift');
     }
   } catch (error) {
@@ -40,43 +102,64 @@ export async function mountDatasets(container, { id, ui, search }) {
   }
 }
 
-function showList(root, datasets, ui) {
-  const { esc } = ui;
-  const published = datasets.filter(d => d.archived);
-  const personal = datasets.filter(d => !d.archived);
-  let tab = published.length ? 'archive' : 'mine';
-  root.innerHTML = `<header class="page-head"><div><h1>评测集</h1><p class="muted">查看原片题面、素材和实测记录，或导入自己的评测集。</p></div>
-    <div class="actions">${ui.publicDemo ? '<button class="secondary" type="button" data-compose>手工录题</button>' : ''}<button class="primary" type="button" data-upload>${ui.publicDemo ? '导入评测集' : '上传评测集'}</button></div></header>
-    <section class="panel ds-library"><div class="toolbar ds-tabs"><div role="group" aria-label="评测集来源">
-      <button type="button" data-tab="archive">原片评测集 <span>${published.length}</span></button>
-      <button type="button" data-tab="mine">${ui.publicDemo ? '我的评测集' : '团队导入'} <span>${personal.length}</span></button></div>
-      <input class="ds-dataset-search" type="search" aria-label="搜索评测集" placeholder="搜索评测集名称"></div><div data-content></div></section>`;
-  const content = root.querySelector('[data-content]');
-  const search = root.querySelector('input[type=search]');
+function showLibrary(root,datasets,ui,search) {
+  const {esc} = ui;
+  const wiki = {id:'wiki-comparison',name:'三层 Wiki 检索对照',description:'前 500 条 · 工具与研究方法',sampleCount:60};
+  const original = datasets.filter(set => set.archived);
+  const collections = original.length ? [{id:'original-all', name:'原片评测', description:'运动标注与分镜制作', members:original,
+    sampleCount:original.reduce((n,s) => n+s.sampleCount,0)}] : [];
+  const items = [wiki,...collections,...datasets.filter(set=>!set.archived)];
+  root.innerHTML = `<header class="page-head"><div><h1>评测集</h1><p class="muted">查看题目、素材和判分要求，选用可运行的题目配置任务。</p></div><div class="actions"><button class="secondary" data-compose type="button">手工录题</button><button class="primary" type="button" data-upload>上传评测集</button></div></header>
+    <section class="panel ds-library"><div class="toolbar ds-tabs">
+      <label class="search"><span class="sr">搜索评测集</span><input type="search" placeholder="搜索评测集"></label>
+      <label>筛选 <select name="scope"><option value="all">全部评测集</option><option value="ready">含可运行题目</option><option value="materials">含原始素材</option></select></label>
+      <span class="muted ds-count" role="status"></span>
+      <div class="ds-view-switch" role="group" aria-label="显示方式">
+        <button type="button" data-view="cards"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="4" height="4" rx="0.6"/><rect x="9.5" y="2.5" width="4" height="4" rx="0.6"/><rect x="2.5" y="9.5" width="4" height="4" rx="0.6"/><rect x="9.5" y="9.5" width="4" height="4" rx="0.6"/></svg>卡片</button>
+        <button type="button" data-view="list"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></svg>列表</button>
+      </div></div>
+      <div data-content></div></section>`;
+  const query = root.querySelector('input');
+  const scope = root.querySelector('select');
+  query.value=search?.get('q') || '';
+  if(['ready','materials'].includes(search?.get('scope')))scope.value=search.get('scope');
+  let view = search?.get('view') === 'list' ? 'list' : 'cards';
   function render() {
-    for (const button of root.querySelectorAll('[data-tab]')) {
-      button.classList.toggle('active', button.dataset.tab === tab);
-      button.setAttribute('aria-pressed', String(button.dataset.tab === tab));
+    for (const button of root.querySelectorAll('[data-view]')) {
+      button.setAttribute('aria-pressed',String(button.dataset.view === view));
+      button.classList.toggle('active',button.dataset.view === view);
     }
-    const query = search.value.trim().toLowerCase();
-    const rows = (tab === 'archive' ? published : personal).filter(d =>
-      [d.name,d.description,d.caseId,d.source?.title].filter(Boolean).join(' ').toLowerCase().includes(query));
-    if (!rows.length) {
-      content.innerHTML = '<div class="empty"><p>' + (query ? '没有匹配的评测集。' : tab === 'mine' ? '导入题目后即可新建评测草稿。' : '尚未发布正式题面。') + '</p></div>';
-    } else if (tab === 'archive') {
-      content.innerHTML = '<div class="archive-library">' + rows.map(d => `<article>
-        <p class="archive-meta">${esc(d.caseId)} · ${esc(d.category)}</p>
-        <h2><a href="${href(d.id)}">${esc(d.name)}</a></h2><p>${esc(d.description)}</p>
-        <footer><span>${esc(d.source.license)}</span><a class="text-link" href="${href(d.id)}">查看题目 →</a></footer></article>`).join('') + '</div>';
-    } else {
-      content.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>已就绪</th><th>版本</th><th>导入时间</th></tr></thead><tbody>' +
-        rows.map(d => `<tr><td><a class="ds-name" href="${href(d.id)}">${esc(d.name)}</a></td><td>${number(d.sampleCount)}</td><td>${number(d.readyCount)} / ${number(d.sampleCount)}</td><td><code>${esc(d.version)}</code></td><td>${esc(when(d.createdAt))}</td></tr>`).join('') + '</tbody></table></div>';
-    }
+    const term = ui.displayText(query.value).trim().toLowerCase();
+    const rows = items.filter(item => {
+      const members = item.members || [item];
+      const text = [item.name,item.description,...members.map(set => [set.name,set.description,set.source?.title].join(' '))].join(' ');
+      return ui.displayText(text).toLowerCase().includes(term) && (scope.value === 'all' ||
+        members.some(set => scope.value === 'ready' ? set.readyCount > 0 : set.materialBytes > 0 || Object.keys(set.inputs || {}).length || Object.keys(set.attachmentCounts || {}).length));
+    });
+    root.querySelector('.ds-count').textContent=rows.length+' / '+items.length+' 个评测集';
+    root.querySelector('[data-content]').innerHTML = !rows.length ? '<div class="empty">没有符合条件的评测集。 <button class="secondary" type="button" data-reset>清除筛选</button></div>' :
+      view === 'cards' ? '<div class="ds-folder-grid">' + rows.map(set => folder(set,esc)).join('') + '</div>' :
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集</th><th>题数</th><th>素材大小</th></tr></thead><tbody>' +
+        rows.map(set => `<tr><th scope="row"><a href="${href(set.id)}">${esc(set.name)}</a></th><td>${number(set.sampleCount)}</td><td>${bytes(set.materialBytes)}</td></tr>`).join('') + '</tbody></table></div>';
+    const reset=root.querySelector('[data-reset]');
+    if(reset)reset.onclick=()=>{query.value='';scope.value='all';update();query.focus()};
   }
-  for (const button of root.querySelectorAll('[data-tab]')) button.onclick = () => { tab=button.dataset.tab; search.value=''; render(); };
-  search.oninput = render;
-  if (ui.publicDemo) root.querySelector('[data-compose]').onclick = () => composeDialog(root,ui);
-  root.querySelector('[data-upload]').onclick = () => uploadDialog(root,ui);
+  function update(){
+    const state=new URLSearchParams();
+    if(view==='list')state.set('view','list');
+    if(query.value)state.set('q',query.value);
+    if(scope.value!=='all')state.set('scope',scope.value);
+    history.replaceState(history.state,'','#/datasets'+(state.size?'?'+state:''));
+    render();
+  }
+  query.oninput = update;
+  scope.onchange = update;
+  for (const button of root.querySelectorAll('[data-view]')) button.onclick = () => {
+    view = button.dataset.view;
+    update();
+  };
+  root.querySelector('[data-compose]').onclick=()=>composeDialog(root,ui);
+  root.querySelector('[data-upload]').onclick=()=>uploadDialog(root,ui);
   render();
 }
 

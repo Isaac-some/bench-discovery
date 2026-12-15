@@ -1,0 +1,43 @@
+.tool-check {overflow-wrap: anywhere}
+.tool-check > .panel {margin-top: 16px}
+.tool-check :is(h2,h3) {margin: 0; line-height: 1.45}
+.tool-check h3 {font-size: 16px}
+.tool-check p {margin: 8px 0 14px; line-height: 1.7}
+.tool-check p:last-child {margin-bottom: 0}
+.tool-check :is(.tc-meta,small,.tc-source) {color: var(--muted); font-size: 13.5px}
+.tool-check .tc-meta a {margin-left: 12px}
+.tool-check .tc-row {display: flex; flex-wrap: wrap; align-items: center; gap: 12px}
+.tc-plan,.tc-review {display: grid; gap: 24px; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr)}
+.tc-plan aside {background: #f6f7f3; padding: 20px; border-radius: 14px}
+.tc-plan aside p {font-size: 14px; color: var(--muted)}
+.tc-plan ol {padding-left: 1.4em; line-height: 1.7; margin-bottom: 12px}
+.tc-plan .field {margin: 12px 0}
+.tool-check .tc-settings {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 0 14px}
+.tool-check .tc-settings select {width: 100%; min-width: 0}
+.tc-plan [role=status]:not(:empty) {padding-top: 10px; font-size: 14px; line-height: 1.6}
+.tool-check [role=alert] {color: #963b23}
+.tc-history h2 {font-size: 19px}
+.tc-history ul {list-style: none; padding: 0; margin: 12px 0 0}
+.tc-history li a {display: grid; grid-template-columns: 1fr minmax(120px, 20%) minmax(190px, 24%) auto; gap: 12px; align-items: center; padding: 14px 6px; border-top: 1px solid var(--line)}
+.tc-history li small {display: block; margin-top: 3px}
+.tc-history a:hover {background: #f7f8f5}
+.tool-check summary {cursor: pointer; line-height: 1.5}
+.tc-item {padding: 0; border-top: 0}
+.tc-item > summary {padding: 16px 24px}
+.tc-review .tc-row a {font-size: 13px}
+.tc-reading {background: #f6f7f3; padding: 10px 14px; border-radius: 10px; font-size: 14px}
+.tc-item > summary > span:first-child {color: var(--muted); margin-right: 12px}
+.tc-item > summary .pill {margin-left: 12px}
+.tc-review {padding: 0 24px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr)}
+.tc-review .data-table {min-width: 0; margin-top: 10px; font-size: 14px}
+.tc-review .data-table :is(th,td) {padding: 9px; white-space: normal}
+.tc-review .data-table :is(th,td):last-child {width: 84px}
+.tc-review pre {max-height: 360px; overflow: auto; font: 13.5px/1.7 ui-monospace, monospace; margin: 10px 0; padding: 14px; border-radius: 12px; background: #f6f7f3; white-space: pre-wrap; overflow-wrap: anywhere}
+.tc-item .tc-source {padding: 14px 24px 20px}
+.tc-source code {user-select: all; color: var(--ink)}
+.pair-page .pair-pick a.tc-link {background: #fff; padding: 5px 10px; border-radius: 24px; font-weight: 600}
+.pair-page .pair-pick a.tc-link:hover {text-decoration: underline}
+@media (max-width: 830px) {
+  .tc-plan,.tc-review,.tc-history li a {grid-template-columns: minmax(0, 1fr)}
+  .tc-history li a > span:last-child {display: none}
+}

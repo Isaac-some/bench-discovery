@@ -1,6 +1,6 @@
 # BENCH 数据生产选型与评测 · 在线原型
 
-[打开原型](https://isaac-some.github.io/bench-discovery/#/dashboard) · [演示用例和测评表](docs/BENCH-现场演示.md) · [产品说明](docs/BENCH-产品说明.md) · [发布记录](https://github.com/Isaac-some/bench-discovery/actions/workflows/pages.yml)
+[打开原型](https://isaac-some.github.io/bench-discovery/#/discover) · [演示用例和测评表](docs/BENCH-现场演示.md) · [产品说明](docs/BENCH-产品说明.md) · [发布记录](https://github.com/Isaac-some/bench-discovery/actions/workflows/pages.yml)
 
 **未接入 AI，暂不支持配置 AI，并非落地产品。** 点击测试按钮会显示「在线原型不支持此项演示」。工单和对照任务展示已留存的实测记录，不会在线调用模型、启动任务或改变正式排序。
 

@@ -1,3 +1,4 @@
+import { archiveTasks } from './task-archive.js';
 import { externalAnswerFields, bindExternalAnswers } from './team-external-answers.js';
 import { harnessStatus } from './harness-evidence.js';
 import { chooseControl, usableBaseline, checkVariant, baselinePanel, externalFields, readSetup, controlReport, mountControlPairs, planPanel, bindPlan } from './team-control-ui.js';
@@ -39,11 +40,12 @@ export async function mountTasks(root, { id, ui, search }) {
 async function list(root, u, datasetId) {
   const [runs, drafts] = await Promise.all([u.api(base + 'runs'), u.api(base + 'drafts')]);
   const { esc, icon, pill, date } = u;
+  runs.unshift(...archiveTasks());
   const set = datasetId && runs.flatMap(r => r.datasets || []).find(d => d.id === datasetId);
   root.innerHTML =
-    '<div class="page-head"><div><h1>评测任务</h1><p>' + (u.publicDemo ? '对照模型回答、Agent 工作流的识别质量与成本，查看逐题结果。' : '查看执行进度、逐题结果与 Wiki 回写状态') + '</p></div><div class="actions"><a class="secondary" href="#/tasks/lift">生产对照项目</a><a class="secondary" href="#/tasks/control">单变量对照</a><a class="secondary" href="#/tasks/external">回传外部结果</a><a class="primary" href="#/tasks/new">' +
-    icon('plus') +
-    '新建评测草稿' + '</a></div></div>' +
+    '<div class="page-head"><div><h1>评测任务</h1><p>查看执行进度、逐题结果与 Wiki 回写状态</p></div>' +
+    '<div class="actions"><a class="secondary" href="#/tasks/external">导入外部批次</a><a class="secondary" href="#/tasks/tool-check">工具单测</a><a class="primary" href="#/tasks/new">' +
+    icon('plus') + '配置评测任务</a></div></div>' +
     (datasetId ? '<p class="archive-scope">评测集 · ' + esc(set?.name || datasetId) + ' <a class="text-link" href="#/tasks">查看全部任务</a></p>' : '') +
     '<div class="toolbar"><div class="filters" aria-label="筛选任务">' +
     [
@@ -55,7 +57,7 @@ async function list(root, u, datasetId) {
     ]
       .map(([k, n]) => '<button type="button" data-filter="' + k + '">' + n + '</button>')
       .join('') +
-    '</div><label class="search"><span class="sr">搜索任务或模型</span><input type="search" placeholder="搜索任务或模型"></label></div><div class="panel table-wrap" data-list></div>';
+    '</div><label class="search"><span class="sr">搜索任务或模型</span><input type="search" placeholder="搜索评测集、题号或被测对象"></label></div><div class="panel table-wrap" data-list></div><div class="actions bench-archive-links"><a class="secondary" href="#/tasks/lift">生产对照项目</a><a class="secondary" href="#/tasks/control">单变量对照</a></div>';
   let filter = 'all';
   const query = root.querySelector('input');
   function draw() {
@@ -83,17 +85,17 @@ async function list(root, u, datasetId) {
             return (
               '<tr><td><a href="#/tasks/' +
               (draft ? 'new?draft=' : '') +
-              esc(r.id) +
+              esc(r.route || r.id) +
               '">' +
               esc(r.name) +
               '</a><small>' +
               esc(r.kind === 'harness-evaluation' ? r.model?.name : r.actor || r.model?.name || '任务草稿') + ((r.source === 'native' || r.model?.runner === 'opencode') ? ' · ' + esc(r.model.controlSettings?.runner || r.model.runner) : '') + (r.archived ? ' · 公开实测' : '') +
               '</small></td><td>' +
-              (draft ? pill('草稿') : r.kind === 'harness-evaluation' ? pill(r.outcome, harnessStatus[r.outcome]) : pill(r.status,r.status === 'stopping' ? '正在停止并归档' : undefined)) +
+              (draft ? pill('草稿') : r.kind === 'harness-evaluation' ? pill(r.outcome, harnessStatus[r.outcome]) : pill(r.status,r.stateLabel || (r.status === 'stopping' ? '正在停止并归档' : undefined))) +
               '</td><td>' +
-              (draft ? '—' : r.scored + ' / ' + r.total) +
+              (draft ? '—' : r.countLabel || r.scored + ' / ' + r.total) +
               '</td><td>' +
-              (r.kind === 'harness-evaluation' ? (r.score == null ? '未评分' : esc(r.score) + ' / 100') : pct(r.score)) +
+              (r.resultLabel || (r.kind === 'harness-evaluation' ? (r.score == null ? '未评分' : esc(r.score) + ' / 100') : pct(r.score))) +
               '</td><td>' +
               esc(date(r.createdAt)) +
               '</td></tr>'
