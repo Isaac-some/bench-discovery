@@ -1,0 +1,55 @@
+.prototype-note {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  max-width:1440px; margin:0 auto 18px; padding:0 clamp(20px,4vw,78px) 0 clamp(82px,7.6vw,114px);
+  color:#4b5146; font-size:13px; line-height:1.7;
+}
+.prototype-note div {display:flex; align-items:baseline; gap:10px}
+.prototype-note strong,.prototype-note a {white-space:nowrap;color:#385535}
+.prototype-note a,.review a.inline {text-underline-offset:4px}
+.prototype-note strong,.review .eyebrow {font-weight:600;font-size:12px;letter-spacing:.07em}
+.prototype-note strong {background:#dfead8; border-radius:5px; padding:3px 8px}
+.prototype-error {padding-top:4px; line-height:1.8}
+.review {max-width:1040px;margin:0 auto;line-height:1.8;overflow-wrap:anywhere}
+.review .eyebrow {color:#4a6740;margin-top:18px}
+.review h1 {margin:.15em 0;font-size:clamp(25px,3vw,36px);line-height:1.35;letter-spacing:-.025em}
+.review h2 {font-size:18px;line-height:1.55;margin:1.35em 0 .5em}
+.review h2:first-child {margin-top:0}
+.review h1 + p,.review p {margin:.6em 0;color:#51564e}
+.review section {margin:16px 0; padding:clamp(18px,2.5vw,32px);background:#fff;border:1px solid #e2e4dd;border-radius:18px}
+.review section > :last-child {margin-bottom:0}
+.review .actions,.review-nav {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.review-nav {border-bottom:1px solid #d9dcd3;padding:0 0 13px;gap:4px}
+.review-nav a {text-decoration:none;font-size:13px;color:#575e50;padding:5px 13px;border-radius:20px}
+.review-nav a:hover {background:#fff}
+.review-nav a[aria-current] {background:#21251f;color:#fff}
+.review-scroll {overflow:auto;margin:16px 0;max-width:100%}
+.review table {width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.55}
+.review caption {font-size:13px;text-align:left;padding-bottom:10px;color:#5e655c}
+.review table th,.review table td {padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal;min-width:5.2em;overflow-wrap:normal}
+.review table th {font-weight:550}
+.review table thead,.review table tfoot {background:#f3f5f0}
+.review tfoot,.review .yes,.review .no {font-weight:600}
+.review .yes {color:#30603a}
+.review .no {color:#9d421d}
+.review [data-cases] td:nth-child(3) {min-width:16em;white-space:normal}
+.review details {border-top:1px solid #e0e3db;margin-top:16px;padding-top:14px}
+.review summary {cursor:pointer;font-weight:550}
+.review pre,.review blockquote {margin:12px 0;padding:16px;background:#f5f6f3;border-radius:10px;white-space:pre-wrap}
+.review blockquote {font-size:16px}
+.review ol {padding-left:1.6em}
+.review .candidate-list li {padding:12px 0}
+.review .candidate-list strong {font-size:18px}
+.review-fields {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.review label {display:grid;gap:5px;color:#4a5045}
+.review select,.review input {border:1px solid #cdd3c8;border-radius:10px;padding:10px 12px;background:#fff;color:#20211e;min-width:0;max-width:100%}
+.review-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.review-links a {font-size:13px;color:#42583c;text-underline-offset:4px;padding:3px 6px 3px 0}
+@media(max-width:800px){
+  .prototype-note {padding:0 18px;flex-wrap:wrap;gap:5px}
+  .prototype-note div {align-items:flex-start}
+  .review-fields {grid-template-columns:1fr}
+  .review-nav a {padding:4px 9px}
+  .review table {font-size:13px}
+  .review table th,.review table td {padding:9px}
+  .review .actions {align-items:stretch}
+}

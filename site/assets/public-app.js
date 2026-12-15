@@ -1,3 +1,5 @@
+import { mountWorkOrder, workOrderStep } from './work-order.js';
+import { reviewRecordKey, mountReviewRecord } from './review-records.js';
 import { workspaceUI } from './team-ui.js';
 import { mountDiscovery } from './team-discovery.js';
 import { mountWikiPage } from './team-wiki-page.js';
@@ -11,7 +13,6 @@ const navigation = {
   wiki: '知识库',
   dashboard: '工作概览',
   datasets: '评测集',
-  models: '模型配置',
   tasks: '评测任务',
   inquiry: '问询台',
 };
@@ -40,7 +41,7 @@ async function api(path, options = {}) {
     const { demoDatasets } = await import('./demo-datasets.js');
     return demoDatasets(url, options, demoStore);
   }
-  if (['drafts', 'models', 'runs'].includes(section)) {
+  if (['drafts', 'runs'].includes(section)) {
     const { demoRuns } = await import('./demo-runs.js');
     return demoRuns(url, options, demoStore);
   }
@@ -50,10 +51,21 @@ async function api(path, options = {}) {
   }
   throw Error('没有找到该资源');
 }
-const ui = { ...workspaceUI(api), publicDemo: true, wikiTitle: '公开知识库' };
+function unsupported() {
+  ui.modal('在线原型不支持此项演示',
+    '<div class="pad prototype-error"><p>未接入 AI，暂不支持配置 AI，并非落地产品。不会发起测试或生成新结果。</p>' +
+    '<a class="primary" href="#/tasks/tool-check?run=pdf-table-2514">查看已有实测结果 →</a></div>');
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('[data-prototype-test]')) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  unsupported();
+}, true);
+const ui = { ...workspaceUI(api), unsupported, publicDemo: true, wikiTitle: '公开知识库' };
 
 document.querySelector('.dock').innerHTML = [
-  ['tasks/new', 'plus', '发布评测任务'],
+  ['tasks/new', 'plus', '配置评测任务'],
   ['datasets', 'upload', '打开评测集'],
   ['inquiry', 'inquiry', '打开问询台'],
 ]
@@ -80,6 +92,7 @@ async function render() {
   const params = new URLSearchParams(query);
   const root = document.createElement('div');
   main.replaceChildren(root);
+  window.scrollTo(0,0);
   root.innerHTML = '<p class="muted pad" role="status">正在读取工作区…</p>';
   const nav = document.querySelector('#top-nav');
   for (const link of nav.querySelectorAll('a')) {
@@ -94,6 +107,27 @@ async function render() {
   }
   document.title = (navigation[route] || '工作区') + ' · BENCH';
   try {
+    const step = workOrderStep(base, params);
+    if (step) return await mountWorkOrder(root, step, ui);
+    const record = reviewRecordKey(base, params);
+    if (record) return await mountReviewRecord(root, record, ui);
+    if (!id && !query) {
+      const shortcuts = {
+        dashboard: [['工单实测','tasks/tool-check?run=pdf-table-2514'],['目录盲检','discover?view=trials'],['三层 Wiki 对照','tasks/wiki-comparison'],['经验审核','cte?id=pdf-table']],
+        tasks: [['工单配置','tasks/tool-check?plan=pdf-table-v1&selection=work-order'],['工单结果','tasks/tool-check?run=pdf-table-2514'],['播客标注质检','tasks/batch?run=podcast-review'],['三层 Wiki 对照','tasks/wiki-comparison']],
+        datasets: [['工单样例','tasks/tool-check?plan=pdf-table-v1&selection=work-order'],['三层 Wiki 评测集 · 60 题','datasets/wiki-comparison']],
+        discover: [['工具来源示例','discover?id=pymupdf4llm'],['目录试排','discover?sort=trial'],['目录盲检','discover?view=trials']],
+        wiki: [['三层 Wiki 示例','wiki?id=pymupdf4llm'],['经验与审核状态','cte?id=pdf-table']],
+        inquiry: [['工单问询报告','inquiry/work-order-report'],['候选区示例','tasks/new?selection=work-order']],
+      }[route];
+      if (Array.isArray(shortcuts)) {
+        const links = document.createElement('nav');
+        links.className = 'review-links';
+        links.setAttribute('aria-label','评审记录');
+        links.innerHTML = '<strong>留存案例</strong>' + shortcuts.map(([label, page]) => '<a href="#/'+ui.esc(page)+'">'+label+' →</a>').join('');
+        root.before(links);
+      }
+    }
     switch (route) {
       case 'discover':
         return await mountDiscovery(root, { ui, params });
@@ -108,8 +142,9 @@ async function render() {
         return await mountDatasets(root, { id, ui, search:params });
       }
       case 'models': {
-        const { mountModels } = await import('./team-models.js');
-        return await mountModels(root, { id, ui });
+        root.innerHTML = '<section class="panel pad"><h1>在线原型不支持此项演示</h1>' +
+          '<p>未接入 AI，暂不支持配置 AI，并非落地产品。</p><a class="secondary" href="#/tasks">查看评测任务</a></section>';
+        return;
       }
       case 'tasks': {
         const { mountTasks } = await import('./team-tasks.js');

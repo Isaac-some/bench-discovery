@@ -2,7 +2,6 @@ import { formalRunRows } from './harness-observations.mjs';
 import { requirementComposer, axisFields, candidateChoice, updateSelectedCounts } from './team-project-input.js';
 import { capabilityById, capabilityDictionary, categoryCapabilities } from './capability-dictionary.mjs';
 import { projectProfile, matchProjectObservations } from './project-match.mjs';
-import { recordedBrowserVersion } from './team-model-protocols.js';
 import { extractProjectDraft } from './team-profile-draft.js';
 import { readRequirementDocument } from './requirement-document.js';
 import { esc } from './team-report-reader.js';
@@ -13,7 +12,7 @@ const axisKey = (a) =>
 
 async function runRows(task, datasets) {
   if (!['completed', 'partial', 'failed', 'cancelled'].includes(task.status) || !task.model) return [];
-  const version = await recordedBrowserVersion(task);
+  const version = task.model.evaluationVersion || (task.source === 'direct' ? null : task.model.modelId);
   if (!version) return [];
   const uri = task.source === 'external' && task.model.externalSetup
     ? 'external-setup:' + JSON.stringify([task.model.name, task.model.externalSetup])

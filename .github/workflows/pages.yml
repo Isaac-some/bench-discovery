@@ -3,7 +3,7 @@ name: Deploy BENCH to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**']
+    paths: ['site/**', 'README.md', 'docs/**', 'scripts/check-prototype.mjs', '.github/workflows/pages.yml']
   workflow_dispatch:
   schedule:
     - cron: '17 1 * * *' # 09:17 Asia/Shanghai
@@ -36,6 +36,8 @@ jobs:
       - name: Verify live sources on a manual run
         if: github.event_name == 'workflow_dispatch'
         run: node scripts/refresh-daily-discovery.mjs "$RUNNER_TEMP/live-source-check.json" site/data/resources.json.gz
+      - name: Check public files before committing the daily snapshot
+        run: node scripts/check-prototype.mjs
       - name: Keep the dated public snapshot
         run: |
           git add -- site/data/daily-discovery.json
@@ -58,8 +60,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Verify the website entry point
-        run: test -s site/index.html
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check public files before deployment
+        run: node scripts/check-prototype.mjs
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site

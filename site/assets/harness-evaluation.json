@@ -1,7 +1,5 @@
 {
   "schemaVersion": 1,
-  "reportUrl": "https://fyze31atzb.feishu.cn/docx/AjXpdAbBvo0zYTxykOics7j7nif",
-  "prdUrl": "https://fyze31atzb.feishu.cn/docx/ZlOzdi1KwoNCp8xRfCRcv0Qvnhg",
   "materialsUrl": "https://github.com/Isaac-some/bench-discovery/releases/download/formal-video-inputs-20261209/video-evaluation-inputs.zip",
   "materialsSha256": "6d6fe1b7ff5374d857ae0105c300d9574974e04c442266d8fc288970e21f5322",
   "datasets": [

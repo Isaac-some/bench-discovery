@@ -62,14 +62,14 @@ function showList(root, datasets, ui) {
     const rows = (tab === 'archive' ? published : personal).filter(d =>
       [d.name,d.description,d.caseId,d.source?.title].filter(Boolean).join(' ').toLowerCase().includes(query));
     if (!rows.length) {
-      content.innerHTML = '<div class="empty"><p>' + (query ? '没有匹配的评测集。' : tab === 'mine' ? '导入题目后即可发布评测任务。' : '尚未发布正式题面。') + '</p></div>';
+      content.innerHTML = '<div class="empty"><p>' + (query ? '没有匹配的评测集。' : tab === 'mine' ? '导入题目后即可新建评测草稿。' : '尚未发布正式题面。') + '</p></div>';
     } else if (tab === 'archive') {
       content.innerHTML = '<div class="archive-library">' + rows.map(d => `<article>
         <p class="archive-meta">${esc(d.caseId)} · ${esc(d.category)}</p>
         <h2><a href="${href(d.id)}">${esc(d.name)}</a></h2><p>${esc(d.description)}</p>
         <footer><span>${esc(d.source.license)}</span><a class="text-link" href="${href(d.id)}">查看题目 →</a></footer></article>`).join('') + '</div>';
     } else {
-      content.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>可发布</th><th>版本</th><th>导入时间</th></tr></thead><tbody>' +
+      content.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>评测集名称</th><th>题数</th><th>已就绪</th><th>版本</th><th>导入时间</th></tr></thead><tbody>' +
         rows.map(d => `<tr><td><a class="ds-name" href="${href(d.id)}">${esc(d.name)}</a></td><td>${number(d.sampleCount)}</td><td>${number(d.readyCount)} / ${number(d.sampleCount)}</td><td><code>${esc(d.version)}</code></td><td>${esc(when(d.createdAt))}</td></tr>`).join('') + '</tbody></table></div>';
     }
   }
@@ -199,12 +199,12 @@ function showDetail(root, dataset, ui) {
   let release = () => {};
   root.innerHTML = `<header class="page-head"><div><a href="#/datasets" class="ds-back">‹ 评测集</a><h1>${esc(dataset.name)}</h1>
       <p class="muted">${dataset.archived ? esc(dataset.description) : '版本 <code>' + esc(dataset.version) + '</code> · 导入于 ' + esc(when(dataset.createdAt))}</p></div>
-    ${dataset.readyCount ? `<a class="primary" href="#/tasks/new?dataset=${encodeURIComponent(dataset.id)}">用此版本发布任务</a>` : ''}</header>
+    ${dataset.readyCount ? `<a class="primary" href="#/tasks/new?dataset=${encodeURIComponent(dataset.id)}">用此版本新建草稿</a>` : ''}</header>
     <div class="ds-stats">${[
       ['全部样本', dataset.sampleCount],
       ['输入可读', dataset.readableCount],
       ['金标已确认', dataset.goldCount],
-      ['可发布评测', dataset.readyCount],
+      ['题目就绪', dataset.readyCount],
     ]
       .map(([label, v]) => `<div class="panel"><span>${label}</span><strong>${number(v)}</strong></div>`)
       .join('')}</div>
@@ -217,7 +217,7 @@ function showDetail(root, dataset, ui) {
       ${sourceNotices(dataset.source, esc)}
       </section>` : dataset.source ? `<p class="ds-source">来源 · <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.title)}</a> · ${dataset.source.licenseUrl ? `<a href="${esc(dataset.source.licenseUrl)}" target="_blank" rel="noreferrer">${esc(dataset.source.license)}</a>` : esc(dataset.source.license)}</p>` : ''}
     <section class="panel ds-library"><div class="toolbar ds-sample-tools"><h2>样本核对</h2><select aria-label="筛选样本状态">
-      <option value="all">全部状态</option><option value="ready">可发布评测</option><option value="pending">金标待复核</option><option value="missing">素材缺失或不可读</option></select>
+      <option value="all">全部状态</option><option value="ready">题目就绪</option><option value="pending">金标待复核</option><option value="missing">素材缺失或不可读</option></select>
       <input class="ds-dataset-search" type="search" aria-label="搜索样本" placeholder="搜索题号、问题或类别"></div>
       <div class="ds-split"><div class="ds-samples"><div data-items></div><div class="ds-pagination">
       <button type="button" class="secondary" data-prev aria-label="上一页">‹</button><span aria-live="polite"></span><button type="button" class="secondary" data-next aria-label="下一页">›</button></div></div>
@@ -319,7 +319,7 @@ function sampleDetail(d, s, ui) {
       return `<figure>${preview}<figcaption><a href="${url}" target="_blank" rel="noreferrer">${esc(a.name)}</a></figcaption></figure>`;
     })
     .join('');
-  return `<header><h3>${esc(s.id)}</h3><span class="ds-status ${s.ready ? 'ds-good' : ''}">${s.ready ? '可发布评测' : '暂不可发布'}</span></header>
+  return `<header><h3>${esc(s.id)}</h3><span class="ds-status ${s.ready ? 'ds-good' : ''}">${s.ready ? '题目就绪' : '暂未就绪'}</span></header>
     <h4>模型输入</h4><p class="ds-verbatim">${esc(s.input)}</p>
     ${s.answerFormat ? '<h4>作答格式</h4><p class="ds-verbatim">' + esc(s.answerFormat) + '</p>' : ''}
     ${assets ? '<h4>输入素材</h4>' + assets : ''}<div class="ds-answer"><h4>参考答案</h4>

@@ -19,35 +19,33 @@ function stats(rows, { esc, icon }) {
   );
 }
 export async function mountDashboard(root, ui) {
-  const { api, esc, icon, pill, date, publicDemo } = ui;
-  const [sets, models, saved, reports] = await Promise.all(
-    ['datasets', 'models', 'runs', 'inquiries'].map(p => api('/api/team/' + p)),
+  const { api, esc, icon, pill } = ui;
+  const [sets, saved, reports] = await Promise.all(
+    ['datasets', 'runs', 'inquiries'].map(p => api('/api/team/' + p)),
   );
   const runs = [...saved].sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   const archived = runs.filter(r => r.archived).length;
-  const active = runs.filter((r) => ['running', 'queued'].includes(r.status)).length;
+  const scored = runs.reduce((total, r) => total + (r.scored || 0), 0);
   root.innerHTML =
     '<div class="page-head"><div><h1>工作概览</h1><p>' +
-    (publicDemo ? '查看模型与 Agent 的实测结果，或在当前浏览器运行自己的评测。' : '团队评测进度与最近的选型记录') +
-    '</p></div><a class="' +
-    (publicDemo ? 'secondary' : 'primary') +
-    '" href="#/tasks/new">' +
+    '查看已归档的实测数据，选择题集并保存评测草稿。' +
+    '</p></div><a class="secondary" href="#/tasks/new">' +
     icon('plus') +
-    '发布评测任务</a></div>' +
-    '<section class="demo-start"><div><h2>框架对照</h2><p>先跑模型基线，再看各框架纠正了哪些题、引入了哪些新错。</p></div><div class="actions">' +
+    '新建评测草稿</a></div>' +
+    '<section class="demo-start"><div><h2>框架对照</h2><p>对照基线和框架的历史答卷，查看纠正的错题和新增的错误。</p></div><div class="actions">' +
     (archived ? '<a class="secondary" href="#/discover?view=harnesses">查看原片实测</a>' : '') +
     '<a class="primary" href="#/tasks/lift">进入对照项目</a></div></section>' +
     stats(
       [
-        ['评测任务', runs.length, publicDemo ? archived + ' 份公开实测 · ' + (runs.length - archived) + ' 个个人任务' : active + ' 个进行中 · ' + archived + ' 份公开实测', 'tasks'],
+        ['评测任务', runs.length, archived + ' 份公开实测 · ' + (runs.length - archived) + ' 个个人任务', 'tasks'],
         [
-          '可评测题目',
-          sets.reduce((n, s) => n + s.readyCount, 0),
+          '题目总数',
+          sets.reduce((n, s) => n + s.sampleCount, 0),
           '来自 ' + sets.length + ' 个评测集版本',
           'datasets',
         ],
-        ['已启用模型', models.filter((m) => m.enabled).length, models.length + ' 个连接配置', 'models'],
-        ['问询报告', reports.reports.length, publicDemo ? '已发表的实测案例' : '已保存至团队工作区', 'inquiry'],
+        ['已判分题次', scored, '按任务累计，同一题可计多次', 'tasks'],
+        ['问询报告', reports.reports.length, '已发表的实测案例', 'inquiry'],
       ],
       ui,
     ) +
@@ -78,10 +76,10 @@ export async function mountDashboard(root, ui) {
           )
           .join('') +
         '</tbody></table></div>'
-      : '<div class="empty"><h3>还没有评测任务</h3><p>装载一份带标准答案的题集，并为它选择评测模型。</p><a class="secondary" href="#/datasets">查看评测集</a></div>') +
+      : '<div class="empty"><h3>还没有评测任务</h3><p>选择题集后，可以保存任务草稿。</p><a class="secondary" href="#/datasets">查看评测集</a></div>') +
     '</section>' +
     '<section class="panel"><header class="panel-head"><h2>' +
-    (publicDemo ? '本轮实测问询' : '最近问询') +
+    '问询案例' +
     '</h2><a class="text-link" href="#/inquiry">进入问询台 ' +
     icon('arrow') +
     '</a></header>' +
@@ -96,7 +94,7 @@ export async function mountDashboard(root, ui) {
               '">' +
               esc(r.title) +
               '</a><p class="small">' +
-              (publicDemo ? '实测问询 · ' : esc(date(r.createdAt)) + ' · ') +
+              '实测问询 · ' +
               r.candidateCount +
               ' 个候选</p></div>',
           )

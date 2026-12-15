@@ -72,8 +72,7 @@ export function mountHarnessRun(root, { esc }, data, id) {
         (Number.isFinite(r.elapsedSeconds) && c.seconds > r.elapsedSeconds ? '<small>运行结束后的留存状态</small>' : ''),
         esc(status[c.state] || c.state), points(c.score), checkpointFiles(c.files)]))) +
     panel('公开交付', (r.answer ? '<details><summary>查看交回的原始答案</summary><pre class="evidence-text">' + esc(JSON.stringify(r.answer,null,2)) + '</pre></details>'
-      : '<p>' + (movie?.moviePresent ? '成片及随附文件的检查记录见上方评测维度。' : '本次未收到可评分的完整交付。') + '</p>') +
-    '<p>' + external(data.reportUrl,'查看飞书报告与核验附件',esc) + '</p>') +
+      : '<p>' + (movie?.moviePresent ? '成片及随附文件的检查记录见上方评测维度。' : '本次未收到可评分的完整交付。') + '</p>')) +
     panel('回执与 Wiki', '<p>本次发出 ' + r.attemptCount + ' 笔模型调用，已回执用量 ' + r.knownTokens.toLocaleString('zh-CN') + ' token。' +
     (r.unknownReceiptIds.length ? '另有 ' + r.unknownReceiptIds.length + ' 笔缺逐笔用量回执。' : '') + '</p><p>' +
     wikiLinks(data,id,'runIds',esc) + '</p>');

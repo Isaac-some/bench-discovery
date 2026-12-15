@@ -1,7 +1,7 @@
 // Only this browser opens the demonstration database. Blobs remain in IndexedDB with their datasets.
 import { archiveRecords, isArchiveId } from './demo-archive.js';
 
-const collections = ['datasets', 'assets', 'models', 'runs', 'drafts', 'selections', 'reports','controlPlans','liftProjects'];
+const collections = ['datasets', 'assets', 'runs', 'drafts', 'selections', 'reports','controlPlans','liftProjects'];
 let connection;
 const retiredDatasets = new Set(['demo-order-v1','demo-gsm8k-smoke-v1','demo-gsm8k-v1','demo-perception-test-v1']);
 function visibleBrowserRecord(name, row) {
@@ -52,6 +52,8 @@ function open() {
 }
 
 async function transact(names, mode, operation) {
+  // Existing visitors may have extra stores from older releases. Never open them.
+  if (![names].flat().every(name => collections.includes(name))) throw Error('此类记录不可用。');
   const db = await open();
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(names, mode);
