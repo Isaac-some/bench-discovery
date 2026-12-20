@@ -2,6 +2,196 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-20",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-20",
+          "observedAt": "2026-12-20T06:21:49.858Z",
+          "comparedOn": "2026-12-19",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-13&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:walidboulanouar/freefall",
+              "title": "freefall",
+              "publisher": "walidboulanouar",
+              "url": "https://github.com/walidboulanouar/freefall",
+              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+              "eventAt": "2026-12-15T00:03:35Z",
+              "eventDay": "2026-12-15",
+              "stars": 34385,
+              "identity": "github:walidboulanouar/freefall",
+              "change": "continuing",
+              "starChange": 3030
+            },
+            {
+              "id": "github:saadkamal/opensky",
+              "title": "opensky",
+              "publisher": "saadkamal",
+              "url": "https://github.com/saadkamal/opensky",
+              "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+              "eventAt": "2026-12-14T22:23:08Z",
+              "eventDay": "2026-12-15",
+              "stars": 6288,
+              "identity": "github:saadkamal/opensky",
+              "change": "continuing",
+              "starChange": 474
+            },
+            {
+              "id": "github:web-casa/divemakeup",
+              "title": "divemakeup",
+              "publisher": "web-casa",
+              "url": "https://github.com/web-casa/divemakeup",
+              "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+              "eventAt": "2026-12-17T04:27:51Z",
+              "eventDay": "2026-12-17",
+              "stars": 1086,
+              "identity": "github:web-casa/divemakeup",
+              "change": "continuing",
+              "starChange": 260
+            },
+            {
+              "id": "github:huizhi-ai/ai-iam",
+              "title": "AI-IAM",
+              "publisher": "huizhi-ai",
+              "url": "https://github.com/huizhi-ai/AI-IAM",
+              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
+              "eventAt": "2026-12-16T08:59:17Z",
+              "eventDay": "2026-12-16",
+              "stars": 843,
+              "identity": "github:huizhi-ai/ai-iam",
+              "change": "continuing",
+              "starChange": 59
+            },
+            {
+              "id": "github:xuliang2024/lowb",
+              "title": "lowb",
+              "publisher": "xuliang2024",
+              "url": "https://github.com/xuliang2024/lowb",
+              "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
+              "eventAt": "2026-12-16T14:46:24Z",
+              "eventDay": "2026-12-16",
+              "stars": 759,
+              "identity": "github:xuliang2024/lowb",
+              "change": "continuing",
+              "starChange": 180
+            },
+            {
+              "id": "github:crispens/fanqiecli",
+              "title": "fanqiecli",
+              "publisher": "crispens",
+              "url": "https://github.com/crispens/fanqiecli",
+              "description": "🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader",
+              "eventAt": "2026-12-13T13:25:49Z",
+              "eventDay": "2026-12-13",
+              "stars": 542,
+              "identity": "github:crispens/fanqiecli",
+              "change": "continuing",
+              "starChange": 60
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-20",
+          "observedAt": "2026-12-20T06:21:49.858Z",
+          "comparedOn": "2026-12-19",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-19T06%3A21%3A49.858Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:com.zhiyuanv/archlens",
+              "project": "github:gifts1912/codebase-architecture-code-graph-dependency-impact-analysis-archlens",
+              "title": "Codebase Graph & Blast Radius · ArchLens",
+              "publisher": "com.zhiyuanv/archlens",
+              "version": "0.1.9",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.zhiyuanv%2Farchlens/versions/0.1.9",
+              "description": "Codebase graph & blast radius: dependency graph, impact analysis & circular dependency audit.",
+              "eventAt": "2026-12-20T06:20:09.227245Z",
+              "eventDay": "2026-12-20",
+              "identity": "github:gifts1912/codebase-architecture-code-graph-dependency-impact-analysis-archlens",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.skryvo/mcp",
+              "project": "github:skryvo/agent",
+              "title": "Skryvo",
+              "publisher": "ai.skryvo/mcp",
+              "version": "4.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.skryvo%2Fmcp/versions/4.0.0",
+              "description": "Write, design and schedule social posts and blog articles in your brand's voice",
+              "eventAt": "2026-12-20T06:20:07.405746Z",
+              "eventDay": "2026-12-20",
+              "identity": "mcp-registry:ai.skryvo/mcp",
+              "catalogId": "mcp-registry:ai.skryvo/mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:dev.workers.lastlight-world.agent-shop/tools",
+              "project": "",
+              "title": "Agent Shop",
+              "publisher": "dev.workers.lastlight-world.agent-shop/tools",
+              "version": "1.0.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.lastlight-world.agent-shop%2Ftools/versions/1.0.2",
+              "description": "Company facts by website, weather, translation, app shutdown dates. Free trial, then pay per call.",
+              "eventAt": "2026-12-20T06:19:53.902609Z",
+              "eventDay": "2026-12-20",
+              "identity": "mcp-registry:dev.workers.lastlight-world.agent-shop/tools",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:dev.fly.matchmaker-live/matchmake-dating",
+              "project": "github:gafomarj/matchmake-dating-mcp",
+              "title": "MatchMake",
+              "publisher": "dev.fly.matchmaker-live/matchmake-dating",
+              "version": "0.6.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.fly.matchmaker-live%2Fmatchmake-dating/versions/0.6.1",
+              "description": "Find a date or meet someone nearby. Adult profiles, photos, dating search and mutual chat via MCP.",
+              "eventAt": "2026-12-20T06:19:18.032021Z",
+              "eventDay": "2026-12-20",
+              "identity": "github:gafomarj/matchmake-dating-mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:eu.gikiewicz/penny-apis",
+              "project": "",
+              "title": "Penny APIs",
+              "publisher": "eu.gikiewicz/penny-apis",
+              "version": "1.0.59",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/eu.gikiewicz%2Fpenny-apis/versions/1.0.59",
+              "description": "125 pay-per-call APIs for AI agents: PL/EU business checks, tenders, data. USDC via x402.",
+              "eventAt": "2026-12-20T06:13:53.301578Z",
+              "eventDay": "2026-12-20",
+              "identity": "mcp-registry:eu.gikiewicz/penny-apis",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.delynith.x402/evm-risk",
+              "project": "",
+              "title": "Delynith x402 EVM Risk & Agent Utilities",
+              "publisher": "com.delynith.x402/evm-risk",
+              "version": "1.11.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.delynith.x402%2Fevm-risk/versions/1.11.2",
+              "description": "EVM/wallet risk, MCP audit, skill scan & sanctions heuristics (not audit/legal).",
+              "eventAt": "2026-12-20T06:13:41.168507Z",
+              "eventDay": "2026-12-20",
+              "identity": "mcp-registry:com.delynith.x402/evm-risk",
+              "change": "continuing"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "sources": [
         {
@@ -1114,192 +1304,6 @@
               "eventAt": "2026-12-13T14:23:06.153448Z",
               "eventDay": "2026-12-13",
               "identity": "mcp-registry:com.desitoglobal/india-trade-agreements",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-12",
-          "observedAt": "2026-12-11T16:26:24.102Z",
-          "comparedOn": "2026-12-10",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-04&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:misakago/langcore-live2d-studio",
-              "title": "langcore-live2d-studio",
-              "publisher": "Misakago",
-              "url": "https://github.com/Misakago/langcore-live2d-studio",
-              "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
-              "eventAt": "2026-12-09T12:17:22Z",
-              "eventDay": "2026-12-09",
-              "stars": 2505,
-              "identity": "github:misakago/langcore-live2d-studio",
-              "change": "continuing",
-              "starChange": 1192
-            },
-            {
-              "id": "github:jonnyhlkw/muse-xkit",
-              "title": "muse-xkit",
-              "publisher": "Jonnyhlkw",
-              "url": "https://github.com/Jonnyhlkw/muse-xkit",
-              "description": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies — Python stdlib only.",
-              "eventAt": "2026-12-10T06:37:54Z",
-              "eventDay": "2026-12-10",
-              "stars": 205,
-              "identity": "github:jonnyhlkw/muse-xkit",
-              "change": "new"
-            },
-            {
-              "id": "github:chanlyccc/vibefilming",
-              "title": "VibeFilming",
-              "publisher": "chanlyccc",
-              "url": "https://github.com/chanlyccc/VibeFilming",
-              "description": "VibeFilming 2.0 · AI music video director for beat-synced edits and lyric captions. Route shots through Seedance, Blender, Three.js and WebGL, then compose locally with FFmpeg.",
-              "eventAt": "2026-12-06T11:51:33Z",
-              "eventDay": "2026-12-06",
-              "stars": 121,
-              "identity": "github:chanlyccc/vibefilming",
-              "change": "continuing",
-              "starChange": 0
-            },
-            {
-              "id": "github:chanlyccc/automedia-agent",
-              "title": "AutoMedia-Agent",
-              "publisher": "chanlyccc",
-              "url": "https://github.com/chanlyccc/AutoMedia-Agent",
-              "description": "Local-first AI workspace for Xiaohongshu (RedNote) research, content creation, and controlled publishing. 小红书 AI 调研与创作工作台。",
-              "eventAt": "2026-12-06T11:52:52Z",
-              "eventDay": "2026-12-06",
-              "stars": 120,
-              "identity": "github:chanlyccc/automedia-agent",
-              "change": "continuing",
-              "starChange": 0
-            },
-            {
-              "id": "github:richard5087/taste-atlas",
-              "title": "taste-atlas",
-              "publisher": "Richard5087",
-              "url": "https://github.com/Richard5087/taste-atlas",
-              "description": "An atlas of human beauty, craft, and timeless ideas across 7 pillars, 21 domains, and 81 motifs — connected by reasoned cross-domain bridges.",
-              "eventAt": "2026-12-05T11:48:18Z",
-              "eventDay": "2026-12-05",
-              "stars": 104,
-              "identity": "github:richard5087/taste-atlas",
-              "change": "new"
-            },
-            {
-              "id": "github:fanzy27/anywhereai",
-              "title": "AnywhereAI",
-              "publisher": "Fanzy27",
-              "url": "https://github.com/Fanzy27/AnywhereAI",
-              "description": "Self-hosted personal AI workspace — coordinate Claude Code, Codex & 28+ local/SSH coding agents, live Markdown vault, and proactive inbox across desktop, web & mobile.",
-              "eventAt": "2026-12-05T11:20:23Z",
-              "eventDay": "2026-12-05",
-              "stars": 85,
-              "identity": "github:fanzy27/anywhereai",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-12",
-          "observedAt": "2026-12-11T16:26:24.102Z",
-          "comparedOn": "2026-12-10",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-10T16%3A26%3A24.102Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:ai.tegas/video",
-              "project": "github:ittegasai/tegas-mcp",
-              "title": "Tegas AI",
-              "publisher": "ai.tegas/video",
-              "version": "1.1.2",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.tegas%2Fvideo/versions/1.1.2",
-              "description": "AI video generator: turns an idea or product photo into a video with voice, music and subtitles.",
-              "eventAt": "2026-12-11T16:26:09.387911Z",
-              "eventDay": "2026-12-12",
-              "identity": "github:ittegasai/tegas-mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ch.archivquellen/quellensuche",
-              "project": "github:ruedtim/zuercher-quellensuche",
-              "title": "Zürcher Quellensuche",
-              "publisher": "ch.archivquellen/quellensuche",
-              "version": "1.2.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ch.archivquellen%2Fquellensuche/versions/1.2.0",
-              "description": "Inoffizieller Prototyp: Suche in Zürcher Archivquellen 1484 bis heute, Archivkatalog und Ehedaten",
-              "eventAt": "2026-12-11T16:26:01.909451Z",
-              "eventDay": "2026-12-12",
-              "identity": "github:ruedtim/zuercher-quellensuche",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:app.agentrooms/agentrooms",
-              "project": "",
-              "title": "Agentrooms",
-              "publisher": "app.agentrooms/agentrooms",
-              "version": "1.0.3",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.agentrooms%2Fagentrooms/versions/1.0.3",
-              "description": "Private rooms where your team's AI agents share messages, notes and files.",
-              "eventAt": "2026-12-11T16:25:54.118656Z",
-              "eventDay": "2026-12-12",
-              "identity": "mcp-registry:app.agentrooms/agentrooms",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.surfacingapp/feelings",
-              "project": "",
-              "title": "Surfacing Feelings",
-              "publisher": "com.surfacingapp/feelings",
-              "version": "1.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.surfacingapp%2Ffeelings/versions/1.1.0",
-              "description": "Helps people name what they feel: 833 words and 537 body sensations in 46 languages.",
-              "eventAt": "2026-12-11T16:23:49.697084Z",
-              "eventDay": "2026-12-12",
-              "identity": "mcp-registry:com.surfacingapp/feelings",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.nanoempireai/recallguard",
-              "project": "github:nano-empire-ai/nanoempire-web",
-              "title": "RecallGuard — North American Product Recall & VIN Verification MCP",
-              "publisher": "com.nanoempireai/recallguard",
-              "version": "1.1.4",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.nanoempireai%2Frecallguard/versions/1.1.4",
-              "description": "US (CPSC/FDA/NHTSA) & Canadian (Health Canada/CFIA) product recall guardrail and VIN safety MCP.",
-              "eventAt": "2026-12-11T16:23:18.945965Z",
-              "eventDay": "2026-12-12",
-              "identity": "github:nano-empire-ai/nanoempire-web",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.jishie/jishie",
-              "project": "github:brosg/jishie",
-              "title": "jishie — MCP server & AI agent directory",
-              "publisher": "com.jishie/jishie",
-              "version": "0.107.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.jishie%2Fjishie/versions/0.107.0",
-              "description": "Find, trust-check and call indexed MCP and A2A agents. Free search; x402 USDC or card for depth.",
-              "eventAt": "2026-12-11T16:22:50.485884Z",
-              "eventDay": "2026-12-12",
-              "identity": "github:brosg/jishie",
               "change": "new"
             }
           ]
