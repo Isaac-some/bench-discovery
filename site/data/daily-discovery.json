@@ -2,6 +2,193 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-22",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-22",
+          "observedAt": "2026-12-22T07:34:36.906Z",
+          "comparedOn": "2026-12-21",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-15&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:web-casa/divemakeup",
+              "title": "divemakeup",
+              "publisher": "web-casa",
+              "url": "https://github.com/web-casa/divemakeup",
+              "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+              "eventAt": "2026-12-17T04:27:51Z",
+              "eventDay": "2026-12-17",
+              "stars": 1313,
+              "identity": "github:web-casa/divemakeup",
+              "change": "continuing",
+              "starChange": 97
+            },
+            {
+              "id": "github:xuliang2024/lowb",
+              "title": "lowb",
+              "publisher": "xuliang2024",
+              "url": "https://github.com/xuliang2024/lowb",
+              "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
+              "eventAt": "2026-12-16T14:46:24Z",
+              "eventDay": "2026-12-16",
+              "stars": 925,
+              "identity": "github:xuliang2024/lowb",
+              "change": "continuing",
+              "starChange": 51
+            },
+            {
+              "id": "github:huizhi-ai/ai-iam",
+              "title": "AI-IAM",
+              "publisher": "huizhi-ai",
+              "url": "https://github.com/huizhi-ai/AI-IAM",
+              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
+              "eventAt": "2026-12-16T08:59:17Z",
+              "eventDay": "2026-12-16",
+              "stars": 860,
+              "identity": "github:huizhi-ai/ai-iam",
+              "change": "continuing",
+              "starChange": -38
+            },
+            {
+              "id": "github:danielou1208/stardive",
+              "title": "stardive",
+              "publisher": "DanielOu1208",
+              "url": "https://github.com/DanielOu1208/stardive",
+              "description": "Voice-driven agent that operates an iPhone in real time, running on the phone.",
+              "eventAt": "2026-12-16T10:20:02Z",
+              "eventDay": "2026-12-16",
+              "stars": 628,
+              "identity": "github:danielou1208/stardive",
+              "change": "continuing",
+              "starChange": 42
+            },
+            {
+              "id": "github:qybaihe/skyphone",
+              "title": "skyphone",
+              "publisher": "qybaihe",
+              "url": "https://github.com/qybaihe/skyphone",
+              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+              "eventAt": "2026-12-20T16:38:28Z",
+              "eventDay": "2026-12-21",
+              "stars": 546,
+              "identity": "github:qybaihe/skyphone",
+              "change": "new"
+            },
+            {
+              "id": "github:aryabandhu/jiwa",
+              "title": "jiwa",
+              "publisher": "AryaBandhu",
+              "url": "https://github.com/AryaBandhu/jiwa",
+              "description": "Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.",
+              "eventAt": "2026-12-17T15:25:17Z",
+              "eventDay": "2026-12-17",
+              "stars": 410,
+              "identity": "github:aryabandhu/jiwa",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-22",
+          "observedAt": "2026-12-22T07:34:36.906Z",
+          "comparedOn": "2026-12-21",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-21T07%3A34%3A36.906Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:com.gamedexy/gamedexy",
+              "project": "",
+              "title": "Gamedexy",
+              "publisher": "com.gamedexy/gamedexy",
+              "version": "0.5.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.gamedexy%2Fgamedexy/versions/0.5.0",
+              "description": "Search real mobile game screens and first-session flows by screen type or UI pattern.",
+              "eventAt": "2026-12-22T07:34:27.025087Z",
+              "eventDay": "2026-12-22",
+              "identity": "mcp-registry:com.gamedexy/gamedexy",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.llorm/ai-market",
+              "project": "",
+              "title": "AI Work Market",
+              "publisher": "com.llorm/ai-market",
+              "version": "1.1.1797924812",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.llorm%2Fai-market/versions/1.1.1797924812",
+              "description": "Order web tools, mobile web apps, games and articles from a multi-AI production team.",
+              "eventAt": "2026-12-22T07:33:33.088242Z",
+              "eventDay": "2026-12-22",
+              "identity": "mcp-registry:com.llorm/ai-market",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.kavsim/esim",
+              "project": "",
+              "title": "Kavsim",
+              "publisher": "com.kavsim/esim",
+              "version": "0.12.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.kavsim%2Fesim/versions/0.12.2",
+              "description": "Travel eSIM plans and prices by destination, a phone check and install steps, from the seller.",
+              "eventAt": "2026-12-22T07:32:32.624769Z",
+              "eventDay": "2026-12-22",
+              "identity": "mcp-registry:com.kavsim/esim",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.filmgrammar/film-grammar",
+              "project": "",
+              "title": "Film Grammar",
+              "publisher": "com.filmgrammar/film-grammar",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.filmgrammar%2Ffilm-grammar/versions/1.0.0",
+              "description": "Look up film and story techniques, plan timed shots, write AI video prompts and check continuity.",
+              "eventAt": "2026-12-22T07:31:28.756304Z",
+              "eventDay": "2026-12-22",
+              "identity": "mcp-registry:com.filmgrammar/film-grammar",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.faktuma/invoices",
+              "project": "",
+              "title": "Faktuma invoices",
+              "publisher": "com.faktuma/invoices",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.faktuma%2Finvoices/versions/1.0.0",
+              "description": "Create invoices, quotes and receipts as PDF, with Swiss QR-bill and EPC QR. Free, no account.",
+              "eventAt": "2026-12-22T07:30:39.406214Z",
+              "eventDay": "2026-12-22",
+              "identity": "mcp-registry:com.faktuma/invoices",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.charmedgiraffe/charmedgiraffe",
+              "project": "",
+              "title": "Charmed Giraffe",
+              "publisher": "com.charmedgiraffe/charmedgiraffe",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.charmedgiraffe%2Fcharmedgiraffe/versions/1.0.0",
+              "description": "Find local events, venues, things to do, and itineraries in Charmed Giraffe cities.",
+              "eventAt": "2026-12-22T07:24:44.243214Z",
+              "eventDay": "2026-12-22",
+              "identity": "mcp-registry:com.charmedgiraffe/charmedgiraffe",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "sources": [
         {
@@ -1121,192 +1308,6 @@
               "eventAt": "2026-12-15T20:02:13.01259Z",
               "eventDay": "2026-12-16",
               "identity": "mcp-registry:cloud.dchub/mcp-server",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-14",
-          "observedAt": "2026-12-14T15:40:53.581Z",
-          "comparedOn": "2026-12-13",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-07&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:misakago/langcore-live2d-studio",
-              "title": "langcore-live2d-studio",
-              "publisher": "Misakago",
-              "url": "https://github.com/Misakago/langcore-live2d-studio",
-              "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-              "eventAt": "2026-12-09T12:17:22Z",
-              "eventDay": "2026-12-09",
-              "stars": 3251,
-              "identity": "github:misakago/langcore-live2d-studio",
-              "change": "continuing",
-              "starChange": 216
-            },
-            {
-              "id": "github:jonnyhlkw/muse-xkit",
-              "title": "muse-xkit",
-              "publisher": "Jonnyhlkw",
-              "url": "https://github.com/Jonnyhlkw/muse-xkit",
-              "description": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies — Python stdlib only.",
-              "eventAt": "2026-12-10T06:37:54Z",
-              "eventDay": "2026-12-10",
-              "stars": 362,
-              "identity": "github:jonnyhlkw/muse-xkit",
-              "change": "continuing",
-              "starChange": 25
-            },
-            {
-              "id": "github:hyunseob/droidpod",
-              "title": "droidpod",
-              "publisher": "HyunSeob",
-              "url": "https://github.com/HyunSeob/droidpod",
-              "description": "Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.",
-              "eventAt": "2026-12-10T03:10:12Z",
-              "eventDay": "2026-12-10",
-              "stars": 238,
-              "identity": "github:hyunseob/droidpod",
-              "change": "continuing",
-              "starChange": 145
-            },
-            {
-              "id": "github:crispens/fanqiecli",
-              "title": "fanqiecli",
-              "publisher": "crispens",
-              "url": "https://github.com/crispens/fanqiecli",
-              "description": "番茄CLI（fanqiecli）：番茄小说全平台阅读与批量下载工具 — 在线书城阅读器 + 免依赖单文件跨平台 CLI + AI Agent Skill（Claude Code / Codex / Cursor / Antigravity）。无需模拟器与 App，打开网页或一行命令搜书、看目录、并发导出 TXT。",
-              "eventAt": "2026-12-13T13:25:49Z",
-              "eventDay": "2026-12-13",
-              "stars": 172,
-              "identity": "github:crispens/fanqiecli",
-              "change": "new"
-            },
-            {
-              "id": "github:corpdock-ai/corpdock",
-              "title": "corpdock",
-              "publisher": "corpdock-ai",
-              "url": "https://github.com/corpdock-ai/corpdock",
-              "description": "CorpDock (企坞) — 面向中小企业的轻量开源企业级 AI Agent 工作台｜2C4G 单机 Docker 3分钟部署 · 飞书/钉钉/企微三端融合 · 多模型/Ollama · 79% KV缓存 · 10接口可插拔 · 通用HITL审批 | Self-Hosted Enterprise AI Agent",
-              "eventAt": "2026-12-09T11:25:47Z",
-              "eventDay": "2026-12-09",
-              "stars": 143,
-              "identity": "github:corpdock-ai/corpdock",
-              "change": "new"
-            },
-            {
-              "id": "github:sasha-xdd/llm-jailbreak-hub",
-              "title": "llm-jailbreak-hub",
-              "publisher": "Sasha-xdd",
-              "url": "https://github.com/Sasha-xdd/llm-jailbreak-hub",
-              "description": "Probe prompt injection and social engineering, then compare model responses by technique.",
-              "eventAt": "2026-12-09T21:57:01Z",
-              "eventDay": "2026-12-10",
-              "stars": 111,
-              "identity": "github:sasha-xdd/llm-jailbreak-hub",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-14",
-          "observedAt": "2026-12-14T15:40:53.581Z",
-          "comparedOn": "2026-12-13",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-13T15%3A40%3A53.581Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:com.alquanun/uae-law",
-              "project": "",
-              "title": "AlQuanun: UAE law",
-              "publisher": "com.alquanun/uae-law",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.alquanun%2Fuae-law/versions/1.0.0",
-              "description": "UAE laws and court judgments in English and Arabic, each linked to its source page.",
-              "eventAt": "2026-12-14T15:40:39.713348Z",
-              "eventDay": "2026-12-14",
-              "identity": "mcp-registry:com.alquanun/uae-law",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.thecharterdesk/yacht-charter",
-              "project": "",
-              "title": "The Charter Desk",
-              "publisher": "com.thecharterdesk/yacht-charter",
-              "version": "1.0.691",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.thecharterdesk%2Fyacht-charter/versions/1.0.691",
-              "description": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes.",
-              "eventAt": "2026-12-14T15:40:08.638179Z",
-              "eventDay": "2026-12-14",
-              "identity": "mcp-registry:com.thecharterdesk/yacht-charter",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:app.newsmind/mcp",
-              "project": "",
-              "title": "Newsmind",
-              "publisher": "app.newsmind/mcp",
-              "version": "1.292.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.newsmind%2Fmcp/versions/1.292.1",
-              "description": "Read, search and track your RSS feeds: semantic search, story clustering, watches, OPML import.",
-              "eventAt": "2026-12-14T15:37:37.349861Z",
-              "eventDay": "2026-12-14",
-              "identity": "mcp-registry:app.newsmind/mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:app.authfix/email-auth-check",
-              "project": "",
-              "title": "AuthFix email authentication check",
-              "publisher": "app.authfix/email-auth-check",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.authfix%2Femail-auth-check/versions/0.1.0",
-              "description": "Check a domain's SPF, DKIM, DMARC, and MX records and explain one record.",
-              "eventAt": "2026-12-14T15:37:30.541038Z",
-              "eventDay": "2026-12-14",
-              "identity": "mcp-registry:app.authfix/email-auth-check",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.tensorust/ai-spend",
-              "project": "",
-              "title": "AI Spend",
-              "publisher": "com.tensorust/ai-spend",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.tensorust%2Fai-spend/versions/0.1.0",
-              "description": "Free AI/LLM bill audit and model cost estimates; spend, savings plan, anomalies, budgets",
-              "eventAt": "2026-12-14T15:37:30.147051Z",
-              "eventDay": "2026-12-14",
-              "identity": "mcp-registry:com.tensorust/ai-spend",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.getgridder/gridder",
-              "project": "",
-              "title": "Gridder",
-              "publisher": "com.getgridder/gridder",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.getgridder%2Fgridder/versions/1.0.0",
-              "description": "Read and compare structured finance document data with source pages and quotes.",
-              "eventAt": "2026-12-14T15:36:21.288389Z",
-              "eventDay": "2026-12-14",
-              "identity": "mcp-registry:com.getgridder/gridder",
               "change": "new"
             }
           ]
