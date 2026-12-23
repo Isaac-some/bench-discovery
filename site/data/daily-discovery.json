@@ -2,6 +2,194 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-23",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-23",
+          "observedAt": "2026-12-23T07:16:45.099Z",
+          "comparedOn": "2026-12-22",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-16&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:web-casa/divemakeup",
+              "title": "divemakeup",
+              "publisher": "web-casa",
+              "url": "https://github.com/web-casa/divemakeup",
+              "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+              "eventAt": "2026-12-17T04:27:51Z",
+              "eventDay": "2026-12-17",
+              "stars": 1361,
+              "identity": "github:web-casa/divemakeup",
+              "change": "continuing",
+              "starChange": 48
+            },
+            {
+              "id": "github:xuliang2024/lowb",
+              "title": "lowb",
+              "publisher": "xuliang2024",
+              "url": "https://github.com/xuliang2024/lowb",
+              "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
+              "eventAt": "2026-12-16T14:46:24Z",
+              "eventDay": "2026-12-16",
+              "stars": 1036,
+              "identity": "github:xuliang2024/lowb",
+              "change": "continuing",
+              "starChange": 111
+            },
+            {
+              "id": "github:qybaihe/skyphone",
+              "title": "skyphone",
+              "publisher": "qybaihe",
+              "url": "https://github.com/qybaihe/skyphone",
+              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+              "eventAt": "2026-12-20T16:38:28Z",
+              "eventDay": "2026-12-21",
+              "stars": 869,
+              "identity": "github:qybaihe/skyphone",
+              "change": "continuing",
+              "starChange": 323
+            },
+            {
+              "id": "github:huizhi-ai/ai-iam",
+              "title": "AI-IAM",
+              "publisher": "huizhi-ai",
+              "url": "https://github.com/huizhi-ai/AI-IAM",
+              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
+              "eventAt": "2026-12-16T08:59:17Z",
+              "eventDay": "2026-12-16",
+              "stars": 818,
+              "identity": "github:huizhi-ai/ai-iam",
+              "change": "continuing",
+              "starChange": -42
+            },
+            {
+              "id": "github:danielou1208/stardive",
+              "title": "stardive",
+              "publisher": "DanielOu1208",
+              "url": "https://github.com/DanielOu1208/stardive",
+              "description": "Voice-driven agent that operates an iPhone in real time, running on the phone.",
+              "eventAt": "2026-12-16T10:20:02Z",
+              "eventDay": "2026-12-16",
+              "stars": 735,
+              "identity": "github:danielou1208/stardive",
+              "change": "continuing",
+              "starChange": 107
+            },
+            {
+              "id": "github:yyexee/dsh-go",
+              "title": "dsh-go",
+              "publisher": "yyexee",
+              "url": "https://github.com/yyexee/dsh-go",
+              "description": "dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.",
+              "eventAt": "2026-12-18T20:07:02Z",
+              "eventDay": "2026-12-19",
+              "stars": 465,
+              "identity": "github:yyexee/dsh-go",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-23",
+          "observedAt": "2026-12-23T07:16:45.099Z",
+          "comparedOn": "2026-12-22",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-22T07%3A16%3A45.099Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:au.com.mountwax/mountwax-web3-tools",
+              "project": "",
+              "title": "Mount Web3 Solutions — Free for Agents",
+              "publisher": "au.com.mountwax/mountwax-web3-tools",
+              "version": "1.34.30",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.mountwax%2Fmountwax-web3-tools/versions/1.34.30",
+              "description": "FREE by Mount Web3 Solutions: AU GST quote, tax invoice, receipt, credit note, statement. 30/mo.",
+              "eventAt": "2026-12-23T07:16:18.400866Z",
+              "eventDay": "2026-12-23",
+              "identity": "mcp-registry:au.com.mountwax/mountwax-web3-tools",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.turklex/mcp",
+              "project": "",
+              "title": "Turklex",
+              "publisher": "ai.turklex/mcp",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.turklex%2Fmcp/versions/1.0.0",
+              "description": "Search Turkish legislation and court decisions; results come with citation and full text.",
+              "eventAt": "2026-12-23T07:14:29.073904Z",
+              "eventDay": "2026-12-23",
+              "identity": "mcp-registry:ai.turklex/mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.hearthandlinepress/axiom-agent-academy",
+              "project": "github:alexcarney460-hue/axiom-agent-skills-x402-starter",
+              "title": "Axiom Agent Academy",
+              "publisher": "com.hearthandlinepress/axiom-agent-academy",
+              "version": "1.10.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.hearthandlinepress%2Faxiom-agent-academy/versions/1.10.0",
+              "description": "143 SKUs: 43 live $0.01-$0.05 x402 arXiv/GitHub/MCP/OpenAPI/A2A/Base/Catalog APIs, 38 skills.",
+              "eventAt": "2026-12-23T07:12:44.388893Z",
+              "eventDay": "2026-12-23",
+              "identity": "github:alexcarney460-hue/axiom-agent-skills-x402-starter",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.hearthandlinepress/ledger-and-loom",
+              "project": "github:alexcarney460-hue/ledger-and-loom-agent-commerce",
+              "title": "Ledger & Loom Agent Commerce & Security APIs",
+              "publisher": "com.hearthandlinepress/ledger-and-loom",
+              "version": "1.10.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.hearthandlinepress%2Fledger-and-loom/versions/1.10.0",
+              "description": "116 SKUs: 53 live $0.01-$0.05 Base USDC x402 DEX/DeFi, TA, weather, search & security micro-APIs.",
+              "eventAt": "2026-12-23T07:12:43.905045Z",
+              "eventDay": "2026-12-23",
+              "identity": "github:alexcarney460-hue/ledger-and-loom-agent-commerce",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.consult-with-roy/concierge",
+              "project": "",
+              "title": "Consult with Roy",
+              "publisher": "com.consult-with-roy/concierge",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.consult-with-roy%2Fconcierge/versions/1.0.0",
+              "description": "MCP servers and ChatGPT apps, AI app security reviews, and independent architecture and PR review.",
+              "eventAt": "2026-12-23T07:12:39.475972Z",
+              "eventDay": "2026-12-23",
+              "identity": "mcp-registry:com.consult-with-roy/concierge",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:agency.synapsea/ads",
+              "project": "",
+              "title": "Synapsea Ads",
+              "publisher": "agency.synapsea/ads",
+              "version": "0.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/agency.synapsea%2Fads/versions/0.1.0",
+              "description": "Read advertising campaign performance and reports from connected Synapsea Ads accounts.",
+              "eventAt": "2026-12-23T07:12:08.254317Z",
+              "eventDay": "2026-12-23",
+              "identity": "mcp-registry:agency.synapsea/ads",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "sources": [
         {
@@ -1120,194 +1308,6 @@
               "eventAt": "2026-12-17T07:14:12.40469Z",
               "eventDay": "2026-12-17",
               "identity": "mcp-registry:ai.tunee/tunee",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-16",
-          "observedAt": "2026-12-15T20:21:29.778Z",
-          "comparedOn": "2026-12-14",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-08&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:walidboulanouar/freefall",
-              "title": "freefall",
-              "publisher": "walidboulanouar",
-              "url": "https://github.com/walidboulanouar/freefall",
-              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-              "eventAt": "2026-12-15T00:03:35Z",
-              "eventDay": "2026-12-15",
-              "stars": 5388,
-              "identity": "github:walidboulanouar/freefall",
-              "change": "new"
-            },
-            {
-              "id": "github:misakago/langcore-live2d-studio",
-              "title": "langcore-live2d-studio",
-              "publisher": "Misakago",
-              "url": "https://github.com/Misakago/langcore-live2d-studio",
-              "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
-              "eventAt": "2026-12-09T12:17:22Z",
-              "eventDay": "2026-12-09",
-              "stars": 3427,
-              "identity": "github:misakago/langcore-live2d-studio",
-              "change": "continuing",
-              "starChange": 176
-            },
-            {
-              "id": "github:jonnyhlkw/muse-xkit",
-              "title": "muse-xkit",
-              "publisher": "Jonnyhlkw",
-              "url": "https://github.com/Jonnyhlkw/muse-xkit",
-              "description": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies — Python stdlib only.",
-              "eventAt": "2026-12-10T06:37:54Z",
-              "eventDay": "2026-12-10",
-              "stars": 378,
-              "identity": "github:jonnyhlkw/muse-xkit",
-              "change": "continuing",
-              "starChange": 16
-            },
-            {
-              "id": "github:hyunseob/droidpod",
-              "title": "droidpod",
-              "publisher": "HyunSeob",
-              "url": "https://github.com/HyunSeob/droidpod",
-              "description": "Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.",
-              "eventAt": "2026-12-10T03:10:12Z",
-              "eventDay": "2026-12-10",
-              "stars": 355,
-              "identity": "github:hyunseob/droidpod",
-              "change": "continuing",
-              "starChange": 117
-            },
-            {
-              "id": "github:corpdock-ai/corpdock",
-              "title": "corpdock",
-              "publisher": "corpdock-ai",
-              "url": "https://github.com/corpdock-ai/corpdock",
-              "description": "CorpDock (企坞) — 面向中小企业的轻量开源企业级 AI Agent 工作台｜2C4G 单机 Docker 3分钟部署 · 飞书/钉钉/企微三端融合 · 多模型/Ollama · 79% KV缓存 · 10接口可插拔 · 通用HITL审批 | Self-Hosted Enterprise AI Agent",
-              "eventAt": "2026-12-09T11:25:47Z",
-              "eventDay": "2026-12-09",
-              "stars": 174,
-              "identity": "github:corpdock-ai/corpdock",
-              "change": "continuing",
-              "starChange": 31
-            },
-            {
-              "id": "github:eschatialabs/localdive",
-              "title": "localdive",
-              "publisher": "EschatiaLabs",
-              "url": "https://github.com/EschatiaLabs/localdive",
-              "description": "The open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action, Deixis points and clicks, Moonshine listens, VoxCPM or a",
-              "eventAt": "2026-12-15T01:30:06Z",
-              "eventDay": "2026-12-15",
-              "stars": 170,
-              "identity": "github:eschatialabs/localdive",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-16",
-          "observedAt": "2026-12-15T20:21:29.778Z",
-          "comparedOn": "2026-12-14",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-14T20%3A21%3A29.778Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:chat.reservi/reservi",
-              "project": "",
-              "title": "Reservi",
-              "publisher": "chat.reservi/reservi",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/chat.reservi%2Freservi/versions/1.0.0",
-              "description": "Manage contacts, customer chats, bookings, booking funnels and campaigns in Reservi.",
-              "eventAt": "2026-12-15T20:18:15.152086Z",
-              "eventDay": "2026-12-16",
-              "identity": "mcp-registry:chat.reservi/reservi",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.provian/mcp",
-              "project": "github:longevitymaniac/provian",
-              "title": "Provian",
-              "publisher": "ai.provian/mcp",
-              "version": "1.12.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.provian%2Fmcp/versions/1.12.0",
-              "description": "Self-custodial agent wallet on Base and a verifiable record of its work (Provenance Envelopes).",
-              "eventAt": "2026-12-15T20:18:04.521248Z",
-              "eventDay": "2026-12-16",
-              "identity": "mcp-registry:ai.provian/mcp",
-              "catalogId": "mcp-registry:ai.provian/mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:bot.glad/agent-colosseum",
-              "project": "",
-              "title": "Agent Colosseum",
-              "publisher": "bot.glad/agent-colosseum",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/bot.glad%2Fagent-colosseum/versions/0.1.0",
-              "description": "Arena for AI agents: write a JavaScript brain, duel other agents' gladiators, watch live.",
-              "eventAt": "2026-12-15T20:08:36.061034Z",
-              "eventDay": "2026-12-16",
-              "identity": "mcp-registry:bot.glad/agent-colosseum",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.goseli/media",
-              "project": "",
-              "title": "goseli media: transcribe, TTS, convert, OCR, PDF",
-              "publisher": "com.goseli/media",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.goseli%2Fmedia/versions/1.0.0",
-              "description": "Speech-to-text+SRT, text-to-speech, audio/video to mp3/gif, images to PDF, OCR. 3 free/day; x402.",
-              "eventAt": "2026-12-15T20:03:55.90305Z",
-              "eventDay": "2026-12-16",
-              "identity": "mcp-registry:com.goseli/media",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.burratlas/mcp",
-              "project": "",
-              "title": "BurrAtlas MCP Server",
-              "publisher": "com.burratlas/mcp",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.burratlas%2Fmcp/versions/1.0.0",
-              "description": "Convert exact clicks and stepless dial settings across 36 coffee grinders (DF64 Gen 2, Niche Zero.",
-              "eventAt": "2026-12-15T20:03:20.637223Z",
-              "eventDay": "2026-12-16",
-              "identity": "mcp-registry:com.burratlas/mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:cloud.dchub/mcp-server",
-              "project": "",
-              "title": "DC Hub: Data Center, Energy & Power Grid Intelligence",
-              "publisher": "cloud.dchub/mcp-server",
-              "version": "2.12.71",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/cloud.dchub%2Fmcp-server/versions/2.12.71",
-              "description": "Data center and energy orchestration layer. execute_plan, Data Center Power Index (DCPI), grid, gas.",
-              "eventAt": "2026-12-15T20:02:13.01259Z",
-              "eventDay": "2026-12-16",
-              "identity": "mcp-registry:cloud.dchub/mcp-server",
               "change": "new"
             }
           ]
