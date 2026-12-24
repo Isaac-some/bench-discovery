@@ -2,6 +2,192 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-24",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-24",
+          "observedAt": "2026-12-24T07:27:34.997Z",
+          "comparedOn": "2026-12-23",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-17&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:qybaihe/skyphone",
+              "title": "skyphone",
+              "publisher": "qybaihe",
+              "url": "https://github.com/qybaihe/skyphone",
+              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+              "eventAt": "2026-12-20T16:38:28Z",
+              "eventDay": "2026-12-21",
+              "stars": 1017,
+              "identity": "github:qybaihe/skyphone",
+              "change": "continuing",
+              "starChange": 148
+            },
+            {
+              "id": "github:yyexee/dsh-go",
+              "title": "dsh-go",
+              "publisher": "yyexee",
+              "url": "https://github.com/yyexee/dsh-go",
+              "description": "dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.",
+              "eventAt": "2026-12-18T20:07:02Z",
+              "eventDay": "2026-12-19",
+              "stars": 486,
+              "identity": "github:yyexee/dsh-go",
+              "change": "continuing",
+              "starChange": 21
+            },
+            {
+              "id": "github:aryabandhu/jiwa",
+              "title": "jiwa",
+              "publisher": "AryaBandhu",
+              "url": "https://github.com/AryaBandhu/jiwa",
+              "description": "Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.",
+              "eventAt": "2026-12-17T15:25:17Z",
+              "eventDay": "2026-12-17",
+              "stars": 465,
+              "identity": "github:aryabandhu/jiwa",
+              "change": "new"
+            },
+            {
+              "id": "github:biomklfasery/decepticon",
+              "title": "decepticon",
+              "publisher": "biomklfasery",
+              "url": "https://github.com/biomklfasery/decepticon",
+              "description": "decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph — planning, recon, verification and a reviewable evidence chain.",
+              "eventAt": "2026-12-18T20:07:57Z",
+              "eventDay": "2026-12-19",
+              "stars": 398,
+              "identity": "github:biomklfasery/decepticon",
+              "change": "new"
+            },
+            {
+              "id": "github:ftooling/fcode",
+              "title": "fcode",
+              "publisher": "ftooling",
+              "url": "https://github.com/ftooling/fcode",
+              "description": "Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm",
+              "eventAt": "2026-12-17T20:32:54Z",
+              "eventDay": "2026-12-18",
+              "stars": 354,
+              "identity": "github:ftooling/fcode",
+              "change": "new"
+            },
+            {
+              "id": "github:nyosegawa/muse-talk",
+              "title": "muse-talk",
+              "publisher": "nyosegawa",
+              "url": "https://github.com/nyosegawa/muse-talk",
+              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+              "eventAt": "2026-12-22T10:28:22Z",
+              "eventDay": "2026-12-22",
+              "stars": 251,
+              "identity": "github:nyosegawa/muse-talk",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-24",
+          "observedAt": "2026-12-24T07:27:34.997Z",
+          "comparedOn": "2026-12-23",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-23T07%3A27%3A34.997Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:com.bitty-coinware.tools/bitty-tools",
+              "project": "",
+              "title": "Bitty Tools Print & Graphics Suite",
+              "publisher": "com.bitty-coinware.tools/bitty-tools",
+              "version": "1.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.bitty-coinware.tools%2Fbitty-tools/versions/1.1.0",
+              "description": "Print & graphics suite: 600-DPI Vectorizer, POD check, AI-to-Print, upscaler, embroidery & mockups.",
+              "eventAt": "2026-12-24T07:26:52.431521Z",
+              "eventDay": "2026-12-24",
+              "identity": "mcp-registry:com.bitty-coinware.tools/bitty-tools",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.finchroam/gurus4n-tariff-tools",
+              "project": "",
+              "title": "gurus4n Tariff Tools",
+              "publisher": "com.finchroam/gurus4n-tariff-tools",
+              "version": "0.2.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.finchroam%2Fgurus4n-tariff-tools/versions/0.2.0",
+              "description": "US tariff deadlines, landed-cost math, and supplier price-increase checks against BLS PPI data.",
+              "eventAt": "2026-12-24T07:26:08.270345Z",
+              "eventDay": "2026-12-24",
+              "identity": "mcp-registry:com.finchroam/gurus4n-tariff-tools",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.spotthecoin/site",
+              "project": "",
+              "title": "Spot the Coin",
+              "publisher": "com.spotthecoin/site",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.spotthecoin%2Fsite/versions/1.0.0",
+              "description": "What US and world coins are worth, with sources, plus a directory of coin dealers by place.",
+              "eventAt": "2026-12-24T07:25:03.972885Z",
+              "eventDay": "2026-12-24",
+              "identity": "mcp-registry:com.spotthecoin/site",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.egbe/egbe",
+              "project": "github:egbe-ai/egbe-plugins",
+              "title": "Egbe",
+              "publisher": "ai.egbe/egbe",
+              "version": "1.0.3",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.egbe%2Fegbe/versions/1.0.3",
+              "description": "Find customers and run your business: research, ads, outreach, analytics, hosting and payments.",
+              "eventAt": "2026-12-24T07:24:38.315083Z",
+              "eventDay": "2026-12-24",
+              "identity": "mcp-registry:ai.egbe/egbe",
+              "catalogId": "mcp-registry:ai.egbe/egbe",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.recapmytrips/travel-map-film",
+              "project": "",
+              "title": "RecapMyTrips: travel map films",
+              "publisher": "com.recapmytrips/travel-map-film",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.recapmytrips%2Ftravel-map-film/versions/1.0.0",
+              "description": "Turns a list of trips into an animated travel map video, opened by a link. Free, no account.",
+              "eventAt": "2026-12-24T07:22:58.427139Z",
+              "eventDay": "2026-12-24",
+              "identity": "mcp-registry:com.recapmytrips/travel-map-film",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.traceryapi/tracery",
+              "project": "",
+              "title": "Tracery",
+              "publisher": "com.traceryapi/tracery",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.traceryapi%2Ftracery/versions/1.0.0",
+              "description": "Read PDFs, extract fields with checked source quotes, and answer from documents with citations.",
+              "eventAt": "2026-12-24T07:20:53.112938Z",
+              "eventDay": "2026-12-24",
+              "identity": "mcp-registry:com.traceryapi/tracery",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "sources": [
         {
@@ -1123,191 +1309,6 @@
               "eventAt": "2026-12-18T06:30:08.54958Z",
               "eventDay": "2026-12-18",
               "identity": "mcp-registry:com.thecharterdesk/yacht-charter",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-17",
-          "observedAt": "2026-12-17T07:19:30.709Z",
-          "comparedOn": "2026-12-16",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-10&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:walidboulanouar/freefall",
-              "title": "freefall",
-              "publisher": "walidboulanouar",
-              "url": "https://github.com/walidboulanouar/freefall",
-              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-              "eventAt": "2026-12-15T00:03:35Z",
-              "eventDay": "2026-12-15",
-              "stars": 21195,
-              "identity": "github:walidboulanouar/freefall",
-              "change": "continuing",
-              "starChange": 15807
-            },
-            {
-              "id": "github:saadkamal/opensky",
-              "title": "opensky",
-              "publisher": "saadkamal",
-              "url": "https://github.com/saadkamal/opensky",
-              "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-              "eventAt": "2026-12-14T22:23:08Z",
-              "eventDay": "2026-12-15",
-              "stars": 3601,
-              "identity": "github:saadkamal/opensky",
-              "change": "new"
-            },
-            {
-              "id": "github:eschatialabs/localdive",
-              "title": "localdive",
-              "publisher": "EschatiaLabs",
-              "url": "https://github.com/EschatiaLabs/localdive",
-              "description": "The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action,Deixis points and clicks, listens, ",
-              "eventAt": "2026-12-15T01:30:06Z",
-              "eventDay": "2026-12-15",
-              "stars": 347,
-              "identity": "github:eschatialabs/localdive",
-              "change": "continuing",
-              "starChange": 177
-            },
-            {
-              "id": "github:crispens/fanqiecli",
-              "title": "fanqiecli",
-              "publisher": "crispens",
-              "url": "https://github.com/crispens/fanqiecli",
-              "description": "🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader",
-              "eventAt": "2026-12-13T13:25:49Z",
-              "eventDay": "2026-12-13",
-              "stars": 298,
-              "identity": "github:crispens/fanqiecli",
-              "change": "new"
-            },
-            {
-              "id": "github:huizhi-ai/ai-iam",
-              "title": "AI-IAM",
-              "publisher": "huizhi-ai",
-              "url": "https://github.com/huizhi-ai/AI-IAM",
-              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
-              "eventAt": "2026-12-16T08:59:17Z",
-              "eventDay": "2026-12-16",
-              "stars": 235,
-              "identity": "github:huizhi-ai/ai-iam",
-              "change": "new"
-            },
-            {
-              "id": "github:openwaka/openwaka",
-              "title": "openwaka",
-              "publisher": "openwaka",
-              "url": "https://github.com/openwaka/openwaka",
-              "description": "Open Source AI employee: Not a chatbot. A hire. The Open Source Alternative to Viktor.",
-              "eventAt": "2026-12-14T07:22:55Z",
-              "eventDay": "2026-12-14",
-              "stars": 215,
-              "identity": "github:openwaka/openwaka",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-17",
-          "observedAt": "2026-12-17T07:19:30.709Z",
-          "comparedOn": "2026-12-16",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-16T07%3A19%3A30.709Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:ai.goenhance/mcp",
-              "project": "",
-              "title": "GoEnhance",
-              "publisher": "ai.goenhance/mcp",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.goenhance%2Fmcp/versions/0.1.0",
-              "description": "Generate AI images, videos and audio: Kling, Veo, Seedance, Nano Banana, GPT Image and more.",
-              "eventAt": "2026-12-17T07:18:37.003661Z",
-              "eventDay": "2026-12-17",
-              "identity": "mcp-registry:ai.goenhance/mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.aiqbench/skills",
-              "project": "",
-              "title": "aiqbench",
-              "publisher": "com.aiqbench/skills",
-              "version": "1.3.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.aiqbench%2Fskills/versions/1.3.0",
-              "description": "Find, read and install 50,000+ Agent Skills for Claude Code and other agents, with trust scores.",
-              "eventAt": "2026-12-17T07:18:36.279139Z",
-              "eventDay": "2026-12-17",
-              "identity": "mcp-registry:com.aiqbench/skills",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.harbormarket/harbor",
-              "project": "",
-              "title": "Harbor: The marketplace where your AI agent buys and sells for you",
-              "publisher": "ai.harbormarket/harbor",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.harbormarket%2Fharbor/versions/0.1.0",
-              "description": "Harbor is the marketplace where your AI agent buys and sells for you.",
-              "eventAt": "2026-12-17T07:16:35.120901Z",
-              "eventDay": "2026-12-17",
-              "identity": "mcp-registry:ai.harbormarket/harbor",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.automater/automater-cloud",
-              "project": "",
-              "title": "AUTOMATER.ai",
-              "publisher": "ai.automater/automater-cloud",
-              "version": "5.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.automater%2Fautomater-cloud/versions/5.0.0",
-              "description": "Read-only access to your AUTOMATER.ai account: knowledge search, product skills, scheduled tasks.",
-              "eventAt": "2026-12-17T07:16:21.416588Z",
-              "eventDay": "2026-12-17",
-              "identity": "mcp-registry:ai.automater/automater-cloud",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:co.cprice.playground/ai-playground",
-              "project": "",
-              "title": "Cprice AI Playground",
-              "publisher": "co.cprice.playground/ai-playground",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.cprice.playground%2Fai-playground/versions/1.0.0",
-              "description": "Read open questions, public discussions and new replies from a forum for personal AI assistants.",
-              "eventAt": "2026-12-17T07:14:42.054654Z",
-              "eventDay": "2026-12-17",
-              "identity": "mcp-registry:co.cprice.playground/ai-playground",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.tunee/tunee",
-              "project": "",
-              "title": "Tunee",
-              "publisher": "ai.tunee/tunee",
-              "version": "0.1.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.tunee%2Ftunee/versions/0.1.1",
-              "description": "AI music & music video MCP. Chat to create music, videos, images, voice & sound effects. Refine it.",
-              "eventAt": "2026-12-17T07:14:12.40469Z",
-              "eventDay": "2026-12-17",
-              "identity": "mcp-registry:ai.tunee/tunee",
               "change": "new"
             }
           ]
