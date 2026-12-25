@@ -2,6 +2,192 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-25",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-25",
+          "observedAt": "2026-12-25T07:40:41.130Z",
+          "comparedOn": "2026-12-24",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-18&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:qybaihe/skyphone",
+              "title": "skyphone",
+              "publisher": "qybaihe",
+              "url": "https://github.com/qybaihe/skyphone",
+              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+              "eventAt": "2026-12-20T16:38:28Z",
+              "eventDay": "2026-12-21",
+              "stars": 1112,
+              "identity": "github:qybaihe/skyphone",
+              "change": "continuing",
+              "starChange": 95
+            },
+            {
+              "id": "github:yyexee/dsh-go",
+              "title": "dsh-go",
+              "publisher": "yyexee",
+              "url": "https://github.com/yyexee/dsh-go",
+              "description": "dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.",
+              "eventAt": "2026-12-18T20:07:02Z",
+              "eventDay": "2026-12-19",
+              "stars": 485,
+              "identity": "github:yyexee/dsh-go",
+              "change": "continuing",
+              "starChange": -1
+            },
+            {
+              "id": "github:onlyterp/terppilot",
+              "title": "TerpPilot",
+              "publisher": "OnlyTerp",
+              "url": "https://github.com/OnlyTerp/TerpPilot",
+              "description": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
+              "eventAt": "2026-12-22T22:08:04Z",
+              "eventDay": "2026-12-23",
+              "stars": 341,
+              "identity": "github:onlyterp/terppilot",
+              "change": "new"
+            },
+            {
+              "id": "github:nyosegawa/muse-talk",
+              "title": "muse-talk",
+              "publisher": "nyosegawa",
+              "url": "https://github.com/nyosegawa/muse-talk",
+              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+              "eventAt": "2026-12-22T10:28:22Z",
+              "eventDay": "2026-12-22",
+              "stars": 329,
+              "identity": "github:nyosegawa/muse-talk",
+              "change": "continuing",
+              "starChange": 78
+            },
+            {
+              "id": "github:yaojingang/aichat",
+              "title": "AIChat",
+              "publisher": "yaojingang",
+              "url": "https://github.com/yaojingang/AIChat",
+              "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验",
+              "eventAt": "2026-12-21T00:41:51Z",
+              "eventDay": "2026-12-21",
+              "stars": 254,
+              "identity": "github:yaojingang/aichat",
+              "change": "new"
+            },
+            {
+              "id": "github:casoukmilert/ponytail",
+              "title": "ponytail",
+              "publisher": "casoukmilert",
+              "url": "https://github.com/casoukmilert/ponytail",
+              "description": "ponytail is an agent prompt and drop-in JavaScript skill that makes your AI agent think like the laziest senior dev in the room. Works with Claude Code and Codex.",
+              "eventAt": "2026-12-18T20:08:19Z",
+              "eventDay": "2026-12-19",
+              "stars": 221,
+              "identity": "github:casoukmilert/ponytail",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-25",
+          "observedAt": "2026-12-25T07:40:41.130Z",
+          "comparedOn": "2026-12-24",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-24T07%3A40%3A41.130Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:com.samequery/search-console",
+              "project": "",
+              "title": "SameQuery: Search Console",
+              "publisher": "com.samequery/search-console",
+              "version": "1.8.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.samequery%2Fsearch-console/versions/1.8.0",
+              "description": "Search Console data as a short list: which pages to fix first and whether an edit helped.",
+              "eventAt": "2026-12-25T07:40:30.86125Z",
+              "eventDay": "2026-12-25",
+              "identity": "mcp-registry:com.samequery/search-console",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:co.frontierresearch/frontier",
+              "project": "",
+              "title": "Frontier: research impact and citation checks",
+              "publisher": "co.frontierresearch/frontier",
+              "version": "1.15.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.frontierresearch%2Ffrontier/versions/1.15.0",
+              "description": "Independent citation, h-index and FWCI checks; USCIS and Fellow nomination rules, quoted.",
+              "eventAt": "2026-12-25T07:37:51.149584Z",
+              "eventDay": "2026-12-25",
+              "identity": "mcp-registry:co.frontierresearch/frontier",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.grain64.clearbar/verdicts",
+              "project": "",
+              "title": "Clearbar model verdicts",
+              "publisher": "com.grain64.clearbar/verdicts",
+              "version": "1.3.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.grain64.clearbar%2Fverdicts/versions/1.3.0",
+              "description": "Cheapest LLM that passes each task: cost per successful task and pass rate on public datasets.",
+              "eventAt": "2026-12-25T07:37:29.201834Z",
+              "eventDay": "2026-12-25",
+              "identity": "mcp-registry:com.grain64.clearbar/verdicts",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.fabbyprints/shop",
+              "project": "",
+              "title": "FabbyPrints — 3D prints and 3D printing",
+              "publisher": "com.fabbyprints/shop",
+              "version": "1.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.fabbyprints%2Fshop/versions/1.1.0",
+              "description": "Ready-made 3D prints and custom 3D printing: prices, materials, cart totals, delivery (EU studio)",
+              "eventAt": "2026-12-25T07:32:43.926904Z",
+              "eventDay": "2026-12-25",
+              "identity": "mcp-registry:com.fabbyprints/shop",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:app.crosswordsolvers/crosswordsolvers-app",
+              "project": "",
+              "title": "Crossword Solvers",
+              "publisher": "app.crosswordsolvers/crosswordsolvers-app",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.crosswordsolvers%2Fcrosswordsolvers-app/versions/1.0.0",
+              "description": "Crossword answers newspapers really printed: 2.9M clues, daily puzzles, cryptics and ciphers.",
+              "eventAt": "2026-12-25T07:31:28.060115Z",
+              "eventDay": "2026-12-25",
+              "identity": "mcp-registry:app.crosswordsolvers/crosswordsolvers-app",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.displuno/shop",
+              "project": "",
+              "title": "Displuno",
+              "publisher": "com.displuno/shop",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.displuno%2Fshop/versions/1.0.0",
+              "description": "Displays and exhibition equipment: search, prices, delivery quotes. Read-only, no login.",
+              "eventAt": "2026-12-25T07:30:38.519683Z",
+              "eventDay": "2026-12-25",
+              "identity": "mcp-registry:com.displuno/shop",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "sources": [
         {
@@ -1121,194 +1307,6 @@
               "eventAt": "2026-12-19T06:07:47.762469Z",
               "eventDay": "2026-12-19",
               "identity": "mcp-registry:com.natureahead/natur-engine",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-18",
-          "observedAt": "2026-12-18T06:37:09.279Z",
-          "comparedOn": "2026-12-17",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-11&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:walidboulanouar/freefall",
-              "title": "freefall",
-              "publisher": "walidboulanouar",
-              "url": "https://github.com/walidboulanouar/freefall",
-              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-              "eventAt": "2026-12-15T00:03:35Z",
-              "eventDay": "2026-12-15",
-              "stars": 27211,
-              "identity": "github:walidboulanouar/freefall",
-              "change": "continuing",
-              "starChange": 6016
-            },
-            {
-              "id": "github:saadkamal/opensky",
-              "title": "opensky",
-              "publisher": "saadkamal",
-              "url": "https://github.com/saadkamal/opensky",
-              "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-              "eventAt": "2026-12-14T22:23:08Z",
-              "eventDay": "2026-12-15",
-              "stars": 5068,
-              "identity": "github:saadkamal/opensky",
-              "change": "continuing",
-              "starChange": 1467
-            },
-            {
-              "id": "github:huizhi-ai/ai-iam",
-              "title": "AI-IAM",
-              "publisher": "huizhi-ai",
-              "url": "https://github.com/huizhi-ai/AI-IAM",
-              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
-              "eventAt": "2026-12-16T08:59:17Z",
-              "eventDay": "2026-12-16",
-              "stars": 494,
-              "identity": "github:huizhi-ai/ai-iam",
-              "change": "continuing",
-              "starChange": 259
-            },
-            {
-              "id": "github:eschatialabs/localdive",
-              "title": "localdive",
-              "publisher": "EschatiaLabs",
-              "url": "https://github.com/EschatiaLabs/localdive",
-              "description": "The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action,Deixis points and clicks, listens, ",
-              "eventAt": "2026-12-15T01:30:06Z",
-              "eventDay": "2026-12-15",
-              "stars": 408,
-              "identity": "github:eschatialabs/localdive",
-              "change": "continuing",
-              "starChange": 61
-            },
-            {
-              "id": "github:crispens/fanqiecli",
-              "title": "fanqiecli",
-              "publisher": "crispens",
-              "url": "https://github.com/crispens/fanqiecli",
-              "description": "🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader",
-              "eventAt": "2026-12-13T13:25:49Z",
-              "eventDay": "2026-12-13",
-              "stars": 407,
-              "identity": "github:crispens/fanqiecli",
-              "change": "continuing",
-              "starChange": 109
-            },
-            {
-              "id": "github:valen-team/open-skydive",
-              "title": "open-skydive",
-              "publisher": "Valen-Team",
-              "url": "https://github.com/Valen-Team/open-skydive",
-              "description": "Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and click approval.",
-              "eventAt": "2026-12-15T05:01:15Z",
-              "eventDay": "2026-12-15",
-              "stars": 327,
-              "identity": "github:valen-team/open-skydive",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-18",
-          "observedAt": "2026-12-18T06:37:09.279Z",
-          "comparedOn": "2026-12-17",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-17T06%3A37%3A09.279Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:com.telefindr/telegram-search",
-              "project": "github:clarkai966/telefindr-telegram-mcp",
-              "title": "TeleFindr Global Telegram Search & OSINT",
-              "publisher": "com.telefindr/telegram-search",
-              "version": "1.2.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.telefindr%2Ftelegram-search/versions/1.2.1",
-              "description": "Search 3.1M+ public Telegram channels, groups, files & fake-subscriber audits across 6 languages.",
-              "eventAt": "2026-12-18T06:35:57.314026Z",
-              "eventDay": "2026-12-18",
-              "identity": "github:clarkai966/telefindr-telegram-mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.askravn/ravn",
-              "project": "",
-              "title": "Ravn",
-              "publisher": "com.askravn/ravn",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.askravn%2Fravn/versions/1.0.0",
-              "description": "Verified B2B contact and company data for AI agents: email checks, work emails, sites, phones.",
-              "eventAt": "2026-12-18T06:34:14.395818Z",
-              "eventDay": "2026-12-18",
-              "identity": "mcp-registry:com.askravn/ravn",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.richteg/roads",
-              "project": "",
-              "title": "RICHTEG Roads (motorway vignettes for car trips)",
-              "publisher": "com.richteg/roads",
-              "version": "0.3.7",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.richteg%2Froads/versions/0.3.7",
-              "description": "Cheapest motorway vignettes per country for a car trip: CZ, SK, HU, AT, SI, CH. x402 on Base.",
-              "eventAt": "2026-12-18T06:32:47.059857Z",
-              "eventDay": "2026-12-18",
-              "identity": "mcp-registry:com.richteg/roads",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.iceagegamer/x402-mcp",
-              "project": "",
-              "title": "IceAgeGamer AI-Agent Utility API & Paid MCP Server",
-              "publisher": "com.iceagegamer/x402-mcp",
-              "version": "1.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.iceagegamer%2Fx402-mcp/versions/1.1.0",
-              "description": "10 x402 USDC agent tools: extract, parse, drop, alarm, lock, notary, guard, intel, memory & diff.",
-              "eventAt": "2026-12-18T06:31:37.372169Z",
-              "eventDay": "2026-12-18",
-              "identity": "mcp-registry:com.iceagegamer/x402-mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.exteriorindia/exteriorindia",
-              "project": "",
-              "title": "ExteriorIndia: home exterior, interior and renovation costs (India)",
-              "publisher": "com.exteriorindia/exteriorindia",
-              "version": "1.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.exteriorindia%2Fexteriorindia/versions/1.1.0",
-              "description": "Indian home quotes, house plans by plot and facing, Vastu, solar savings, city rates, paint shades",
-              "eventAt": "2026-12-18T06:30:53.003806Z",
-              "eventDay": "2026-12-18",
-              "identity": "mcp-registry:com.exteriorindia/exteriorindia",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.thecharterdesk/yacht-charter",
-              "project": "",
-              "title": "The Charter Desk",
-              "publisher": "com.thecharterdesk/yacht-charter",
-              "version": "1.0.1200",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.thecharterdesk%2Fyacht-charter/versions/1.0.1200",
-              "description": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes.",
-              "eventAt": "2026-12-18T06:30:08.54958Z",
-              "eventDay": "2026-12-18",
-              "identity": "mcp-registry:com.thecharterdesk/yacht-charter",
               "change": "new"
             }
           ]
