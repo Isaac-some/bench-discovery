@@ -2,6 +2,195 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-26",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-26",
+          "observedAt": "2026-12-26T07:17:49.199Z",
+          "comparedOn": "2026-12-25",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-19&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:qybaihe/skyphone",
+              "title": "skyphone",
+              "publisher": "qybaihe",
+              "url": "https://github.com/qybaihe/skyphone",
+              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+              "eventAt": "2026-12-20T16:38:28Z",
+              "eventDay": "2026-12-21",
+              "stars": 1166,
+              "identity": "github:qybaihe/skyphone",
+              "change": "continuing",
+              "starChange": 54
+            },
+            {
+              "id": "github:nyosegawa/muse-talk",
+              "title": "muse-talk",
+              "publisher": "nyosegawa",
+              "url": "https://github.com/nyosegawa/muse-talk",
+              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+              "eventAt": "2026-12-22T10:28:22Z",
+              "eventDay": "2026-12-22",
+              "stars": 388,
+              "identity": "github:nyosegawa/muse-talk",
+              "change": "continuing",
+              "starChange": 59
+            },
+            {
+              "id": "github:onlyterp/terppilot",
+              "title": "TerpPilot",
+              "publisher": "OnlyTerp",
+              "url": "https://github.com/OnlyTerp/TerpPilot",
+              "description": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
+              "eventAt": "2026-12-22T22:08:04Z",
+              "eventDay": "2026-12-23",
+              "stars": 380,
+              "identity": "github:onlyterp/terppilot",
+              "change": "continuing",
+              "starChange": 39
+            },
+            {
+              "id": "github:yaojingang/aichat",
+              "title": "AIChat",
+              "publisher": "yaojingang",
+              "url": "https://github.com/yaojingang/AIChat",
+              "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验",
+              "eventAt": "2026-12-21T00:41:51Z",
+              "eventDay": "2026-12-21",
+              "stars": 255,
+              "identity": "github:yaojingang/aichat",
+              "change": "continuing",
+              "starChange": 1
+            },
+            {
+              "id": "github:mukicheung/symhost",
+              "title": "SymHost",
+              "publisher": "Mukicheung",
+              "url": "https://github.com/Mukicheung/SymHost",
+              "description": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
+              "eventAt": "2026-12-22T05:47:35Z",
+              "eventDay": "2026-12-22",
+              "stars": 209,
+              "identity": "github:mukicheung/symhost",
+              "change": "new"
+            },
+            {
+              "id": "github:zernio-dev/madison",
+              "title": "madison",
+              "publisher": "zernio-dev",
+              "url": "https://github.com/zernio-dev/madison",
+              "description": "Madison is an open source AI agent for your Google and Meta ads",
+              "eventAt": "2026-12-23T09:17:20Z",
+              "eventDay": "2026-12-23",
+              "stars": 184,
+              "identity": "github:zernio-dev/madison",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-26",
+          "observedAt": "2026-12-26T07:17:49.199Z",
+          "comparedOn": "2026-12-25",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-25T07%3A17%3A49.199Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:co.ivfcost/ivf-cost-data",
+              "project": "",
+              "title": "IVFcost.co: US IVF prices, 2027 coverage, cryo-shipping & financing",
+              "publisher": "co.ivfcost/ivf-cost-data",
+              "version": "1.2.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.ivfcost%2Fivf-cost-data/versions/1.2.0",
+              "description": "US IVF & egg-freezing prices, cryo-shipping couriers, 18 IVF lenders, 2027 mandates & benefits.",
+              "eventAt": "2026-12-26T07:16:52.472237Z",
+              "eventDay": "2026-12-26",
+              "identity": "mcp-registry:co.ivfcost/ivf-cost-data",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.lmggrouphq/desk",
+              "project": "",
+              "title": "LMG Desk",
+              "publisher": "com.lmggrouphq/desk",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.lmggrouphq%2Fdesk/versions/1.0.0",
+              "description": "2026 IRS mileage deduction, debt payoff dates, lost ZIP zeros, stencil layout, CTP/CFA quiz.",
+              "eventAt": "2026-12-26T07:16:37.732277Z",
+              "eventDay": "2026-12-26",
+              "identity": "mcp-registry:com.lmggrouphq/desk",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.jtrholidays/jtr-holidays",
+              "project": "github:jtr-holidays/jtr-holidays-mcp",
+              "title": "JTR Holidays",
+              "publisher": "com.jtrholidays/jtr-holidays",
+              "version": "1.2.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.jtrholidays%2Fjtr-holidays/versions/1.2.0",
+              "description": "Search activities, hotels, airport transfers and holiday packages, with prices and booking links.",
+              "eventAt": "2026-12-26T07:15:02.202298Z",
+              "eventDay": "2026-12-26",
+              "identity": "github:jtr-holidays/jtr-holidays-mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.shuut/shuut",
+              "project": "",
+              "title": "shuut",
+              "publisher": "ai.shuut/shuut",
+              "version": "1.3.40",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.shuut%2Fshuut/versions/1.3.40",
+              "description": "Image, video, voice, music and caption generation and editing with GPT Image, Seedance, Kling, Veo",
+              "eventAt": "2026-12-26T07:12:43.838698Z",
+              "eventDay": "2026-12-26",
+              "identity": "mcp-registry:ai.shuut/shuut",
+              "catalogId": "mcp-registry:ai.shuut/shuut",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ca.a-a-ron-engraved.tools/ai-connector",
+              "project": "github:agentam/a-a-ron-engraved-ai-connector",
+              "title": "A-A-RON ENGRAVED free tools",
+              "publisher": "ca.a-a-ron-engraved.tools/ai-connector",
+              "version": "1.63.9",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ca.a-a-ron-engraved.tools%2Fai-connector/versions/1.63.9",
+              "description": "Free laser, CNC and 3D-print design tools: boxes, signs, ornaments, coins and more, as design links.",
+              "eventAt": "2026-12-26T07:06:34.245603Z",
+              "eventDay": "2026-12-26",
+              "identity": "github:agentam/a-a-ron-engraved-ai-connector",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ae.brainy/brainy-48",
+              "project": "",
+              "title": "brainy-48",
+              "publisher": "ae.brainy/brainy-48",
+              "version": "0.4.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ae.brainy%2Fbrainy-48/versions/0.4.1",
+              "description": "Custom, model-agnostic AI automation. Free 48h diagnosis, receipts-to-Excel.",
+              "eventAt": "2026-12-26T07:05:16.256179Z",
+              "eventDay": "2026-12-26",
+              "identity": "mcp-registry:ae.brainy/brainy-48",
+              "catalogId": "mcp-registry:ae.brainy/brainy-48",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "sources": [
         {
@@ -1121,193 +1310,6 @@
               "eventDay": "2026-12-20",
               "identity": "mcp-registry:com.delynith.x402/evm-risk",
               "change": "continuing"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-19",
-          "observedAt": "2026-12-19T06:14:38.511Z",
-          "comparedOn": "2026-12-18",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-12&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:walidboulanouar/freefall",
-              "title": "freefall",
-              "publisher": "walidboulanouar",
-              "url": "https://github.com/walidboulanouar/freefall",
-              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-              "eventAt": "2026-12-15T00:03:35Z",
-              "eventDay": "2026-12-15",
-              "stars": 31355,
-              "identity": "github:walidboulanouar/freefall",
-              "change": "continuing",
-              "starChange": 4144
-            },
-            {
-              "id": "github:saadkamal/opensky",
-              "title": "opensky",
-              "publisher": "saadkamal",
-              "url": "https://github.com/saadkamal/opensky",
-              "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-              "eventAt": "2026-12-14T22:23:08Z",
-              "eventDay": "2026-12-15",
-              "stars": 5814,
-              "identity": "github:saadkamal/opensky",
-              "change": "continuing",
-              "starChange": 746
-            },
-            {
-              "id": "github:web-casa/divemakeup",
-              "title": "divemakeup",
-              "publisher": "web-casa",
-              "url": "https://github.com/web-casa/divemakeup",
-              "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-              "eventAt": "2026-12-17T04:27:51Z",
-              "eventDay": "2026-12-17",
-              "stars": 826,
-              "identity": "github:web-casa/divemakeup",
-              "change": "new"
-            },
-            {
-              "id": "github:huizhi-ai/ai-iam",
-              "title": "AI-IAM",
-              "publisher": "huizhi-ai",
-              "url": "https://github.com/huizhi-ai/AI-IAM",
-              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
-              "eventAt": "2026-12-16T08:59:17Z",
-              "eventDay": "2026-12-16",
-              "stars": 784,
-              "identity": "github:huizhi-ai/ai-iam",
-              "change": "continuing",
-              "starChange": 290
-            },
-            {
-              "id": "github:xuliang2024/lowb",
-              "title": "lowb",
-              "publisher": "xuliang2024",
-              "url": "https://github.com/xuliang2024/lowb",
-              "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
-              "eventAt": "2026-12-16T14:46:24Z",
-              "eventDay": "2026-12-16",
-              "stars": 579,
-              "identity": "github:xuliang2024/lowb",
-              "change": "new"
-            },
-            {
-              "id": "github:crispens/fanqiecli",
-              "title": "fanqiecli",
-              "publisher": "crispens",
-              "url": "https://github.com/crispens/fanqiecli",
-              "description": "🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader",
-              "eventAt": "2026-12-13T13:25:49Z",
-              "eventDay": "2026-12-13",
-              "stars": 482,
-              "identity": "github:crispens/fanqiecli",
-              "change": "continuing",
-              "starChange": 75
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-19",
-          "observedAt": "2026-12-19T06:14:38.511Z",
-          "comparedOn": "2026-12-18",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-18T06%3A14%3A38.511Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:com.1102tools/acquisition-gov-mcp",
-              "project": "github:1102tools-dev/federal-contracting-mcps",
-              "title": "Acquisition.gov",
-              "publisher": "com.1102tools/acquisition-gov-mcp",
-              "version": "1.0.23",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.1102tools%2Facquisition-gov-mcp/versions/1.0.23",
-              "description": "Acquisition.gov FAR Overhaul model parts, agency deviations, PDFs, and guidance. 5 tools.",
-              "eventAt": "2026-12-19T06:13:50.271942Z",
-              "eventDay": "2026-12-19",
-              "identity": "github:1102tools-dev/federal-contracting-mcps",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:co.boutiqo/europe-boutique-hotels",
-              "project": "github:founden-bot/boutiqo-europe-boutique-hotels-mcp",
-              "title": "Boutiqo European Boutique Hotels",
-              "publisher": "co.boutiqo/europe-boutique-hotels",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.boutiqo%2Feurope-boutique-hotels/versions/1.0.0",
-              "description": "Search 2,897 chain-free boutique hotels across 60 European cities, winter rates & live availability.",
-              "eventAt": "2026-12-19T06:13:33.674246Z",
-              "eventDay": "2026-12-19",
-              "identity": "github:founden-bot/boutiqo-europe-boutique-hotels-mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.apiaiapi/image",
-              "project": "",
-              "title": "apiaiapi",
-              "publisher": "com.apiaiapi/image",
-              "version": "1.3.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.apiaiapi%2Fimage/versions/1.3.0",
-              "description": "Generate and edit images with GPT Image 2, 2.5, 2.6. $0.02 each, any model. Failed calls refunded.",
-              "eventAt": "2026-12-19T06:12:50.641288Z",
-              "eventDay": "2026-12-19",
-              "identity": "mcp-registry:com.apiaiapi/image",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.delynith.x402/evm-risk",
-              "project": "",
-              "title": "Delynith x402 EVM Risk",
-              "publisher": "com.delynith.x402/evm-risk",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.delynith.x402%2Fevm-risk/versions/1.0.0",
-              "description": "Deterministic EVM & ERC-20 risk heuristics via x402 USDC. Not an audit or financial advice.",
-              "eventAt": "2026-12-19T06:11:57.777172Z",
-              "eventDay": "2026-12-19",
-              "identity": "mcp-registry:com.delynith.x402/evm-risk",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.baseedgelabs/store",
-              "project": "",
-              "title": "BaseEdge Labs Store",
-              "publisher": "ai.baseedgelabs/store",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.baseedgelabs%2Fstore/versions/0.1.0",
-              "description": "BaseEdge Labs products on sale: plans, prices, free trials, checkout links and policies.",
-              "eventAt": "2026-12-19T06:08:45.136095Z",
-              "eventDay": "2026-12-19",
-              "identity": "mcp-registry:ai.baseedgelabs/store",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.natureahead/natur-engine",
-              "project": "",
-              "title": "Natur-Engine (natureahead)",
-              "publisher": "com.natureahead/natur-engine",
-              "version": "0.1.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.natureahead%2Fnatur-engine/versions/0.1.1",
-              "description": "Reads nature so you can plan: checked weather, trails, ski snow and smart round tours for Europe.",
-              "eventAt": "2026-12-19T06:07:47.762469Z",
-              "eventDay": "2026-12-19",
-              "identity": "mcp-registry:com.natureahead/natur-engine",
-              "change": "new"
             }
           ]
         }
