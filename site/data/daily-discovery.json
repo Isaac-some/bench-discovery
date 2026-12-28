@@ -2,6 +2,192 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-28",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-28",
+          "observedAt": "2026-12-28T08:08:22.285Z",
+          "comparedOn": "2026-12-27",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-21&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:onlyterp/terppilot",
+              "title": "TerpPilot",
+              "publisher": "OnlyTerp",
+              "url": "https://github.com/OnlyTerp/TerpPilot",
+              "description": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
+              "eventAt": "2026-12-22T22:08:04Z",
+              "eventDay": "2026-12-23",
+              "stars": 673,
+              "identity": "github:onlyterp/terppilot",
+              "change": "continuing",
+              "starChange": 50
+            },
+            {
+              "id": "github:nyosegawa/muse-talk",
+              "title": "muse-talk",
+              "publisher": "nyosegawa",
+              "url": "https://github.com/nyosegawa/muse-talk",
+              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+              "eventAt": "2026-12-22T10:28:22Z",
+              "eventDay": "2026-12-22",
+              "stars": 448,
+              "identity": "github:nyosegawa/muse-talk",
+              "change": "continuing",
+              "starChange": 40
+            },
+            {
+              "id": "github:sherwinvishesh/bungee",
+              "title": "bungee",
+              "publisher": "sherwinvishesh",
+              "url": "https://github.com/sherwinvishesh/bungee",
+              "description": "The open-source desktop agent you can rewind. Say the job, watch it done in your apps, snap it back.",
+              "eventAt": "2026-12-23T04:07:08Z",
+              "eventDay": "2026-12-23",
+              "stars": 357,
+              "identity": "github:sherwinvishesh/bungee",
+              "change": "new"
+            },
+            {
+              "id": "github:alisharjeell/buadive",
+              "title": "BUADive",
+              "publisher": "AliSharjeell",
+              "url": "https://github.com/AliSharjeell/BUADive",
+              "description": "Ultra Fast Windows Computer Use Agent Built in RUST. Speak while it works. Change your mind mid task",
+              "eventAt": "2026-12-25T15:26:17Z",
+              "eventDay": "2026-12-25",
+              "stars": 338,
+              "identity": "github:alisharjeell/buadive",
+              "change": "new"
+            },
+            {
+              "id": "github:mukicheung/symhost",
+              "title": "SymHost",
+              "publisher": "Mukicheung",
+              "url": "https://github.com/Mukicheung/SymHost",
+              "description": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
+              "eventAt": "2026-12-22T05:47:35Z",
+              "eventDay": "2026-12-22",
+              "stars": 279,
+              "identity": "github:mukicheung/symhost",
+              "change": "continuing",
+              "starChange": 31
+            },
+            {
+              "id": "github:paipiange2/ai-minigame-publisher",
+              "title": "ai-minigame-publisher",
+              "publisher": "paipiange2",
+              "url": "https://github.com/paipiange2/ai-minigame-publisher",
+              "description": "One-click multi-platform AI mini-game publisher Agent Skill covering 13 platforms (Douyin, Bilibili Toy, TapTap, Xiaohongshu, YouTube Playables, Roblox, etc.)",
+              "eventAt": "2026-12-26T06:02:46Z",
+              "eventDay": "2026-12-26",
+              "stars": 256,
+              "identity": "github:paipiange2/ai-minigame-publisher",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-28",
+          "observedAt": "2026-12-28T08:08:22.285Z",
+          "comparedOn": "2026-12-27",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-27T08%3A08%3A22.285Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:com.eratelastcall/erate-invoice-deadlines",
+              "project": "",
+              "title": "E-rate Last Call",
+              "publisher": "com.eratelastcall/erate-invoice-deadlines",
+              "version": "0.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.eratelastcall%2Ferate-invoice-deadlines/versions/0.1.0",
+              "description": "Unpaid E-rate funding, last day to invoice and extension dates per entity, from USAC open data.",
+              "eventAt": "2026-12-28T08:06:53.906612Z",
+              "eventDay": "2026-12-28",
+              "identity": "mcp-registry:com.eratelastcall/erate-invoice-deadlines",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.reinstateonproof/irs-exemption-reinstatement",
+              "project": "",
+              "title": "Reinstate on Proof",
+              "publisher": "com.reinstateonproof/irs-exemption-reinstatement",
+              "version": "0.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.reinstateonproof%2Firs-exemption-reinstatement/versions/0.1.0",
+              "description": "IRS auto-revocation reinstatement path, window, form and fee for one EIN, from public IRS files.",
+              "eventAt": "2026-12-28T08:06:52.381121Z",
+              "eventDay": "2026-12-28",
+              "identity": "mcp-registry:com.reinstateonproof/irs-exemption-reinstatement",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.turleydesigns.nouvellessocietes/new-french-companies",
+              "project": "",
+              "title": "Nouvelles societes (France)",
+              "publisher": "com.turleydesigns.nouvellessocietes/new-french-companies",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.turleydesigns.nouvellessocietes%2Fnew-french-companies/versions/1.0.0",
+              "description": "Newly created French companies by NAF code and department, plus the NAF 2025 code lookup.",
+              "eventAt": "2026-12-28T08:06:50.977938Z",
+              "eventDay": "2026-12-28",
+              "identity": "mcp-registry:com.turleydesigns.nouvellessocietes/new-french-companies",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.turleydesigns.brokerkeep/ca-data-broker-status",
+              "project": "",
+              "title": "Broker Keep",
+              "publisher": "com.turleydesigns.brokerkeep/ca-data-broker-status",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.turleydesigns.brokerkeep%2Fca-data-broker-status/versions/1.0.0",
+              "description": "California data broker registration status and deadlines from public CalPrivacy records.",
+              "eventAt": "2026-12-28T08:06:49.694703Z",
+              "eventDay": "2026-12-28",
+              "identity": "mcp-registry:com.turleydesigns.brokerkeep/ca-data-broker-status",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.zetaloop/chase",
+              "project": "",
+              "title": "Chase AI",
+              "publisher": "ai.zetaloop/chase",
+              "version": "4.10.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.zetaloop%2Fchase/versions/4.10.2",
+              "description": "Find companies to sell to by the jobs they're hiring for, research them and reach decision makers",
+              "eventAt": "2026-12-28T08:04:45.854281Z",
+              "eventDay": "2026-12-28",
+              "identity": "mcp-registry:ai.zetaloop/chase",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.zhiyuanv/warmpass",
+              "project": "github:gifts1912/ai-chat-history-resume-session-handoff-claude-code-codex-cursor-warmpass",
+              "title": "AI Chat History & Session Handoff · WarmPass",
+              "publisher": "com.zhiyuanv/warmpass",
+              "version": "0.1.26",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.zhiyuanv%2Fwarmpass/versions/0.1.26",
+              "description": "AI chat history, session handoff & resume across Claude Code, Codex, Cursor. Local.",
+              "eventAt": "2026-12-28T08:04:32.805666Z",
+              "eventDay": "2026-12-28",
+              "identity": "github:gifts1912/ai-chat-history-resume-session-handoff-claude-code-codex-cursor-warmpass",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "sources": [
         {
@@ -1121,194 +1307,6 @@
               "eventAt": "2026-12-22T07:24:44.243214Z",
               "eventDay": "2026-12-22",
               "identity": "mcp-registry:com.charmedgiraffe/charmedgiraffe",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-21",
-          "observedAt": "2026-12-21T07:17:24.232Z",
-          "comparedOn": "2026-12-20",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-14&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:walidboulanouar/freefall",
-              "title": "freefall",
-              "publisher": "walidboulanouar",
-              "url": "https://github.com/walidboulanouar/freefall",
-              "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-              "eventAt": "2026-12-15T00:03:35Z",
-              "eventDay": "2026-12-15",
-              "stars": 36929,
-              "identity": "github:walidboulanouar/freefall",
-              "change": "continuing",
-              "starChange": 2544
-            },
-            {
-              "id": "github:saadkamal/opensky",
-              "title": "opensky",
-              "publisher": "saadkamal",
-              "url": "https://github.com/saadkamal/opensky",
-              "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-              "eventAt": "2026-12-14T22:23:08Z",
-              "eventDay": "2026-12-15",
-              "stars": 6751,
-              "identity": "github:saadkamal/opensky",
-              "change": "continuing",
-              "starChange": 463
-            },
-            {
-              "id": "github:web-casa/divemakeup",
-              "title": "divemakeup",
-              "publisher": "web-casa",
-              "url": "https://github.com/web-casa/divemakeup",
-              "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-              "eventAt": "2026-12-17T04:27:51Z",
-              "eventDay": "2026-12-17",
-              "stars": 1216,
-              "identity": "github:web-casa/divemakeup",
-              "change": "continuing",
-              "starChange": 130
-            },
-            {
-              "id": "github:huizhi-ai/ai-iam",
-              "title": "AI-IAM",
-              "publisher": "huizhi-ai",
-              "url": "https://github.com/huizhi-ai/AI-IAM",
-              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
-              "eventAt": "2026-12-16T08:59:17Z",
-              "eventDay": "2026-12-16",
-              "stars": 898,
-              "identity": "github:huizhi-ai/ai-iam",
-              "change": "continuing",
-              "starChange": 55
-            },
-            {
-              "id": "github:xuliang2024/lowb",
-              "title": "lowb",
-              "publisher": "xuliang2024",
-              "url": "https://github.com/xuliang2024/lowb",
-              "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
-              "eventAt": "2026-12-16T14:46:24Z",
-              "eventDay": "2026-12-16",
-              "stars": 874,
-              "identity": "github:xuliang2024/lowb",
-              "change": "continuing",
-              "starChange": 115
-            },
-            {
-              "id": "github:danielou1208/stardive",
-              "title": "stardive",
-              "publisher": "DanielOu1208",
-              "url": "https://github.com/DanielOu1208/stardive",
-              "description": "Voice-driven agent that operates an iPhone in real time, running on the phone.",
-              "eventAt": "2026-12-16T10:20:02Z",
-              "eventDay": "2026-12-16",
-              "stars": 586,
-              "identity": "github:danielou1208/stardive",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-21",
-          "observedAt": "2026-12-21T07:17:24.232Z",
-          "comparedOn": "2026-12-20",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-20T07%3A17%3A24.232Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:dev.mayleaf/equitymath",
-              "project": "github:mayleaf/equitymath",
-              "title": "equitymath",
-              "publisher": "dev.mayleaf/equitymath",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.mayleaf%2Fequitymath/versions/0.1.0",
-              "description": "Startup stock-option ISO/NSO/KR-venture AMT, 83(b) & 0x-10x exit tax simulator & PTE drafter.",
-              "eventAt": "2026-12-21T07:12:00.609392Z",
-              "eventDay": "2026-12-21",
-              "identity": "github:mayleaf/equitymath",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.strengthara/strengthara",
-              "project": "",
-              "title": "Strengthara",
-              "publisher": "com.strengthara/strengthara",
-              "version": "1.0.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.strengthara%2Fstrengthara/versions/1.0.1",
-              "description": "Review your strength training, explore workouts and prepare changes for approval in Strengthara.",
-              "eventAt": "2026-12-21T07:11:39.48456Z",
-              "eventDay": "2026-12-21",
-              "identity": "mcp-registry:com.strengthara/strengthara",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.silkbroad/x402-catalog",
-              "project": "github:silkbroad/connectors",
-              "title": "SilkBroad x402 catalog",
-              "publisher": "com.silkbroad/x402-catalog",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.silkbroad%2Fx402-catalog/versions/1.0.0",
-              "description": "Search ~60,000 pay-per-call x402 APIs (USDC on Base) resold on the SilkBroad network.",
-              "eventAt": "2026-12-21T07:09:31.398521Z",
-              "eventDay": "2026-12-21",
-              "identity": "github:silkbroad/connectors",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:dev.mayleaf/newslettercut",
-              "project": "github:mayleaf/newslettercut",
-              "title": "newslettercut",
-              "publisher": "dev.mayleaf/newslettercut",
-              "version": "0.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.mayleaf%2Fnewslettercut/versions/0.1.0",
-              "description": "Compare Substack 10% fee vs Beehiiv/Ghost/Kit/Naver profit, break-even subs & sponsor rate cards.",
-              "eventAt": "2026-12-21T07:09:05.522838Z",
-              "eventDay": "2026-12-21",
-              "identity": "github:mayleaf/newslettercut",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.midasloot/midasloot",
-              "project": "github:midasloot/midasloot-mcp",
-              "title": "MidasLoot — AI Money-Saving Butler & Live US Price Engine",
-              "publisher": "com.midasloot/midasloot",
-              "version": "3.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.midasloot%2Fmidasloot/versions/3.1.0",
-              "description": "Free AI money-saving butler: live US prices, zero ads & Consumer Covenant (lowest-cost first).",
-              "eventAt": "2026-12-21T07:06:43.835646Z",
-              "eventDay": "2026-12-21",
-              "identity": "github:midasloot/midasloot-mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.looptake/looptake",
-              "project": "",
-              "title": "Looptake",
-              "publisher": "com.looptake/looptake",
-              "version": "0.1.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.looptake%2Flooptake/versions/0.1.1",
-              "description": "Script, cast, generate, edit and post videos with more than one shot through ViceVox.",
-              "eventAt": "2026-12-21T07:04:02.738082Z",
-              "eventDay": "2026-12-21",
-              "identity": "mcp-registry:com.looptake/looptake",
               "change": "new"
             }
           ]
