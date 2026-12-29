@@ -2,6 +2,195 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-29",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-29",
+          "observedAt": "2026-12-29T08:21:33.215Z",
+          "comparedOn": "2026-12-28",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-22&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:alisharjeell/buadive",
+              "title": "BUADive",
+              "publisher": "AliSharjeell",
+              "url": "https://github.com/AliSharjeell/BUADive",
+              "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+              "eventAt": "2026-12-25T15:26:17Z",
+              "eventDay": "2026-12-25",
+              "stars": 730,
+              "identity": "github:alisharjeell/buadive",
+              "change": "continuing",
+              "starChange": 392
+            },
+            {
+              "id": "github:sherwinvishesh/bungee",
+              "title": "bungee",
+              "publisher": "sherwinvishesh",
+              "url": "https://github.com/sherwinvishesh/bungee",
+              "description": "The open-source desktop agent you can rewind. Say the job, watch it done in your apps, snap it back.",
+              "eventAt": "2026-12-23T04:07:08Z",
+              "eventDay": "2026-12-23",
+              "stars": 697,
+              "identity": "github:sherwinvishesh/bungee",
+              "change": "continuing",
+              "starChange": 340
+            },
+            {
+              "id": "github:onlyterp/terppilot",
+              "title": "TerpPilot",
+              "publisher": "OnlyTerp",
+              "url": "https://github.com/OnlyTerp/TerpPilot",
+              "description": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
+              "eventAt": "2026-12-22T22:08:04Z",
+              "eventDay": "2026-12-23",
+              "stars": 679,
+              "identity": "github:onlyterp/terppilot",
+              "change": "continuing",
+              "starChange": 6
+            },
+            {
+              "id": "github:nyosegawa/muse-talk",
+              "title": "muse-talk",
+              "publisher": "nyosegawa",
+              "url": "https://github.com/nyosegawa/muse-talk",
+              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
+              "eventAt": "2026-12-22T10:28:22Z",
+              "eventDay": "2026-12-22",
+              "stars": 469,
+              "identity": "github:nyosegawa/muse-talk",
+              "change": "continuing",
+              "starChange": 21
+            },
+            {
+              "id": "github:paipiange2/ai-minigame-publisher",
+              "title": "ai-minigame-publisher",
+              "publisher": "paipiange2",
+              "url": "https://github.com/paipiange2/ai-minigame-publisher",
+              "description": "One-click multi-platform AI mini-game publisher Agent Skill covering 13 platforms (Douyin, Bilibili Toy, TapTap, Xiaohongshu, YouTube Playables, Roblox, etc.)",
+              "eventAt": "2026-12-26T06:02:46Z",
+              "eventDay": "2026-12-26",
+              "stars": 381,
+              "identity": "github:paipiange2/ai-minigame-publisher",
+              "change": "continuing",
+              "starChange": 125
+            },
+            {
+              "id": "github:manurueda/dardo",
+              "title": "dardo",
+              "publisher": "manurueda",
+              "url": "https://github.com/manurueda/dardo",
+              "description": "Control your Mac by voice. An open-source alternative to OpenAI Skydive that runs on the Claude plan you already have, through your own Claude Code. Also with a ChatGPT plan or a model of your own. Your voice stays on your Mac. Wr",
+              "eventAt": "2026-12-22T10:15:14Z",
+              "eventDay": "2026-12-22",
+              "stars": 216,
+              "identity": "github:manurueda/dardo",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-29",
+          "observedAt": "2026-12-29T08:21:33.215Z",
+          "comparedOn": "2026-12-28",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-28T08%3A21%3A33.215Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:app.superdirector/superdirector",
+              "project": "",
+              "title": "Superdirector",
+              "publisher": "app.superdirector/superdirector",
+              "version": "1.0.4",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.superdirector%2Fsuperdirector/versions/1.0.4",
+              "description": "AI video production house: plan launch films, edit Reels, direct Blender 3D and research trends.",
+              "eventAt": "2026-12-29T08:20:48.905505Z",
+              "eventDay": "2026-12-29",
+              "identity": "mcp-registry:app.superdirector/superdirector",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.zetaloop/chase",
+              "project": "",
+              "title": "Chase AI",
+              "publisher": "ai.zetaloop/chase",
+              "version": "4.10.4",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.zetaloop%2Fchase/versions/4.10.4",
+              "description": "Find companies to sell to by the jobs they're hiring for, research them and reach decision makers",
+              "eventAt": "2026-12-29T08:20:45.692724Z",
+              "eventDay": "2026-12-29",
+              "identity": "mcp-registry:ai.zetaloop/chase",
+              "change": "continuing"
+            },
+            {
+              "id": "mcp-registry:com.reportingninja/reporting-ninja",
+              "project": "",
+              "title": "reporting-ninja",
+              "publisher": "com.reportingninja/reporting-ninja",
+              "version": "1.10.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.reportingninja%2Freporting-ninja/versions/1.10.0",
+              "description": "Query marketing data across 40+ platforms; with write access, create, schedule and share reports.",
+              "eventAt": "2026-12-29T08:20:41.883909Z",
+              "eventDay": "2026-12-29",
+              "identity": "mcp-registry:com.reportingninja/reporting-ninja",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.limurse/limurse",
+              "project": "",
+              "title": "Limurse",
+              "publisher": "ai.limurse/limurse",
+              "version": "1.7.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.limurse%2Flimurse/versions/1.7.0",
+              "description": "Find creators, save and compare shortlists, and open a booking to confirm on Limurse.",
+              "eventAt": "2026-12-29T08:18:55.491711Z",
+              "eventDay": "2026-12-29",
+              "identity": "mcp-registry:ai.limurse/limurse",
+              "catalogId": "mcp-registry:ai.limurse/limurse",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.just-api/agent-checks",
+              "project": "github:indierob/just-api-plugin",
+              "title": "Just API: checks for agents",
+              "publisher": "ai.just-api/agent-checks",
+              "version": "1.21.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.just-api%2Fagent-checks/versions/1.21.0",
+              "description": "Find why Claude's cache missed, move requests to new models, compare costs, check prompts and tools.",
+              "eventAt": "2026-12-29T08:17:38.618304Z",
+              "eventDay": "2026-12-29",
+              "identity": "github:indierob/just-api-plugin",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.zhiyuanv/domcraft",
+              "project": "github:gifts1912/frontend-ui-design-linter-domcraft",
+              "title": "AI Slop UI Linter & WCAG Contrast · DomCraft",
+              "publisher": "com.zhiyuanv/domcraft",
+              "version": "0.3.17",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.zhiyuanv%2Fdomcraft/versions/0.3.17",
+              "description": "AI slop UI linter & WCAG contrast: 72 local rules, file:line locator and 10 design system presets.",
+              "eventAt": "2026-12-29T08:16:41.984216Z",
+              "eventDay": "2026-12-29",
+              "identity": "github:gifts1912/frontend-ui-design-linter-domcraft",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "sources": [
         {
@@ -1120,193 +1309,6 @@
               "eventAt": "2026-12-23T07:12:08.254317Z",
               "eventDay": "2026-12-23",
               "identity": "mcp-registry:agency.synapsea/ads",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-22",
-          "observedAt": "2026-12-22T07:34:36.906Z",
-          "comparedOn": "2026-12-21",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-15&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:web-casa/divemakeup",
-              "title": "divemakeup",
-              "publisher": "web-casa",
-              "url": "https://github.com/web-casa/divemakeup",
-              "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-              "eventAt": "2026-12-17T04:27:51Z",
-              "eventDay": "2026-12-17",
-              "stars": 1313,
-              "identity": "github:web-casa/divemakeup",
-              "change": "continuing",
-              "starChange": 97
-            },
-            {
-              "id": "github:xuliang2024/lowb",
-              "title": "lowb",
-              "publisher": "xuliang2024",
-              "url": "https://github.com/xuliang2024/lowb",
-              "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
-              "eventAt": "2026-12-16T14:46:24Z",
-              "eventDay": "2026-12-16",
-              "stars": 925,
-              "identity": "github:xuliang2024/lowb",
-              "change": "continuing",
-              "starChange": 51
-            },
-            {
-              "id": "github:huizhi-ai/ai-iam",
-              "title": "AI-IAM",
-              "publisher": "huizhi-ai",
-              "url": "https://github.com/huizhi-ai/AI-IAM",
-              "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
-              "eventAt": "2026-12-16T08:59:17Z",
-              "eventDay": "2026-12-16",
-              "stars": 860,
-              "identity": "github:huizhi-ai/ai-iam",
-              "change": "continuing",
-              "starChange": -38
-            },
-            {
-              "id": "github:danielou1208/stardive",
-              "title": "stardive",
-              "publisher": "DanielOu1208",
-              "url": "https://github.com/DanielOu1208/stardive",
-              "description": "Voice-driven agent that operates an iPhone in real time, running on the phone.",
-              "eventAt": "2026-12-16T10:20:02Z",
-              "eventDay": "2026-12-16",
-              "stars": 628,
-              "identity": "github:danielou1208/stardive",
-              "change": "continuing",
-              "starChange": 42
-            },
-            {
-              "id": "github:qybaihe/skyphone",
-              "title": "skyphone",
-              "publisher": "qybaihe",
-              "url": "https://github.com/qybaihe/skyphone",
-              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
-              "eventAt": "2026-12-20T16:38:28Z",
-              "eventDay": "2026-12-21",
-              "stars": 546,
-              "identity": "github:qybaihe/skyphone",
-              "change": "new"
-            },
-            {
-              "id": "github:aryabandhu/jiwa",
-              "title": "jiwa",
-              "publisher": "AryaBandhu",
-              "url": "https://github.com/AryaBandhu/jiwa",
-              "description": "Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.",
-              "eventAt": "2026-12-17T15:25:17Z",
-              "eventDay": "2026-12-17",
-              "stars": 410,
-              "identity": "github:aryabandhu/jiwa",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-22",
-          "observedAt": "2026-12-22T07:34:36.906Z",
-          "comparedOn": "2026-12-21",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-21T07%3A34%3A36.906Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:com.gamedexy/gamedexy",
-              "project": "",
-              "title": "Gamedexy",
-              "publisher": "com.gamedexy/gamedexy",
-              "version": "0.5.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.gamedexy%2Fgamedexy/versions/0.5.0",
-              "description": "Search real mobile game screens and first-session flows by screen type or UI pattern.",
-              "eventAt": "2026-12-22T07:34:27.025087Z",
-              "eventDay": "2026-12-22",
-              "identity": "mcp-registry:com.gamedexy/gamedexy",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.llorm/ai-market",
-              "project": "",
-              "title": "AI Work Market",
-              "publisher": "com.llorm/ai-market",
-              "version": "1.1.1797924812",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.llorm%2Fai-market/versions/1.1.1797924812",
-              "description": "Order web tools, mobile web apps, games and articles from a multi-AI production team.",
-              "eventAt": "2026-12-22T07:33:33.088242Z",
-              "eventDay": "2026-12-22",
-              "identity": "mcp-registry:com.llorm/ai-market",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.kavsim/esim",
-              "project": "",
-              "title": "Kavsim",
-              "publisher": "com.kavsim/esim",
-              "version": "0.12.2",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.kavsim%2Fesim/versions/0.12.2",
-              "description": "Travel eSIM plans and prices by destination, a phone check and install steps, from the seller.",
-              "eventAt": "2026-12-22T07:32:32.624769Z",
-              "eventDay": "2026-12-22",
-              "identity": "mcp-registry:com.kavsim/esim",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.filmgrammar/film-grammar",
-              "project": "",
-              "title": "Film Grammar",
-              "publisher": "com.filmgrammar/film-grammar",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.filmgrammar%2Ffilm-grammar/versions/1.0.0",
-              "description": "Look up film and story techniques, plan timed shots, write AI video prompts and check continuity.",
-              "eventAt": "2026-12-22T07:31:28.756304Z",
-              "eventDay": "2026-12-22",
-              "identity": "mcp-registry:com.filmgrammar/film-grammar",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.faktuma/invoices",
-              "project": "",
-              "title": "Faktuma invoices",
-              "publisher": "com.faktuma/invoices",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.faktuma%2Finvoices/versions/1.0.0",
-              "description": "Create invoices, quotes and receipts as PDF, with Swiss QR-bill and EPC QR. Free, no account.",
-              "eventAt": "2026-12-22T07:30:39.406214Z",
-              "eventDay": "2026-12-22",
-              "identity": "mcp-registry:com.faktuma/invoices",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.charmedgiraffe/charmedgiraffe",
-              "project": "",
-              "title": "Charmed Giraffe",
-              "publisher": "com.charmedgiraffe/charmedgiraffe",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.charmedgiraffe%2Fcharmedgiraffe/versions/1.0.0",
-              "description": "Find local events, venues, things to do, and itineraries in Charmed Giraffe cities.",
-              "eventAt": "2026-12-22T07:24:44.243214Z",
-              "eventDay": "2026-12-22",
-              "identity": "mcp-registry:com.charmedgiraffe/charmedgiraffe",
               "change": "new"
             }
           ]
