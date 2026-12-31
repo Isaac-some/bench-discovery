@@ -2,6 +2,194 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-31",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2026-12-31",
+          "observedAt": "2026-12-31T07:57:51.806Z",
+          "comparedOn": "2026-12-30",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-24&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:alisharjeell/buadive",
+              "title": "BUADive",
+              "publisher": "AliSharjeell",
+              "url": "https://github.com/AliSharjeell/BUADive",
+              "description": "Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+              "eventAt": "2026-12-25T15:26:17Z",
+              "eventDay": "2026-12-25",
+              "stars": 1346,
+              "identity": "github:alisharjeell/buadive",
+              "change": "continuing",
+              "starChange": 250
+            },
+            {
+              "id": "github:paipiange2/easygame",
+              "title": "easygame",
+              "publisher": "paipiange2",
+              "url": "https://github.com/paipiange2/easygame",
+              "description": "拍片哥EasyGame（原 ai-minigame-publisher）— AI 小游戏多平台一键发布与小白可视化工作台（400+ OpenGame 模板、扫码/填 Key 登录、可选 AI 二创、17 平台一键上架）| Visual studio & one-click publisher for 17 platforms",
+              "eventAt": "2026-12-26T06:02:46Z",
+              "eventDay": "2026-12-26",
+              "stars": 545,
+              "identity": "github:paipiange2/easygame",
+              "change": "continuing",
+              "starChange": 50
+            },
+            {
+              "id": "github:lusor-ai/phone-cli",
+              "title": "phone-cli",
+              "publisher": "lusor-ai",
+              "url": "https://github.com/lusor-ai/phone-cli",
+              "description": "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.",
+              "eventAt": "2026-12-25T19:42:26Z",
+              "eventDay": "2026-12-26",
+              "stars": 393,
+              "identity": "github:lusor-ai/phone-cli",
+              "change": "continuing",
+              "starChange": 172
+            },
+            {
+              "id": "github:lusor-ai/blood-phone",
+              "title": "blood-phone",
+              "publisher": "lusor-ai",
+              "url": "https://github.com/lusor-ai/blood-phone",
+              "description": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.",
+              "eventAt": "2026-12-26T14:32:09Z",
+              "eventDay": "2026-12-26",
+              "stars": 302,
+              "identity": "github:lusor-ai/blood-phone",
+              "change": "continuing",
+              "starChange": 110
+            },
+            {
+              "id": "github:keven-crick/hardwire",
+              "title": "hardwire",
+              "publisher": "Keven-Crick",
+              "url": "https://github.com/Keven-Crick/hardwire",
+              "description": "Local AI agent workbench for ESP32, Arduino, Raspberry Pi Pico, and STM32. Plans 3D wiring from the parts you own, writes & flashes firmware, tests on virtual or real boards, and generates printable cases.",
+              "eventAt": "2026-12-29T05:40:04Z",
+              "eventDay": "2026-12-29",
+              "stars": 273,
+              "identity": "github:keven-crick/hardwire",
+              "change": "continuing",
+              "starChange": 94
+            },
+            {
+              "id": "github:mxingxxx/aftereffects-tutorial-skills",
+              "title": "aftereffects-tutorial-skills",
+              "publisher": "MXINGXXX",
+              "url": "https://github.com/MXINGXXX/aftereffects-tutorial-skills",
+              "description": "AE九转还魂丹skills｜从老胡（AE胡老师，已获原作者授权）的教程中提炼面向 AI Agent 的丹药，后续将加入更多创作者。教 AI 操作 After Effects 插件、制作与核验动效。v0.7.0：151 份 Skills · 1,219 张图 · 79 个 JSX · 147 个 GLB，支持原生动效、Particular、Form 和 E3D / Blender 双路线。",
+              "eventAt": "2026-12-24T09:32:11Z",
+              "eventDay": "2026-12-24",
+              "stars": 170,
+              "identity": "github:mxingxxx/aftereffects-tutorial-skills",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2026-12-31",
+          "observedAt": "2026-12-31T07:57:51.806Z",
+          "comparedOn": "2026-12-30",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-30T07%3A57%3A51.806Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:app.railway.up.scopefind-pilot/scopefind",
+              "project": "",
+              "title": "scopefind",
+              "publisher": "app.railway.up.scopefind-pilot/scopefind",
+              "version": "0.10.211",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/0.10.211",
+              "description": "Compare US home contractors and 3D studios by location, scope, published price and duration.",
+              "eventAt": "2026-12-31T07:57:41.100718Z",
+              "eventDay": "2026-12-31",
+              "identity": "mcp-registry:app.railway.up.scopefind-pilot/scopefind",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.yoriai-ai/yoriai",
+              "project": "",
+              "title": "YORIAI effective voters",
+              "publisher": "com.yoriai-ai/yoriai",
+              "version": "0.26.10",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.yoriai-ai%2Fyoriai/versions/0.26.10",
+              "description": "Effective voters and people-equivalents for AI judge panels, with signed records and receipts.",
+              "eventAt": "2026-12-31T07:56:07.576729Z",
+              "eventDay": "2026-12-31",
+              "identity": "mcp-registry:com.yoriai-ai/yoriai",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.duobaoyu/mcp",
+              "project": "github:duobaoyuai/amazon-seller-mcp",
+              "title": "Turbot AI (by Duobaoyu)",
+              "publisher": "ai.duobaoyu/mcp",
+              "version": "1.0.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.duobaoyu%2Fmcp/versions/1.0.1",
+              "description": "Amazon seller AI ops: store data, listings, FBA restock and ads via SP-API and Ads API.",
+              "eventAt": "2026-12-31T07:52:47.307913Z",
+              "eventDay": "2026-12-31",
+              "identity": "github:duobaoyuai/amazon-seller-mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.asktotap/asktotap",
+              "project": "",
+              "title": "AskToTap",
+              "publisher": "com.asktotap/asktotap",
+              "version": "0.3.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.asktotap%2Fasktotap/versions/0.3.0",
+              "description": "Let your AI use a live web browser while you watch and approve from your phone.",
+              "eventAt": "2026-12-31T07:47:43.439081Z",
+              "eventDay": "2026-12-31",
+              "identity": "mcp-registry:com.asktotap/asktotap",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.rivalkeeper/rivalkeeper",
+              "project": "",
+              "title": "Rivalkeeper",
+              "publisher": "com.rivalkeeper/rivalkeeper",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.rivalkeeper%2Frivalkeeper/versions/1.0.0",
+              "description": "App Store Optimization (ASO) with your AI agent: app ranks, keywords, rivals, ads and charts.",
+              "eventAt": "2026-12-31T07:47:05.768469Z",
+              "eventDay": "2026-12-31",
+              "identity": "mcp-registry:com.rivalkeeper/rivalkeeper",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.atlaspad/atlaspad",
+              "project": "",
+              "title": "AtlasPad",
+              "publisher": "ai.atlaspad/atlaspad",
+              "version": "0.2.25",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.atlaspad%2Fatlaspad/versions/0.2.25",
+              "description": "Shared visual workspace for your AI: persistent boards, diagrams, tables, and anchored decisions.",
+              "eventAt": "2026-12-31T07:46:48.259Z",
+              "eventDay": "2026-12-31",
+              "identity": "mcp-registry:ai.atlaspad/atlaspad",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "sources": [
         {
@@ -1119,192 +1307,6 @@
               "eventAt": "2026-12-25T07:30:38.519683Z",
               "eventDay": "2026-12-25",
               "identity": "mcp-registry:com.displuno/shop",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-24",
-          "observedAt": "2026-12-24T07:27:34.997Z",
-          "comparedOn": "2026-12-23",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-17&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:qybaihe/skyphone",
-              "title": "skyphone",
-              "publisher": "qybaihe",
-              "url": "https://github.com/qybaihe/skyphone",
-              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
-              "eventAt": "2026-12-20T16:38:28Z",
-              "eventDay": "2026-12-21",
-              "stars": 1017,
-              "identity": "github:qybaihe/skyphone",
-              "change": "continuing",
-              "starChange": 148
-            },
-            {
-              "id": "github:yyexee/dsh-go",
-              "title": "dsh-go",
-              "publisher": "yyexee",
-              "url": "https://github.com/yyexee/dsh-go",
-              "description": "dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.",
-              "eventAt": "2026-12-18T20:07:02Z",
-              "eventDay": "2026-12-19",
-              "stars": 486,
-              "identity": "github:yyexee/dsh-go",
-              "change": "continuing",
-              "starChange": 21
-            },
-            {
-              "id": "github:aryabandhu/jiwa",
-              "title": "jiwa",
-              "publisher": "AryaBandhu",
-              "url": "https://github.com/AryaBandhu/jiwa",
-              "description": "Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.",
-              "eventAt": "2026-12-17T15:25:17Z",
-              "eventDay": "2026-12-17",
-              "stars": 465,
-              "identity": "github:aryabandhu/jiwa",
-              "change": "new"
-            },
-            {
-              "id": "github:biomklfasery/decepticon",
-              "title": "decepticon",
-              "publisher": "biomklfasery",
-              "url": "https://github.com/biomklfasery/decepticon",
-              "description": "decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph — planning, recon, verification and a reviewable evidence chain.",
-              "eventAt": "2026-12-18T20:07:57Z",
-              "eventDay": "2026-12-19",
-              "stars": 398,
-              "identity": "github:biomklfasery/decepticon",
-              "change": "new"
-            },
-            {
-              "id": "github:ftooling/fcode",
-              "title": "fcode",
-              "publisher": "ftooling",
-              "url": "https://github.com/ftooling/fcode",
-              "description": "Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm",
-              "eventAt": "2026-12-17T20:32:54Z",
-              "eventDay": "2026-12-18",
-              "stars": 354,
-              "identity": "github:ftooling/fcode",
-              "change": "new"
-            },
-            {
-              "id": "github:nyosegawa/muse-talk",
-              "title": "muse-talk",
-              "publisher": "nyosegawa",
-              "url": "https://github.com/nyosegawa/muse-talk",
-              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
-              "eventAt": "2026-12-22T10:28:22Z",
-              "eventDay": "2026-12-22",
-              "stars": 251,
-              "identity": "github:nyosegawa/muse-talk",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-24",
-          "observedAt": "2026-12-24T07:27:34.997Z",
-          "comparedOn": "2026-12-23",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-23T07%3A27%3A34.997Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:com.bitty-coinware.tools/bitty-tools",
-              "project": "",
-              "title": "Bitty Tools Print & Graphics Suite",
-              "publisher": "com.bitty-coinware.tools/bitty-tools",
-              "version": "1.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.bitty-coinware.tools%2Fbitty-tools/versions/1.1.0",
-              "description": "Print & graphics suite: 600-DPI Vectorizer, POD check, AI-to-Print, upscaler, embroidery & mockups.",
-              "eventAt": "2026-12-24T07:26:52.431521Z",
-              "eventDay": "2026-12-24",
-              "identity": "mcp-registry:com.bitty-coinware.tools/bitty-tools",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.finchroam/gurus4n-tariff-tools",
-              "project": "",
-              "title": "gurus4n Tariff Tools",
-              "publisher": "com.finchroam/gurus4n-tariff-tools",
-              "version": "0.2.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.finchroam%2Fgurus4n-tariff-tools/versions/0.2.0",
-              "description": "US tariff deadlines, landed-cost math, and supplier price-increase checks against BLS PPI data.",
-              "eventAt": "2026-12-24T07:26:08.270345Z",
-              "eventDay": "2026-12-24",
-              "identity": "mcp-registry:com.finchroam/gurus4n-tariff-tools",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.spotthecoin/site",
-              "project": "",
-              "title": "Spot the Coin",
-              "publisher": "com.spotthecoin/site",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.spotthecoin%2Fsite/versions/1.0.0",
-              "description": "What US and world coins are worth, with sources, plus a directory of coin dealers by place.",
-              "eventAt": "2026-12-24T07:25:03.972885Z",
-              "eventDay": "2026-12-24",
-              "identity": "mcp-registry:com.spotthecoin/site",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.egbe/egbe",
-              "project": "github:egbe-ai/egbe-plugins",
-              "title": "Egbe",
-              "publisher": "ai.egbe/egbe",
-              "version": "1.0.3",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.egbe%2Fegbe/versions/1.0.3",
-              "description": "Find customers and run your business: research, ads, outreach, analytics, hosting and payments.",
-              "eventAt": "2026-12-24T07:24:38.315083Z",
-              "eventDay": "2026-12-24",
-              "identity": "mcp-registry:ai.egbe/egbe",
-              "catalogId": "mcp-registry:ai.egbe/egbe",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.recapmytrips/travel-map-film",
-              "project": "",
-              "title": "RecapMyTrips: travel map films",
-              "publisher": "com.recapmytrips/travel-map-film",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.recapmytrips%2Ftravel-map-film/versions/1.0.0",
-              "description": "Turns a list of trips into an animated travel map video, opened by a link. Free, no account.",
-              "eventAt": "2026-12-24T07:22:58.427139Z",
-              "eventDay": "2026-12-24",
-              "identity": "mcp-registry:com.recapmytrips/travel-map-film",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.traceryapi/tracery",
-              "project": "",
-              "title": "Tracery",
-              "publisher": "com.traceryapi/tracery",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.traceryapi%2Ftracery/versions/1.0.0",
-              "description": "Read PDFs, extract fields with checked source quotes, and answer from documents with citations.",
-              "eventAt": "2026-12-24T07:20:53.112938Z",
-              "eventDay": "2026-12-24",
-              "identity": "mcp-registry:com.traceryapi/tracery",
               "change": "new"
             }
           ]
