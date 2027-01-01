@@ -2,6 +2,194 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2027-01-01",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2027-01-01",
+          "observedAt": "2027-01-01T08:22:23.876Z",
+          "comparedOn": "2026-12-31",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-25&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:alisharjeell/buadive",
+              "title": "BUADive",
+              "publisher": "AliSharjeell",
+              "url": "https://github.com/AliSharjeell/BUADive",
+              "description": "an Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+              "eventAt": "2026-12-25T15:26:17Z",
+              "eventDay": "2026-12-25",
+              "stars": 1495,
+              "identity": "github:alisharjeell/buadive",
+              "change": "continuing",
+              "starChange": 149
+            },
+            {
+              "id": "github:paipiange2/easygame",
+              "title": "easygame",
+              "publisher": "paipiange2",
+              "url": "https://github.com/paipiange2/easygame",
+              "description": "拍片哥EasyGame（原 ai-minigame-publisher）— AI 小游戏多平台一键发布与小白可视化工作台（400+ OpenGame 模板、扫码/填 Key 登录、可选 AI 二创、17 平台一键上架）| Visual studio & one-click publisher for 17 platforms",
+              "eventAt": "2026-12-26T06:02:46Z",
+              "eventDay": "2026-12-26",
+              "stars": 586,
+              "identity": "github:paipiange2/easygame",
+              "change": "continuing",
+              "starChange": 41
+            },
+            {
+              "id": "github:lusor-ai/phone-cli",
+              "title": "phone-cli",
+              "publisher": "lusor-ai",
+              "url": "https://github.com/lusor-ai/phone-cli",
+              "description": "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.",
+              "eventAt": "2026-12-25T19:42:26Z",
+              "eventDay": "2026-12-26",
+              "stars": 565,
+              "identity": "github:lusor-ai/phone-cli",
+              "change": "continuing",
+              "starChange": 172
+            },
+            {
+              "id": "github:lusor-ai/blood-phone",
+              "title": "blood-phone",
+              "publisher": "lusor-ai",
+              "url": "https://github.com/lusor-ai/blood-phone",
+              "description": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.",
+              "eventAt": "2026-12-26T14:32:09Z",
+              "eventDay": "2026-12-26",
+              "stars": 437,
+              "identity": "github:lusor-ai/blood-phone",
+              "change": "continuing",
+              "starChange": 135
+            },
+            {
+              "id": "github:kingao294/voicedive",
+              "title": "voicedive",
+              "publisher": "KinGao294",
+              "url": "https://github.com/KinGao294/voicedive",
+              "description": "🎙️ 开源版 OpenAI SkyDive（~2MB 纯 Swift）：动口不动手控 Mac，支持语音驱动所有 AI Agent 与微信、飞书等诸多软件！免 ChatGPT Pro 每小时几毛钱，本机零 Token 语音回话 + 蓝光圈 UI + 搭载记忆模块系统。Open-source SkyDive for macOS (~2MB Swift): voice-control your Mac, all AI agents, WeChat & Feis",
+              "eventAt": "2026-12-31T04:28:19Z",
+              "eventDay": "2026-12-31",
+              "stars": 354,
+              "identity": "github:kingao294/voicedive",
+              "change": "new"
+            },
+            {
+              "id": "github:keven-crick/hardwire",
+              "title": "hardwire",
+              "publisher": "Keven-Crick",
+              "url": "https://github.com/Keven-Crick/hardwire",
+              "description": "Local AI agent workbench for ESP32, Arduino, Raspberry Pi Pico, and STM32. Plans 3D wiring from the parts you own, writes & flashes firmware, tests on virtual or real boards, and generates printable cases.",
+              "eventAt": "2026-12-29T05:40:04Z",
+              "eventDay": "2026-12-29",
+              "stars": 290,
+              "identity": "github:keven-crick/hardwire",
+              "change": "continuing",
+              "starChange": 17
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2027-01-01",
+          "observedAt": "2027-01-01T08:22:23.876Z",
+          "comparedOn": "2026-12-31",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-31T08%3A22%3A23.876Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:io.github.aleph-lab-s/apc-mcp-guard",
+              "project": "github:aleph-lab-s/apc-open-core",
+              "title": "Aleph APC MCP Guard",
+              "publisher": "io.github.Aleph-Lab-s/apc-mcp-guard",
+              "version": "0.4.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Aleph-Lab-s%2Fapc-mcp-guard/versions/0.4.0",
+              "description": "Local MCP guard verifying Ed25519 permits bound to exact actions, resources, and parameters.",
+              "eventAt": "2027-01-01T08:21:39.135683Z",
+              "eventDay": "2027-01-01",
+              "identity": "github:aleph-lab-s/apc-open-core",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.inmevolt/battery",
+              "project": "",
+              "title": "INMEVOLT Battery Finder",
+              "publisher": "com.inmevolt/battery",
+              "version": "1.2.2",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.inmevolt%2Fbattery/versions/1.2.2",
+              "description": "Find and check batteries by device, plan a whole fleet, get US prices and prepare a quote.",
+              "eventAt": "2027-01-01T08:21:29.875325Z",
+              "eventDay": "2027-01-01",
+              "identity": "mcp-registry:com.inmevolt/battery",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:dev.workers.aiutino-sfida.swaprail/swaprail",
+              "project": "github:idioma/swaprail",
+              "title": "SwapRail",
+              "publisher": "dev.workers.aiutino-sfida.swaprail/swaprail",
+              "version": "0.6.6",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.aiutino-sfida.swaprail%2Fswaprail/versions/0.6.6",
+              "description": "Non-custodial EVM swaps & x402 v2 DeFi API on 10 chains with live TxGuard safety. No API key.",
+              "eventAt": "2027-01-01T08:19:43.904911Z",
+              "eventDay": "2027-01-01",
+              "identity": "github:idioma/swaprail",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:dev.workers.aiutino-sfida.txguard/txguard",
+              "project": "github:idioma/txguard",
+              "title": "TxGuard",
+              "publisher": "dev.workers.aiutino-sfida.txguard/txguard",
+              "version": "2.52.7",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.aiutino-sfida.txguard%2Ftxguard/versions/2.52.7",
+              "description": "Pre-sign tx firewall & token honeypot check for AI agents (12 EVM + Solana); ALLOW/WARN/BLOCK, x402.",
+              "eventAt": "2027-01-01T08:19:40.454547Z",
+              "eventDay": "2027-01-01",
+              "identity": "github:idioma/txguard",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.wcagdoc/wcagdoc",
+              "project": "github:wcagdoc/wcagdoc-mcp",
+              "title": "WCAGDoc Studio MCP Server",
+              "publisher": "com.wcagdoc/wcagdoc",
+              "version": "5.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.wcagdoc%2Fwcagdoc/versions/5.0.0",
+              "description": "Verified PDF/UA-1, WCAG 2.2 AA, ADA & BFSG PDF remediation & Free X-Ray with volatile-RAM ZDR.",
+              "eventAt": "2027-01-01T08:19:35.999908Z",
+              "eventDay": "2027-01-01",
+              "identity": "github:wcagdoc/wcagdoc-mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:fr.veorsg/public-content",
+              "project": "",
+              "title": "VEOR SG France, contenu public",
+              "publisher": "fr.veorsg/public-content",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/fr.veorsg%2Fpublic-content/versions/1.0.0",
+              "description": "Serveur MCP public en lecture seule de VEOR SG France : fiches métiers, FAQ et articles (FR et EN).",
+              "eventAt": "2027-01-01T08:17:56.728861Z",
+              "eventDay": "2027-01-01",
+              "identity": "mcp-registry:fr.veorsg/public-content",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "sources": [
         {
@@ -1121,192 +1309,6 @@
               "eventDay": "2026-12-26",
               "identity": "mcp-registry:ae.brainy/brainy-48",
               "catalogId": "mcp-registry:ae.brainy/brainy-48",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-25",
-          "observedAt": "2026-12-25T07:40:41.130Z",
-          "comparedOn": "2026-12-24",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-18&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:qybaihe/skyphone",
-              "title": "skyphone",
-              "publisher": "qybaihe",
-              "url": "https://github.com/qybaihe/skyphone",
-              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
-              "eventAt": "2026-12-20T16:38:28Z",
-              "eventDay": "2026-12-21",
-              "stars": 1112,
-              "identity": "github:qybaihe/skyphone",
-              "change": "continuing",
-              "starChange": 95
-            },
-            {
-              "id": "github:yyexee/dsh-go",
-              "title": "dsh-go",
-              "publisher": "yyexee",
-              "url": "https://github.com/yyexee/dsh-go",
-              "description": "dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.",
-              "eventAt": "2026-12-18T20:07:02Z",
-              "eventDay": "2026-12-19",
-              "stars": 485,
-              "identity": "github:yyexee/dsh-go",
-              "change": "continuing",
-              "starChange": -1
-            },
-            {
-              "id": "github:onlyterp/terppilot",
-              "title": "TerpPilot",
-              "publisher": "OnlyTerp",
-              "url": "https://github.com/OnlyTerp/TerpPilot",
-              "description": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
-              "eventAt": "2026-12-22T22:08:04Z",
-              "eventDay": "2026-12-23",
-              "stars": 341,
-              "identity": "github:onlyterp/terppilot",
-              "change": "new"
-            },
-            {
-              "id": "github:nyosegawa/muse-talk",
-              "title": "muse-talk",
-              "publisher": "nyosegawa",
-              "url": "https://github.com/nyosegawa/muse-talk",
-              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
-              "eventAt": "2026-12-22T10:28:22Z",
-              "eventDay": "2026-12-22",
-              "stars": 329,
-              "identity": "github:nyosegawa/muse-talk",
-              "change": "continuing",
-              "starChange": 78
-            },
-            {
-              "id": "github:yaojingang/aichat",
-              "title": "AIChat",
-              "publisher": "yaojingang",
-              "url": "https://github.com/yaojingang/AIChat",
-              "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验",
-              "eventAt": "2026-12-21T00:41:51Z",
-              "eventDay": "2026-12-21",
-              "stars": 254,
-              "identity": "github:yaojingang/aichat",
-              "change": "new"
-            },
-            {
-              "id": "github:casoukmilert/ponytail",
-              "title": "ponytail",
-              "publisher": "casoukmilert",
-              "url": "https://github.com/casoukmilert/ponytail",
-              "description": "ponytail is an agent prompt and drop-in JavaScript skill that makes your AI agent think like the laziest senior dev in the room. Works with Claude Code and Codex.",
-              "eventAt": "2026-12-18T20:08:19Z",
-              "eventDay": "2026-12-19",
-              "stars": 221,
-              "identity": "github:casoukmilert/ponytail",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-25",
-          "observedAt": "2026-12-25T07:40:41.130Z",
-          "comparedOn": "2026-12-24",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-24T07%3A40%3A41.130Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:com.samequery/search-console",
-              "project": "",
-              "title": "SameQuery: Search Console",
-              "publisher": "com.samequery/search-console",
-              "version": "1.8.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.samequery%2Fsearch-console/versions/1.8.0",
-              "description": "Search Console data as a short list: which pages to fix first and whether an edit helped.",
-              "eventAt": "2026-12-25T07:40:30.86125Z",
-              "eventDay": "2026-12-25",
-              "identity": "mcp-registry:com.samequery/search-console",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:co.frontierresearch/frontier",
-              "project": "",
-              "title": "Frontier: research impact and citation checks",
-              "publisher": "co.frontierresearch/frontier",
-              "version": "1.15.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.frontierresearch%2Ffrontier/versions/1.15.0",
-              "description": "Independent citation, h-index and FWCI checks; USCIS and Fellow nomination rules, quoted.",
-              "eventAt": "2026-12-25T07:37:51.149584Z",
-              "eventDay": "2026-12-25",
-              "identity": "mcp-registry:co.frontierresearch/frontier",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.grain64.clearbar/verdicts",
-              "project": "",
-              "title": "Clearbar model verdicts",
-              "publisher": "com.grain64.clearbar/verdicts",
-              "version": "1.3.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.grain64.clearbar%2Fverdicts/versions/1.3.0",
-              "description": "Cheapest LLM that passes each task: cost per successful task and pass rate on public datasets.",
-              "eventAt": "2026-12-25T07:37:29.201834Z",
-              "eventDay": "2026-12-25",
-              "identity": "mcp-registry:com.grain64.clearbar/verdicts",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.fabbyprints/shop",
-              "project": "",
-              "title": "FabbyPrints — 3D prints and 3D printing",
-              "publisher": "com.fabbyprints/shop",
-              "version": "1.1.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.fabbyprints%2Fshop/versions/1.1.0",
-              "description": "Ready-made 3D prints and custom 3D printing: prices, materials, cart totals, delivery (EU studio)",
-              "eventAt": "2026-12-25T07:32:43.926904Z",
-              "eventDay": "2026-12-25",
-              "identity": "mcp-registry:com.fabbyprints/shop",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:app.crosswordsolvers/crosswordsolvers-app",
-              "project": "",
-              "title": "Crossword Solvers",
-              "publisher": "app.crosswordsolvers/crosswordsolvers-app",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.crosswordsolvers%2Fcrosswordsolvers-app/versions/1.0.0",
-              "description": "Crossword answers newspapers really printed: 2.9M clues, daily puzzles, cryptics and ciphers.",
-              "eventAt": "2026-12-25T07:31:28.060115Z",
-              "eventDay": "2026-12-25",
-              "identity": "mcp-registry:app.crosswordsolvers/crosswordsolvers-app",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.displuno/shop",
-              "project": "",
-              "title": "Displuno",
-              "publisher": "com.displuno/shop",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.displuno%2Fshop/versions/1.0.0",
-              "description": "Displays and exhibition equipment: search, prices, delivery quotes. Read-only, no login.",
-              "eventAt": "2026-12-25T07:30:38.519683Z",
-              "eventDay": "2026-12-25",
-              "identity": "mcp-registry:com.displuno/shop",
               "change": "new"
             }
           ]
