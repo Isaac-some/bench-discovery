@@ -2,6 +2,193 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2027-01-02",
+      "sources": [
+        {
+          "id": "github",
+          "name": "GitHub",
+          "label": "新锐 Agent 项目",
+          "status": "ok",
+          "observedOn": "2027-01-02",
+          "observedAt": "2027-01-02T07:45:20.284Z",
+          "comparedOn": "2027-01-01",
+          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-26&sort=stars&order=desc&per_page=50",
+          "scanned": 50,
+          "capped": false,
+          "items": [
+            {
+              "id": "github:lusor-ai/blood-phone",
+              "title": "blood-phone",
+              "publisher": "lusor-ai",
+              "url": "https://github.com/lusor-ai/blood-phone",
+              "description": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.",
+              "eventAt": "2026-12-26T14:32:09Z",
+              "eventDay": "2026-12-26",
+              "stars": 582,
+              "identity": "github:lusor-ai/blood-phone",
+              "change": "continuing",
+              "starChange": 145
+            },
+            {
+              "id": "github:kingao294/voicedive",
+              "title": "voicedive",
+              "publisher": "KinGao294",
+              "url": "https://github.com/KinGao294/voicedive",
+              "description": "🎙️ 开源版 OpenAI SkyDive（~2MB 纯 Swift）：动口不动手控 Mac，支持语音驱动所有 AI Agent 与微信、飞书等诸多软件！免 ChatGPT Pro 每小时几毛钱，本机零 Token 语音回话 + 蓝光圈 UI + 搭载记忆模块系统。Open-source SkyDive for macOS (~2MB Swift): voice-control your Mac, all AI agents, WeChat & Feis",
+              "eventAt": "2026-12-31T04:28:19Z",
+              "eventDay": "2026-12-31",
+              "stars": 483,
+              "identity": "github:kingao294/voicedive",
+              "change": "continuing",
+              "starChange": 129
+            },
+            {
+              "id": "github:keven-crick/hardwire",
+              "title": "hardwire",
+              "publisher": "Keven-Crick",
+              "url": "https://github.com/Keven-Crick/hardwire",
+              "description": "Local AI agent workbench for ESP32, Arduino, Raspberry Pi Pico, and STM32. Plans 3D wiring from the parts you own, writes & flashes firmware, tests on virtual or real boards, and generates printable cases.",
+              "eventAt": "2026-12-29T05:40:04Z",
+              "eventDay": "2026-12-29",
+              "stars": 304,
+              "identity": "github:keven-crick/hardwire",
+              "change": "continuing",
+              "starChange": 14
+            },
+            {
+              "id": "github:hfzl4444/agy-bili",
+              "title": "agy-bili",
+              "publisher": "HFZL4444",
+              "url": "https://github.com/HFZL4444/agy-bili",
+              "description": "Transcript-first Bilibili video reader plugin & MCP server for Google Antigravity, Claude Code, and Codex — persistent QR login with auto-refresh, cursor-paged subtitles, hot/latest comment radar, and on-demand FFmpeg keyframes/au",
+              "eventAt": "2026-12-27T00:37:43Z",
+              "eventDay": "2026-12-27",
+              "stars": 171,
+              "identity": "github:hfzl4444/agy-bili",
+              "change": "new"
+            },
+            {
+              "id": "github:zenshi-dev/zenshi",
+              "title": "zenshi",
+              "publisher": "Zenshi-dev",
+              "url": "https://github.com/Zenshi-dev/zenshi",
+              "description": "Desktop coding agent, multi-provider API router with key failover, multi-agent Swarm, and Rust sandbox for Windows, macOS, and Linux.",
+              "eventAt": "2026-12-30T06:18:00Z",
+              "eventDay": "2026-12-30",
+              "stars": 121,
+              "identity": "github:zenshi-dev/zenshi",
+              "change": "new"
+            },
+            {
+              "id": "github:zacko2o/xyzcode",
+              "title": "XyzCode",
+              "publisher": "ZackO2o",
+              "url": "https://github.com/ZackO2o/XyzCode",
+              "description": "One 9.5 MB Pure-Rust native AI Focus Workbench (zero Electron/Node) — Always-on Steward, L2 Approval Cockpit w/ inline Worktree Diff & 15s Undo, 6-level thinking effort, 27 professions & desktop digital egg radar.",
+              "eventAt": "2026-12-26T12:49:31Z",
+              "eventDay": "2026-12-26",
+              "stars": 102,
+              "identity": "github:zacko2o/xyzcode",
+              "change": "new"
+            }
+          ]
+        },
+        {
+          "id": "mcp",
+          "name": "MCP Registry",
+          "label": "MCP 版本动态",
+          "status": "ok",
+          "observedOn": "2027-01-02",
+          "observedAt": "2027-01-02T07:45:20.284Z",
+          "comparedOn": "2027-01-01",
+          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2027-01-01T07%3A45%3A20.284Z",
+          "scanned": 1000,
+          "capped": true,
+          "items": [
+            {
+              "id": "mcp-registry:biz.numenore.ttokttokcard/mcp",
+              "project": "",
+              "title": "TtokTtokCard (제로명함) — Business Card MCP",
+              "publisher": "biz.numenore.ttokttokcard/mcp",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/biz.numenore.ttokttokcard%2Fmcp/versions/1.0.0",
+              "description": "Read-only business card search, phone lookup, AI company research & My Card access via OAuth 2.1.",
+              "eventAt": "2027-01-02T07:44:54.566229Z",
+              "eventDay": "2027-01-02",
+              "identity": "mcp-registry:biz.numenore.ttokttokcard/mcp",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.proofbrook/web",
+              "project": "",
+              "title": "Proofbrook Web",
+              "publisher": "com.proofbrook/web",
+              "version": "0.2.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.proofbrook%2Fweb/versions/0.2.0",
+              "description": "extract_url $0.003, search_web $0.005, pdf_to_text $0.01, source_pack $0.05; no API key; x402",
+              "eventAt": "2027-01-02T07:42:53.032355Z",
+              "eventDay": "2027-01-02",
+              "identity": "mcp-registry:com.proofbrook/web",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.koerslab/koerslab",
+              "project": "",
+              "title": "Koerslab",
+              "publisher": "com.koerslab/koerslab",
+              "version": "1.0.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.koerslab%2Fkoerslab/versions/1.0.0",
+              "description": "Crypto indexes on your own exchange, via AI apps. A tool, not investment advice.",
+              "eventAt": "2027-01-02T07:41:52.855115Z",
+              "eventDay": "2027-01-02",
+              "identity": "mcp-registry:com.koerslab/koerslab",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:co.fastgpu/fastgpu",
+              "project": "github:founden-bot/fastgpu-cloud-gpu-prices",
+              "title": "FastGPU",
+              "publisher": "co.fastgpu/fastgpu",
+              "version": "2.1.0",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.fastgpu%2Ffastgpu/versions/2.1.0",
+              "description": "Live 2027 cloud GPU $/GB-VRAM/hr benchmark, vLLM tok/s, model matrix, and instant cloud quotes.",
+              "eventAt": "2027-01-02T07:39:23.239073Z",
+              "eventDay": "2027-01-02",
+              "identity": "github:founden-bot/fastgpu-cloud-gpu-prices",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:com.bakery3/bakery3",
+              "project": "",
+              "title": "Bakery3",
+              "publisher": "com.bakery3/bakery3",
+              "version": "0.11.1",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.bakery3%2Fbakery3/versions/0.11.1",
+              "description": "Your agent turns a .glb into path-traced photos and video, without tying up your computer.",
+              "eventAt": "2027-01-02T07:37:47.431676Z",
+              "eventDay": "2027-01-02",
+              "identity": "mcp-registry:com.bakery3/bakery3",
+              "change": "new"
+            },
+            {
+              "id": "mcp-registry:ai.sendinel/mcp-server",
+              "project": "github:kmdesle/sendinel-ai",
+              "title": "Sendinel",
+              "publisher": "ai.sendinel/mcp-server",
+              "version": "1.0.551",
+              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.sendinel%2Fmcp-server/versions/1.0.551",
+              "description": "AI-controlled email ops for campaigns, contacts, segments, analytics, and sending.",
+              "eventAt": "2027-01-02T07:34:06.957152Z",
+              "eventDay": "2027-01-02",
+              "identity": "mcp-registry:ai.sendinel/mcp-server",
+              "catalogId": "mcp-registry:ai.sendinel/mcp-server",
+              "change": "new"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "sources": [
         {
@@ -1120,195 +1307,6 @@
               "eventDay": "2026-12-27",
               "identity": "mcp-registry:ai.nauro/nauro",
               "catalogId": "mcp-registry:ai.nauro/nauro",
-              "change": "new"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-26",
-      "sources": [
-        {
-          "id": "github",
-          "name": "GitHub",
-          "label": "新锐 Agent 项目",
-          "status": "ok",
-          "observedOn": "2026-12-26",
-          "observedAt": "2026-12-26T07:17:49.199Z",
-          "comparedOn": "2026-12-25",
-          "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aai-agent+stars%3A%3E%3D2+fork%3Afalse+archived%3Afalse+created%3A%3E%3D2026-12-19&sort=stars&order=desc&per_page=50",
-          "scanned": 50,
-          "capped": false,
-          "items": [
-            {
-              "id": "github:qybaihe/skyphone",
-              "title": "skyphone",
-              "publisher": "qybaihe",
-              "url": "https://github.com/qybaihe/skyphone",
-              "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
-              "eventAt": "2026-12-20T16:38:28Z",
-              "eventDay": "2026-12-21",
-              "stars": 1166,
-              "identity": "github:qybaihe/skyphone",
-              "change": "continuing",
-              "starChange": 54
-            },
-            {
-              "id": "github:nyosegawa/muse-talk",
-              "title": "muse-talk",
-              "publisher": "nyosegawa",
-              "url": "https://github.com/nyosegawa/muse-talk",
-              "description": "Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます / Ask Muse, and get a space to talk with a character of your own (English, 日本語, 简体中文, 한국어, Español)",
-              "eventAt": "2026-12-22T10:28:22Z",
-              "eventDay": "2026-12-22",
-              "stars": 388,
-              "identity": "github:nyosegawa/muse-talk",
-              "change": "continuing",
-              "starChange": 59
-            },
-            {
-              "id": "github:onlyterp/terppilot",
-              "title": "TerpPilot",
-              "publisher": "OnlyTerp",
-              "url": "https://github.com/OnlyTerp/TerpPilot",
-              "description": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
-              "eventAt": "2026-12-22T22:08:04Z",
-              "eventDay": "2026-12-23",
-              "stars": 380,
-              "identity": "github:onlyterp/terppilot",
-              "change": "continuing",
-              "starChange": 39
-            },
-            {
-              "id": "github:yaojingang/aichat",
-              "title": "AIChat",
-              "publisher": "yaojingang",
-              "url": "https://github.com/yaojingang/AIChat",
-              "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验",
-              "eventAt": "2026-12-21T00:41:51Z",
-              "eventDay": "2026-12-21",
-              "stars": 255,
-              "identity": "github:yaojingang/aichat",
-              "change": "continuing",
-              "starChange": 1
-            },
-            {
-              "id": "github:mukicheung/symhost",
-              "title": "SymHost",
-              "publisher": "Mukicheung",
-              "url": "https://github.com/Mukicheung/SymHost",
-              "description": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
-              "eventAt": "2026-12-22T05:47:35Z",
-              "eventDay": "2026-12-22",
-              "stars": 209,
-              "identity": "github:mukicheung/symhost",
-              "change": "new"
-            },
-            {
-              "id": "github:zernio-dev/madison",
-              "title": "madison",
-              "publisher": "zernio-dev",
-              "url": "https://github.com/zernio-dev/madison",
-              "description": "Madison is an open source AI agent for your Google and Meta ads",
-              "eventAt": "2026-12-23T09:17:20Z",
-              "eventDay": "2026-12-23",
-              "stars": 184,
-              "identity": "github:zernio-dev/madison",
-              "change": "new"
-            }
-          ]
-        },
-        {
-          "id": "mcp",
-          "name": "MCP Registry",
-          "label": "MCP 版本动态",
-          "status": "ok",
-          "observedOn": "2026-12-26",
-          "observedAt": "2026-12-26T07:17:49.199Z",
-          "comparedOn": "2026-12-25",
-          "queryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest&updated_since=2026-12-25T07%3A17%3A49.199Z",
-          "scanned": 1000,
-          "capped": true,
-          "items": [
-            {
-              "id": "mcp-registry:co.ivfcost/ivf-cost-data",
-              "project": "",
-              "title": "IVFcost.co: US IVF prices, 2027 coverage, cryo-shipping & financing",
-              "publisher": "co.ivfcost/ivf-cost-data",
-              "version": "1.2.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/co.ivfcost%2Fivf-cost-data/versions/1.2.0",
-              "description": "US IVF & egg-freezing prices, cryo-shipping couriers, 18 IVF lenders, 2027 mandates & benefits.",
-              "eventAt": "2026-12-26T07:16:52.472237Z",
-              "eventDay": "2026-12-26",
-              "identity": "mcp-registry:co.ivfcost/ivf-cost-data",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.lmggrouphq/desk",
-              "project": "",
-              "title": "LMG Desk",
-              "publisher": "com.lmggrouphq/desk",
-              "version": "1.0.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.lmggrouphq%2Fdesk/versions/1.0.0",
-              "description": "2026 IRS mileage deduction, debt payoff dates, lost ZIP zeros, stencil layout, CTP/CFA quiz.",
-              "eventAt": "2026-12-26T07:16:37.732277Z",
-              "eventDay": "2026-12-26",
-              "identity": "mcp-registry:com.lmggrouphq/desk",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:com.jtrholidays/jtr-holidays",
-              "project": "github:jtr-holidays/jtr-holidays-mcp",
-              "title": "JTR Holidays",
-              "publisher": "com.jtrholidays/jtr-holidays",
-              "version": "1.2.0",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.jtrholidays%2Fjtr-holidays/versions/1.2.0",
-              "description": "Search activities, hotels, airport transfers and holiday packages, with prices and booking links.",
-              "eventAt": "2026-12-26T07:15:02.202298Z",
-              "eventDay": "2026-12-26",
-              "identity": "github:jtr-holidays/jtr-holidays-mcp",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ai.shuut/shuut",
-              "project": "",
-              "title": "shuut",
-              "publisher": "ai.shuut/shuut",
-              "version": "1.3.40",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.shuut%2Fshuut/versions/1.3.40",
-              "description": "Image, video, voice, music and caption generation and editing with GPT Image, Seedance, Kling, Veo",
-              "eventAt": "2026-12-26T07:12:43.838698Z",
-              "eventDay": "2026-12-26",
-              "identity": "mcp-registry:ai.shuut/shuut",
-              "catalogId": "mcp-registry:ai.shuut/shuut",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ca.a-a-ron-engraved.tools/ai-connector",
-              "project": "github:agentam/a-a-ron-engraved-ai-connector",
-              "title": "A-A-RON ENGRAVED free tools",
-              "publisher": "ca.a-a-ron-engraved.tools/ai-connector",
-              "version": "1.63.9",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ca.a-a-ron-engraved.tools%2Fai-connector/versions/1.63.9",
-              "description": "Free laser, CNC and 3D-print design tools: boxes, signs, ornaments, coins and more, as design links.",
-              "eventAt": "2026-12-26T07:06:34.245603Z",
-              "eventDay": "2026-12-26",
-              "identity": "github:agentam/a-a-ron-engraved-ai-connector",
-              "change": "new"
-            },
-            {
-              "id": "mcp-registry:ae.brainy/brainy-48",
-              "project": "",
-              "title": "brainy-48",
-              "publisher": "ae.brainy/brainy-48",
-              "version": "0.4.1",
-              "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ae.brainy%2Fbrainy-48/versions/0.4.1",
-              "description": "Custom, model-agnostic AI automation. Free 48h diagnosis, receipts-to-Excel.",
-              "eventAt": "2026-12-26T07:05:16.256179Z",
-              "eventDay": "2026-12-26",
-              "identity": "mcp-registry:ae.brainy/brainy-48",
-              "catalogId": "mcp-registry:ae.brainy/brainy-48",
               "change": "new"
             }
           ]
